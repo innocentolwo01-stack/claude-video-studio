@@ -13,3 +13,5 @@ voices/*
 !voices/me.wav
 .venv-tts/
 .superpowers/
+__pycache__/
+Exports/*.png
