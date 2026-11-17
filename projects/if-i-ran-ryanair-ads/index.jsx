@@ -32,7 +32,7 @@ const T = {};
 T.hook = 0;
 T.this = w('This');
 T.biggest = w('biggest', T.this);
-T.two = w('Two', T.this);
+T.two = w('208', T.this);
 T.known = w('Known');
 T.meals = w('meals', T.known);
 T.frills = w('frills', T.known);
@@ -150,8 +150,7 @@ const S_OLeary = ({t}) => {
         </div>
       )}
       <TapeHeadline t={t} at={T.michael} y={230} lines={["MICHAEL", "O'LEARY"]} color={CREAM} ink={NAVY} size={130}/>
-      <MarkerNote t={t} at={T.boss} kind="arrow" x={760} y={600} w={-140} h={170} color={RED} label="" />
-      <Subhead t={t} at={T.boss} y={1500} x={140} w={800} align="center" text="Group CEO · turned 'no frills' into a business model" bg={NAVY} color={CREAM} size={38}/>
+      <Subhead t={t} at={T.boss} y={1470} x={140} w={800} align="center" text="Ryanair Group CEO" bg={NAVY} color={CREAM} size={52}/>
       <div style={{position: 'absolute', right: 30, bottom: 360, font: '500 20px Manrope', color: INK, opacity: 0.6}}>Photo: Wikimedia Commons, CC BY 2.0</div>
     </AbsoluteFill>
   );
