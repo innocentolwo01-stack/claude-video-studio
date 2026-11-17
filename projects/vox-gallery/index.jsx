@@ -7,9 +7,12 @@ import {PaperBg, TornCard, Stamp, NewsprintClip} from '../../kit-vox/surfaces.js
 import {useT} from '../../kit-vox/time.js';
 import {TapeHeadline, Subhead, MarkerNote} from '../../kit-vox/type.jsx';
 import {VoxCaptions} from '../../kit-vox/captions.jsx';
+import {CoverImage} from '../../kit-vox/media.jsx';
+import {YearCards, Counter} from '../../kit-vox/info.jsx';
+import {PosterMockup} from '../../kit-vox/mockups.jsx';
 
 const P = getInputProps();
-const ALL = ['bg', 'card', 'stamp', 'news', 'headline', 'sub', 'marker', 'captions'];
+const ALL = ['bg', 'card', 'stamp', 'news', 'headline', 'sub', 'marker', 'captions', 'years', 'counter', 'poster'];
 const show = (k) => (P.show ?? ALL).includes(k);
 
 const Gallery = () => {
@@ -24,6 +27,10 @@ const Gallery = () => {
       {show('sub') && <Subhead t={t} at={0.8} y={820} x={290} w={520} text="Founded 1976 · grounded 2001 · back 2019"/>}
       {show('marker') && <MarkerNote t={t} at={1.0} kind="circle" x={260} y={790} w={560} h={120} label="quite a comeback"/>}
       {show('captions') && <VoxCaptions phrases={[{words: (P.caption ?? "Uganda Airlines' comeback story").split(' ').map((w, i) => ({w, t: 0.2 + i * 0.25, box: i === 2 ? 'a' : undefined}))}]}/>}
+      {show('cover') && P.coverSrc && <div style={{position: 'absolute', left: 90, top: 160}}><CoverImage src={P.coverSrc} w={900} h={1600}/></div>}
+      {show('years') && <YearCards t={t} y={1000} items={[{year: 1976, label: 'Founded', at: 0.2}, {year: 2001, label: 'Shut down', at: 0.5, stamp: 'GROUNDED'}, {year: 2019, label: 'Back in the skies', at: 0.8}]}/>}
+      {show('counter') && <Counter t={t} at={0.3} to={18} suffix=" YEARS" x={540} y={1700} size={110}/>}
+      {show('poster') && <PosterMockup t={t} at={0.2} x={540} y={960} w={560} headline="This one takes you home" subject={P.subject ?? {name: 'Uganda Airlines'}}/>}
       {show('stamp') && <Stamp t={t} at={0.5} x={760} y={1500} text="GROUNDED"/>}
     </AbsoluteFill>
   );

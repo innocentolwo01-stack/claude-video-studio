@@ -47,3 +47,42 @@ def test_captions_render_apostrophe(tmp_path):
     sc = im.size[0] / 1080
     band = [im.getpixel((x, y)) for y in range(int(1450 * sc), int(1560 * sc)) for x in range(im.size[0])]
     assert sum(1 for p in band if sum(p) > 420) > 30  # caption glyph pixels (cream or yellow) on the dark strip
+
+
+def _black_bbox(png):
+    from PIL import Image
+    rgba = Image.open(png).convert('RGBA')
+    bg = Image.new('RGBA', rgba.size, 'white')
+    im = Image.alpha_composite(bg, rgba).convert('L')  # transparent pixels must not count as black
+    xs, ys = [], []
+    w, h = im.size
+    for y in range(0, h, 2):
+        for x in range(0, w, 2):
+            if im.getpixel((x, y)) < 60:
+                xs.append(x); ys.append(y)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def test_cover_image_not_stretched(tmp_path):
+    for name in ('square', 'landscape'):
+        png = still(GALLERY, 30, tmp_path / f'{name}.png', {'show': ['cover'], 'coverSrc': f'test-fixtures/{name}.png'})
+        x0, y0, x1, y1 = _black_bbox(png)
+        ratio = (x1 - x0) / (y1 - y0)
+        assert 0.95 <= ratio <= 1.05, (name, ratio)
+
+
+def test_mockup_shows_concept_tag():
+    import subprocess
+    from render import ROOT
+    code = """
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {PosterMockup} from './kit-vox/mockups.jsx';
+console.log(renderToStaticMarkup(React.createElement(PosterMockup, {t: 5, at: 0, x: 0, y: 0, w: 600, headline: 'FLY HOME', subject: {name: 'Ryanair'}})));
+"""
+    out = subprocess.run(['node_modules/.bin/esbuild', '--bundle', '--platform=node', '--format=esm', '--loader:.jsx=jsx', '--jsx=automatic',
+                          '--external:remotion', '--external:react', '--external:react-dom', '--log-level=error'],
+                         input=code, cwd=ROOT, capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    html = subprocess.run(['node', '--input-type=module'], input=out.stdout, cwd=ROOT, capture_output=True, text=True)
+    assert 'not affiliated with Ryanair' in html.stdout, html.stderr[-1500:]
