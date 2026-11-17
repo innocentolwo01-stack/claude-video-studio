@@ -29,7 +29,23 @@ mkdir -p whisper/models
 [ -s whisper/models/ggml-small.bin ] || curl -fsSL --retry 3 -o whisper/models/ggml-small.bin \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 
-echo "== free voice (Piper)"
+echo "== voice engines (Chatterbox = your cloned voice, Kokoro = British stock voices) in .venv-tts"
+export HF_HUB_DISABLE_XET=1
+if ! [ -x .venv-tts/bin/python ]; then
+  if command -v uv >/dev/null; then uv venv -q --python 3.11 .venv-tts; else python3.11 -m venv .venv-tts; fi
+fi
+if ! .venv-tts/bin/python -c "import chatterbox, kokoro_onnx" 2>/dev/null; then
+  if command -v uv >/dev/null; then VIRTUAL_ENV=.venv-tts uv pip install -q chatterbox-tts "setuptools<81" kokoro-onnx==0.6.1 soundfile
+  else .venv-tts/bin/pip install -q chatterbox-tts "setuptools<81" kokoro-onnx==0.6.1 soundfile; fi
+fi
+mkdir -p voices/kokoro
+for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+  [ -s voices/kokoro/$f ] || curl -fsSL --retry 3 -o voices/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/$f
+done
+# pre-download the Chatterbox model weights
+.venv-tts/bin/python -c "from chatterbox.tts import ChatterboxTTS; ChatterboxTTS.from_pretrained(device='cpu')" >/dev/null 2>&1 || echo "  (Chatterbox weights will download on first use)"
+
+echo "== free voice (Piper, last-resort fallback)"
 mkdir -p voices
 [ -s voices/en_US-ryan-high.onnx ] || "$PY" -m piper.download_voices --download-dir voices en_US-ryan-high
 

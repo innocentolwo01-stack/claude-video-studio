@@ -9,4 +9,6 @@ whisper/*
 !whisper/README.md
 # per-project scratch from prep.py
 projects/*/whisper.json
-voices/
+voices/*
+!voices/me.wav
+.venv-tts/

@@ -11,8 +11,9 @@ adds the steps before it (script + voice) and the defaults that let it run hands
 | Brand | the active one (`python -I scripts/use_brand.py` lists them). If the prompt names a brand that doesn't exist, create it with `--new --accent '#hex'` (ask for the hex only if not given and not inferable). |
 | Length | 35–45 s of speech (≈ 95–120 words) |
 | Language | English (`--lang en`) |
-| Voice | Higgsfield `seed_audio`, preset voice **`f1373f24-3b96-433f-9a68-e595810ef608`** (`voice_type: preset`) |
-| Fallback voice | free local Piper `en_US-ryan-high` via `scripts/voice.py` |
+| Voice | **the user's cloned voice**, free and local (`scripts/voice_clone.py`, ref `voices/me.wav`) — see `docs/VOICE-AND-PERSONA.md` |
+| Persona | comedy, sarcasm, charm — follow `docs/VOICE-AND-PERSONA.md` when writing every script |
+| Other voices | British stock voices (Kokoro), Piper, or Higgsfield (paid, only on request) |
 | Comment keyword | the one in the prompt; otherwise none (follow CTA only) |
 | Project name | kebab-case from the topic + `-01` (bump if it exists) |
 | Treatment | write it, don't wait for approval |
@@ -23,13 +24,13 @@ adds the steps before it (script + voice) and the defaults that let it run hands
    (counter-intuitive claim, number, or common mistake) → what it is → 3 points → one "best part" tip →
    "Follow for more" + comment-keyword CTA. Short sentences, one idea each, no emojis, nothing that can't be shown.
    Spell numbers and brand names the way they should be **spoken** (TTS reads text literally).
+   Write it in the persona from `docs/VOICE-AND-PERSONA.md` (2–3 comedy moves, real value, no invented facts).
+   Follow `docs/CREATIVE-DIRECTION.md` for fact-checking: research claims with web tools when available and log sources in
+   `projects/<name>/SOURCES.md`.
    Every sentence must map to something animatable (`PROMPTS.md` #8).
-3. **Voice.**
-   - Preflight: `generate_audio` with `get_cost: true` (model `seed_audio`, the default voice). Check `balance`.
-   - If credits ≥ cost: generate, wait with `jobs_wait`, download the result URL with `curl` to `RAW/<name>.mp3`.
-     If `unlim_choice` comes back, ask the user once which balance to use.
-   - If not enough credits, or Higgsfield is unavailable: `python -I scripts/voice.py projects/<name>/script.txt RAW/<name>.wav`
-     and tell the user the free voice was used (and why).
+3. **Voice.** `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` (≈ 3 min for 40 s on CPU;
+   run it in the background and write the treatment draft meanwhile). Other engines and settings: `docs/VOICE-AND-PERSONA.md`.
+   If the venv is missing, run `bash scripts/setup.sh` first.
 4. **Prep.** `python3 -I scripts/prep.py RAW/<voice file> <name> --lang en`. Because the script text is known,
    fix `caps.js` against `script.txt` (exact spelling/punctuation), then style keywords.
 5. **Treatment, logos, build, render** — skill sections 4–6, unchanged. Fetch missing logos yourself from Simple Icons
@@ -37,6 +38,7 @@ adds the steps before it (script + voice) and the defaults that let it run hands
    fall back to a text chip if no real logo exists.
 6. **Check.** Look at a still from every beat before handing over (`npx remotion still …`). Fix overlaps, empty frames,
    text running off-screen, and anything the style guide forbids. Re-render.
+6b. **Technical QA.** `python3 -I scripts/qa_video.py Exports/<name>-vNN.mp4` must PASS.
 7. **Deliver.** Send the mastered `Exports/<name>-vNN.mp4` to the user (SendUserFile, display `render`), plus a cover still
    at the hook frame and a ready-to-paste Instagram caption with 5 hashtags. Report length, loudness, voice used.
 8. **Save.** Commit the project source (`projects/<name>/`, `public/projects/<name>/voice.wav`, new logos, brand
@@ -44,5 +46,5 @@ adds the steps before it (script + voice) and the defaults that let it run hands
 
 ## Never
 - Post or upload anything to Instagram or anywhere else.
-- Spend more than one reel's worth of Higgsfield credits per prompt without asking (re-generating a voice counts).
+- Spend Higgsfield credits unless the user asked for Higgsfield in this request.
 - Make the repo public: the MR Motion Reels license forbids sharing the skill.
