@@ -1,3 +1,14 @@
+# What I'd Do If I Ran Ryanair's Paid Ads — sources
+
+| Claim | Source |
+|---|---|
+| Founded in Ireland in 1984 | https://en.wikipedia.org/wiki/Ryanair |
+| Early-1990s restructuring on Southwest Airlines' low-fare model after O'Leary visited Southwest | https://en.wikipedia.org/wiki/Ryanair ; https://quartr.com/insights/company-research/how-ryanairs-relentless-cost-cutting-redefined-the-airline-industry |
+| 2009: O'Leary floated charging for toilets; later admitted it was a publicity stunt | https://www.irishtimes.com/news/charging-for-toilets-pr-stunt-says-ryanair-boss-1.716921 |
+| Paid social on Facebook/Instagram shows gift-card promotions and straightforward offers | User's own review of Meta Ad Library (screenshots to be added) |
+| Michael O'Leary photo | Wikimedia Commons, CC BY 2.0 (see photo credits) |
+| Headlines in the toilet scene, ad cards labelled Illustration/Concept, and the test chart | Illustrations, not real headlines / ads / results |
+
 
 ## Photos
 
