@@ -331,7 +331,9 @@ const S_HEADLINES = () => {
       {t >= T.headlines - 0.2 && <News t={t} at={T.headlines - 0.2} x={80} y={480} rot={-5} big={<>Airline boss: pay to use the <span style={{background: YEL, padding: '0 8px'}}>toilet</span>?</>}/>}
       {t >= T.headlines + 0.25 && <News t={t} at={T.headlines + 0.25} x={360} y={820} rot={4} big={<>The <span style={{background: YEL, padding: '0 8px'}}>€1 loo</span> row</>}/>}
       {t >= T.airlineToilet - 0.1 && <News t={t} at={T.airlineToilet - 0.1} x={120} y={1120} rot={-2} big={<>Coin slots on <span style={{background: YEL, padding: '0 8px'}}>toilets</span>?</>}/>}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1530, textAlign: 'center', font: `500 22px ${SANS}`, color: C.inkDim, opacity: t >= T.headlines ? 0.8 : 0}}>Illustrative headlines</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1530, textAlign: 'center', font: `500 22px ${SANS}`, color: C.inkDim, opacity: t >= T.headlines && t < T.brilliant - 0.4 ? 0.8 : 0}}>Illustrative headlines</div>
+      {t >= T.brilliant - 0.4 && <AbsoluteFill style={{background: 'rgba(255,255,255,.92)', opacity: prog(t, T.brilliant - 0.4, 0.25)}}/>}
+      <Statement t={t} at={T.brilliant - 0.2} y={720} size={110} lines={['THAT’S THE', 'BRILLIANT', 'PART.']} hi={['BRILLIANT']} color={NAVY}/>
     </AbsoluteFill>
   );
 };
@@ -525,8 +527,8 @@ const S_CONCEPT2 = () => {
   return (
     <AbsoluteFill>
       <Pill t={t} at={T.another - 0.3} x={540} y={400} bg={NAVY} color="white" border={NAVY} size={34}>Test 2 · Self-aware</Pill>
-      {t >= T.never - 0.3 && (
-        <Card t={t} at={T.never - 0.3} x={90} y={500} w={700} h={360} style={{transform: 'rotate(-3deg)'}}>
+      {t >= T.another + 0.4 && (
+        <Card t={t} at={T.another + 0.4} x={90} y={500} w={700} h={360} style={{transform: 'rotate(-3deg)'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '26px 30px'}}>
             <div style={{width: 64, height: 64, borderRadius: 32, background: C.line}}/><div><div style={{font: `700 26px ${SANS}`}}>A customer</div><div style={{font: `500 20px ${SANS}`, color: C.inkDim}}>2h</div></div>
           </div>
@@ -579,6 +581,7 @@ const S_COMPARE = () => {
   const t = useT();
   return (
     <AbsoluteFill>
+      <Statement t={t} at={T.comparison - 0.2} y={760} size={110} lines={['COMPARISON', 'ADS']} hi={['ADS']} color={NAVY} out={T.same - 0.45}/>
       <Statement t={t} at={T.same - 0.3} y={380} size={64} lines={['SAME DESTINATION.', 'TWO EXPERIENCES.']} color={NAVY}/>
       <Card t={t} at={T.oneAirline - 0.2} x={70} y={640} w={450} h={680}>
         <div style={{padding: 34, font: `800 34px ${SANS}`, color: C.inkDim}}>Traditional airline</div>
