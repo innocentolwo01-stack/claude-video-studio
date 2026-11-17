@@ -1,0 +1,1 @@
+Your AI answers are bad because your prompts are lazy. Here's the fix. First, give it a role. Second, show it one example of what good looks like. Third, ask it to critique its own answer, then rewrite. Do that, and ChatGPT goes from average to expert. Follow for more, and comment PROMPT for my templates.

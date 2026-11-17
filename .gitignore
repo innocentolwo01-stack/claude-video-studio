@@ -1,7 +1,12 @@
 node_modules
-dist
 .DS_Store
 .env
-
-# Ignore the output video from Git but not videos you import into src/.
-out
+# renders (large; sent to you directly, not stored in git)
+Exports/**/*.mp4
+Exports/stills/
+# whisper.cpp binary + model (installed per machine by scripts/setup.sh)
+whisper/*
+!whisper/README.md
+# per-project scratch from prep.py
+projects/*/whisper.json
+voices/
