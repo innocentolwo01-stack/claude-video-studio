@@ -1,0 +1,13 @@
+{
+  "id": "mr-motion",
+  "name": "MR Motion",
+  "description": "White grid, animated UI cards, word-by-word blur captions, optional lip-synced mascot (purchased skill by @mrcreates.ai).",
+  "skill": "mr-motion-reels",
+  "kit": "kit",
+  "starter": "projects/_starter",
+  "preview": "preview.png",
+  "imageSources": [],
+  "defaultLength": [35, 45],
+  "formats": ["tips"],
+  "status": "ready"
+}

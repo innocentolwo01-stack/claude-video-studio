@@ -1,0 +1,13 @@
+{
+  "id": "vox-collage",
+  "name": "Vox Collage",
+  "description": "Editorial torn-paper collage: halftone, tape headlines, photo cutouts, brand-coloured backgrounds, stepped motion.",
+  "skill": "vox-reels",
+  "kit": "kit-vox",
+  "starter": "projects/_vox_starter",
+  "preview": "preview.png",
+  "imageSources": ["free", "byo"],
+  "defaultLength": [40, 55],
+  "formats": ["if-i-ran-their-ads", "explainer"],
+  "status": "ready"
+}

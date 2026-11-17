@@ -12,3 +12,4 @@ projects/*/whisper.json
 voices/*
 !voices/me.wav
 .venv-tts/
+.superpowers/
