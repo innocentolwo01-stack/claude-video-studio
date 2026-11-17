@@ -7,3 +7,4 @@
 | Southwest Airlines | southwestairlines.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/southwestairlines.svg (Simple Icons, CC0; colour #304CB2) | 2026-11-17 |
 | Facebook | facebook.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/facebook.svg (Simple Icons, CC0; colour #0866FF) | 2026-11-17 |
 | Instagram | instagram.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg (Simple Icons, CC0; colour #FF0069) | 2026-11-17 |
+| Monzo | monzo.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/monzo.svg (Simple Icons, CC0; navy #14233C per monzo.com/press) | 2026-11-17 |
