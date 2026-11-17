@@ -1,0 +1,8 @@
+{"query": {"pages": {
+ "1": {"title": "File:Uganda Airlines A330.jpg", "imageinfo": [{"url": "https://upload.wikimedia.org/a.jpg", "thumburl": "https://upload.wikimedia.org/thumb/a.jpg", "descriptionurl": "https://commons.wikimedia.org/wiki/File:Uganda_Airlines_A330.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "CC BY-SA 4.0"}, "Artist": {"value": "<a href=\"x\">Jane Doe</a>"}, "ObjectName": {"value": "Uganda Airlines A330"}}}]},
+ "2": {"title": "File:Entebbe.jpg", "imageinfo": [{"url": "https://upload.wikimedia.org/b.jpg", "thumburl": "https://upload.wikimedia.org/thumb/b.jpg", "descriptionurl": "https://commons.wikimedia.org/wiki/File:Entebbe.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "CC BY-NC 2.0"}, "Artist": {"value": "Someone"}}}]},
+ "3": {"title": "File:Old plane.jpg", "imageinfo": [{"url": "https://upload.wikimedia.org/c.jpg", "thumburl": "https://upload.wikimedia.org/thumb/c.jpg", "descriptionurl": "https://commons.wikimedia.org/wiki/File:Old_plane.jpg",
+   "extmetadata": {"LicenseShortName": {"value": "Public domain"}, "Artist": {"value": "Unknown"}}}]}
+}}}

@@ -38,6 +38,9 @@ if ! .venv-tts/bin/python -c "import chatterbox, kokoro_onnx" 2>/dev/null; then
   if command -v uv >/dev/null; then VIRTUAL_ENV=.venv-tts uv pip install -q chatterbox-tts "setuptools<81" kokoro-onnx==0.6.1 soundfile
   else .venv-tts/bin/pip install -q chatterbox-tts "setuptools<81" kokoro-onnx==0.6.1 soundfile; fi
 fi
+# photo background removal for Vox cutouts (u2net model: open licence; NOT rembg's default bria model, non-commercial)
+.venv-tts/bin/python -c "import rembg" 2>/dev/null || { if command -v uv >/dev/null; then VIRTUAL_ENV=.venv-tts uv pip install -q "rembg[cpu]"; else .venv-tts/bin/pip install -q "rembg[cpu]"; fi; }
+[ -s "$HOME/.u2net/u2net.onnx" ] || [ -s "$HOME/.rembg/models/u2net/u2net.onnx" ] || .venv-tts/bin/python -c "from rembg import new_session; new_session('u2net')" >/dev/null 2>&1 || true
 mkdir -p voices/kokoro
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
   [ -s voices/kokoro/$f ] || curl -fsSL --retry 3 -o voices/kokoro/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/$f
