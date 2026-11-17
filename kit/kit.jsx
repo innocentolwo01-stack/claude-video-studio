@@ -7,7 +7,9 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, staticFile, interpolate, 
 export const C = {
   blue: BRAND.accent, green: '#22A55B', amber: '#E8A33A', red: '#E5484D',
   ink: '#0A0C0C', inkDim: '#8A8A86', paper: '#FFFFFF',
-  night: '#FFFFFF', nightDim: '#939295', card: '#1B1B1B', cardLine: '#2E2E2E',
+  night: '#FFFFFF', nightDim: '#939295', card: BRAND.darkCard ?? '#1B1B1B', cardLine: BRAND.darkCardLine ?? '#2E2E2E',
+  // brand-aware (defaults = the original MR look): dark chapter background, highlight used on dark backgrounds
+  dark: BRAND.dark ?? '#111111', hl: BRAND.highlight ?? BRAND.accent,
   edge: '#D9D9D5', // every white element on white gets a visible border in this color (or C.line inside cards)
   line: '#E2E2DE', soft: '#F5F5F3',
 };
@@ -68,7 +70,7 @@ export const Background = ({theme = 'white'}) => {
           <circle cx="3" cy="3" r="2.3" fill="white" opacity=".26"/>
         </pattern>
       </defs>
-      <rect width="1080" height="1920" fill={white ? '#FFFFFF' : '#111111'}/>
+      <rect width="1080" height="1920" fill={white ? '#FFFFFF' : C.dark}/>
       <rect width="1080" height="1920" fill={white ? 'url(#bg-grid)' : 'url(#bg-dots)'} mask="url(#bg-mask)"/>
     </svg>
   );
@@ -95,11 +97,14 @@ const Handle = ({style}) => (
   <span style={{position: 'absolute', width: 14, height: 14, borderRadius: 7, background: C.blue, border: '2.5px solid white', boxSizing: 'border-box', ...style}}/>
 );
 
+// hex colour + alpha (0..1) -> #RRGGBBAA
+export const hexA = (hex, a) => `${hex}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
+
 export const SelectionBox = ({p = 1, theme = 'white', children, pad = '2px 12px'}) => (
   <span style={{position: 'relative', display: 'inline-flex', alignItems: 'baseline', gap: 16, padding: pad}}>
     <span style={{
-      position: 'absolute', inset: '6px 0 0 0', borderRadius: 5, border: `2.5px solid ${C.blue}`,
-      background: theme === 'white' ? 'rgba(59,114,229,.14)' : 'rgba(59,114,229,.22)',
+      position: 'absolute', inset: '6px 0 0 0', borderRadius: 5, border: `2.5px solid ${theme === 'white' ? C.blue : C.hl}`,
+      background: theme === 'white' ? hexA(C.blue, 0.14) : hexA(C.hl, 0.22),
       opacity: p, transform: `scale(${0.94 + 0.06 * p})`,
     }}>
       <Handle style={{left: -7, top: -7, opacity: p}}/>
@@ -322,7 +327,7 @@ export const Stage = ({scenes}) => {
       layers.push(
         <div key={`sphere${i}`} style={{
           position: 'absolute', left: 540 - d / 2, top: 960 - d / 2, width: d, height: d, borderRadius: '50%', opacity: fade,
-          background: 'radial-gradient(circle at 34% 28%, #7A7A7A 0%, #3A3A3A 30%, #161616 62%, #0A0A0A 100%)',
+          background: BRAND.dark ? `radial-gradient(circle at 34% 28%, ${hexA('#FFFFFF', 0.45)} 0%, ${BRAND.dark} 45%, ${BRAND.dark} 100%)` : 'radial-gradient(circle at 34% 28%, #7A7A7A 0%, #3A3A3A 30%, #161616 62%, #0A0A0A 100%)',
           boxShadow: '0 40px 90px rgba(0,0,0,.35)',
         }}/>,
       );

@@ -22,6 +22,7 @@ ap.add_argument('--ref', default='voices/me.wav')
 ap.add_argument('--energy', type=float, default=0.7)
 ap.add_argument('--pace', type=float, default=0.3)
 ap.add_argument('--seed', type=int, default=7)
+ap.add_argument('--gap', type=float, default=0.18, help='seconds of silence between sentences (longer = slower, calmer pace)')
 a = ap.parse_args()
 
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')  # the xet CDN host isn't on the network allowlist
@@ -44,7 +45,7 @@ for p in parts:
     else:
         chunks.append(p)
 
-gap = torch.zeros(1, int(model.sr * 0.18))
+gap = torch.zeros(1, int(model.sr * a.gap))
 pieces = []
 for i, ch in enumerate(chunks):
     print(f'[{i + 1}/{len(chunks)}] {ch}', flush=True)
