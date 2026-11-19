@@ -11,6 +11,7 @@ import React from 'react';
 import {Composition, registerRoot, AbsoluteFill, Audio, Img, staticFile, Easing, spring} from 'remotion';
 import {C, SANS, SERIF, MONO, useT, prog, lerp, enter, clamp, Stage, Captions, hexA} from '../../kit/kit.jsx';
 import {CommentCTA} from '../../kit/ui-v3.jsx';
+import {HeadCursor, Stepper} from '../../kit/components.jsx';
 import {Actor} from '../../kit/character.jsx';
 import {FollowOutro} from '../../kit/cta-v3.jsx';
 import {SoundLayer, c, ticks, typing, stageCues} from '../../kit/audio.jsx';
@@ -59,7 +60,7 @@ const q = (...alts) => {
 const endOf = (t0) => WORDS.find((x) => x.t === t0).end;
 const T = {};
 T.ua00 = q('Uganda'); T.advertises = q('advertises'); T.london0 = q('London'); T.mumbai0 = q('Mumbai'); T.lagos0 = q('Lagos');
-T.everywhere = q('Everywhere'); T.exceptUg = q('Uganda');
+T.everywhere = q('Everywhere'); T.except = q('except'); T.exceptUg = q('Uganda');
 T.so0 = q('So'); T.running = q('running'); T.forW = q('for'); T.forEnd = endOf(T.forW);
 T.ua0 = q('Uganda');
 T.rightNow = q('Right'); T.functional = q('functional'); T.city = q('city'); T.price = q('price'); T.nonstop = q('Nonstop');
@@ -238,13 +239,13 @@ const Banner = ({f, w = 1000, h = 333, br = 24, bw = 5}) => (
 const Cold = ({t}) => {
   if (t >= SH.hook + 0.05) return null;
   const toGrid = spr(t, T.everywhere - 0.15, SOFT);
-  const push = prog(t, SH.hook - 0.6, 0.6, Easing.in(Easing.cubic));
+  const push = prog(t, SH.hook - 0.36, 0.3, Easing.in(Easing.cubic));
   const ox = SLOT[0] + TW / 2, oy = SLOT[1] + TH / 2;
   const urlIn = spr(t, T.london0 - 0.32, BOUNCY);
   const dimP = prog(t, T.exceptUg - 0.1, 0.3);
   const logoIn = spr(t, 0.05, SOFT), logoOut = prog(t, T.london0 - 0.4, 0.3, Easing.in(Easing.cubic));
   return (
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + push * 2.6})`, transformOrigin: `${ox}px ${oy}px`, opacity: 1 - prog(t, SH.hook - 0.32, 0.2), filter: push > 0 ? `blur(${push * 6}px)` : undefined}}>
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + push * 0.05})`, transformOrigin: `${ox}px ${oy}px`, opacity: 1 - push, filter: push > 0 ? `blur(${push * 12}px)` : undefined}}>
       {logoOut < 1 && <div style={{position: 'absolute', left: 140, top: 700, width: 800, height: 400, transform: `translateY(${(1 - logoIn) * 500 - logoOut * 300}px) scale(${lerp(0.9, 1, logoIn) * (1 - logoOut * 0.6)})`, opacity: clamp(logoIn * 2) * (1 - logoOut)}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: 44, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.2)', display: 'grid', placeItems: 'center'}}>
           <div style={{textAlign: 'center'}}><Logo w={620}/>
@@ -381,8 +382,8 @@ const FLICK = [['Ryanair', '#073590'], ['Monzo', '#FF4F40'], ['Nike', '#111111']
 const FC = {x: 540, y: 1030, w: 520, h: 900};
 const Opener = ({t}) => {
   if (t < SH.hook - 0.16) return null;
-  const inP = prog(t, SH.hook - 0.16, 0.45, Easing.out(Easing.cubic));
-  const out = prog(t, SH.tear - 0.45, 0.5, Easing.in(Easing.cubic));
+  const inP = prog(t, SH.hook - 0.12, 0.3, Easing.out(Easing.cubic));
+  const out = prog(t, SH.tear - 0.32, 0.28, Easing.in(Easing.cubic));
   if (out >= 1) return null;
   const u = clamp((t - T.spin) / (T.land0 - T.spin));
   const eased = 1 - Math.pow(1 - u, 3);
@@ -392,10 +393,10 @@ const Opener = ({t}) => {
   const [fname, fcol] = FLICK[Math.floor(20 * eased) % FLICK.length];
   const flickBlur = !landed && t >= T.spin ? Math.max(0, 7 * (1 - eased)) : 0;
   const hit = landed ? spr(t, T.land0, BOUNCY) : 0;
-  const cardScale = (landed ? lerp(1.08, 1, hit) : 1) * (1 + out * 1.4);
+  const cardScale = (landed ? lerp(1.08, 1, hit) : 1) * (1 - out * 0.12);
   return (
-    <div style={{position: 'absolute', inset: 0, opacity: inP, transform: `scale(${lerp(1.25, 1, inP)})`, transformOrigin: '540px 1000px'}}>
-      <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `scale(${1 + out * 0.35})`, transformOrigin: '540px 1010px'}}>
+    <div style={{position: 'absolute', inset: 0, opacity: inP * (1 - out), transform: `scale(${lerp(0.95, 1, inP)})`, transformOrigin: '540px 1000px', filter: inP < 1 || out > 0 ? `blur(${(1 - inP) * 14 + out * 12}px)` : undefined}}>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${1 - out * 0.05})`, transformOrigin: '540px 1010px'}}>
         <WallLight cards={WALL} angle={angle}/>
       </div>
       <div style={{position: 'absolute', inset: 0, opacity: 1 - prog(t, SH.tear - 0.2, 0.25)}}>
@@ -517,7 +518,7 @@ const RivalBig = ({r, i, t}) => {
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: BIG.w, height: BIG.h, background: `linear-gradient(165deg, ${r.color}, ${r.deep})`}}>
       <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><Mask src={r.logo} size={150}/></div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', font: `700 24px ${MONO}`, color: 'rgba(255,255,255,.75)', letterSpacing: 3}}>{r.name.toUpperCase()} · “{r.line.toUpperCase()}”</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', font: `700 24px ${MONO}`, color: 'rgba(255,255,255,.75)', letterSpacing: 3}}>{r.name.toUpperCase()} · “{typed(t, T[r.cue] + 0.15, T[r.cue] + 0.75, r.line.toUpperCase())}{t < T[r.cue] + 0.9 && Math.floor(t * 4) % 2 ? '|' : ''}”</div>
       {i === 0 && <Sparkles t={t} at={T.luxury - 0.1} pts={[[150, 400, 60], [600, 360, 44], [560, 560, 70], [210, 580, 40], [380, 330, 30]]}/>}
       {i === 1 && <div style={{position: 'absolute', left: 230, top: 320, opacity: 0.95}}><Globe t={t} size={300}/></div>}
       {i === 2 && t >= T.sells + 0.25 && t < T.being - 0.05 && (
@@ -611,6 +612,7 @@ const Lineup = ({t}) => {
 };
 const SloganExtras = ({t}) => (
   <>
+    <Stamp t={t} at={T.water + 0.4} x={700} y={1000} text="ALL THE SAME." color={GREY} rot={-8} size={64} until={T.butOnly - 0.1}/>
     <Sparkles t={t} at={T.beautiful - 0.15} until={T.postcard - 0.1} pts={[[150, 640, 70], [930, 660, 54], [960, 1180, 76], [110, 1230, 50], [540, 600, 40], [300, 1300, 36], [800, 1290, 44]]}/>
     <Tag t={t} at={T.beautiful - 0.05} x={640} y={1310} rot={5} bg={GOLD} size={38} until={T.postcard - 0.05}>Beautiful.</Tag>
     <Stamp t={t} at={Math.max(T.notP - 0.05, T.postcard + 0.45)} x={540} y={1300} text="NOT A PROMISE." color={RED} rot={-7} size={74} until={UA_CHIP_AT + 0.1}/>
@@ -680,74 +682,100 @@ const Table = ({t}) => {
 
 // ===================== 7. UGANDA — the word, the flag, the crane =====================
 const FILL = [IMG.falls, IMG.cassava, IMG.jinja, IMG.luwum, IMG.g3];
-const UgWord = ({t}) => {
-  if (t >= SH.montage + 0.4) return null;
-  const word = spr(t, T.ug - 0.07, {damping: 8, stiffness: 240, mass: 0.6});
-  const outP = prog(t, SH.montage - 0.3, 0.45, Easing.in(Easing.cubic));
-  const k = Math.min(FILL.length - 1, Math.floor(Math.max(0, t - T.ug) / 0.3));
-  const scale = lerp(2.6, 1, word) * (1 + 0.07 * prog(t, T.ug, 1.8)) * (1 + outP * 0.8);
-  const craneU = prog(t, T.ug + 0.15, 1.7, Easing.inOut(Easing.quad));
+// photos in the gallery card, cut on every "The…"
+const MONT = [
+  {at: SH.montage, img: IMG.g3, pos: '50% 35%', place: 'BWINDI IMPENETRABLE FOREST', z: [1.14, 1.02]},
+  {at: T.the2 - 0.06, img: IMG.jinja, pos: '50% 50%', place: 'JINJA · WHERE THE NILE BEGINS', z: [1.0, 1.1], drift: [-30, 0]},
+  {at: T.nile + 0.42, img: IMG.falls, pos: '50% 50%', place: 'MURCHISON FALLS · THE NILE', z: [1.12, 1.02]},
+  {at: T.the3 - 0.06, img: IMG.luwum, pos: '50% 50%', place: 'LUWUM STREET · KAMPALA', z: [1.0, 1.1], drift: [30, 0]},
+  {at: T.street + 0.55, img: IMG.taxis, pos: '50% 60%', place: 'KAMPALA ROAD', z: [1.1, 1.0]},
+  {at: T.the4 - 0.06, img: IMG.cassava, pos: '50% 50%', place: 'A MARKET IN KAMPALA', z: [1.02, 1.12]},
+];
+// the UGANDA card: focus-pulls out of the table cell, then morphs into the header of the gallery
+const UGC = {w: 900, h: 430, cy: 905};
+const UG_HEAD = {cy: 545, s: 0.5};
+const UgCard = ({t}) => {
+  const at = T.ug - 0.07;
+  if (t < at || t >= SH.dubai) return null;
+  const s = spr(t, at, {damping: 11, stiffness: 190, mass: 0.7});
+  const blurIn = 16 * (1 - prog(t, at, 0.22));
+  const toHead = spr(t, SH.montage - 0.3, SOFT);
+  const out = prog(t, SH.dubai - 0.32, 0.28);
+  const k = Math.floor(Math.max(0, t - T.ug) / (toHead > 0.5 ? 0.6 : 0.3)) % FILL.length;
+  const sc = lerp(0.6, 1, s) * lerp(1, UG_HEAD.s, toHead);
+  const cy = lerp(UGC.cy, UG_HEAD.cy, toHead);
+  const sel = prog(t, T.ug + 0.3, 0.25);
+  const craneU = prog(t, T.ug + 0.15, 1.6, Easing.inOut(Easing.quad));
   return (
-    <AbsoluteFill>
-      {/* flag stripes sweep in behind the word */}
-      {[INK, GOLD, RED, INK, GOLD, RED].map((col, i) => (
-        <div key={i} style={{position: 'absolute', left: 0, top: 1096 + i * 18, width: 1080, height: 18, background: col, transform: `scaleX(${prog(t, T.ug + 0.1 + i * 0.04, 0.45, Easing.out(Easing.cubic))})`,
-          transformOrigin: 'left', opacity: (col === GOLD ? 0 : 1) * (1 - outP)}}/>
-      ))}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 960, height: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: 1 - outP, filter: outP > 0 ? `blur(${outP * 14}px)` : undefined}}>
-        <div style={{position: 'relative', transform: `scale(${scale}) rotate(${(1 - word) * -6}deg)`, font: `900 212px/1 ${SANS}`, letterSpacing: -5, whiteSpace: 'nowrap'}}>
-          {/* back layer: solid ink outline + offset white shadow (hides the font's overlapping contours) */}
-          <div style={{color: INK, WebkitTextStroke: `12px ${INK}`, padding: '0 20px', filter: 'drop-shadow(9px 9px 0 white) drop-shadow(0 18px 30px rgba(19,23,24,.35))'}}>UGANDA</div>
-          {/* front layer: the country inside the letters */}
-          <div style={{position: 'absolute', left: 0, top: 0, padding: '0 20px', backgroundImage: `url(${staticFile(FILL[k])})`, backgroundSize: 'cover', backgroundPosition: '50% 50%',
-            WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'saturate(1.25) contrast(1.08) brightness(1.18)'}}>UGANDA</div>
+    <>
+      <div style={{position: 'absolute', left: 540 - UGC.w / 2, top: cy - UGC.h / 2, width: UGC.w, height: UGC.h, transform: `scale(${sc})`, opacity: clamp(s * 3) * (1 - out),
+        filter: blurIn + out > 0.05 ? `blur(${blurIn + out * 12}px)` : undefined, zIndex: 30}}>
+        <div style={{position: 'absolute', left: -160, right: -160, top: -160, bottom: -160, borderRadius: '50%', background: `radial-gradient(closest-side, ${hexA(GOLD, 0.6)}, ${hexA(GOLD, 0)})`,
+          opacity: lerp(1, 0.25, prog(t, at + 0.4, 1.2)) * (1 - toHead)}}/>
+        <div style={{position: 'absolute', inset: 0, borderRadius: 40, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.22)', overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: 38, top: 30, font: `800 22px ${MONO}`, color: GREY, letterSpacing: 3}}>ONLY ONE AIRLINE HAS</div>
+          <div style={{position: 'absolute', right: 34, top: 22}}><Tail h={52}/></div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 92, display: 'flex', justifyContent: 'center'}}>
+            <div style={{position: 'relative', font: `900 188px/1 ${SANS}`, letterSpacing: -5, whiteSpace: 'nowrap'}}>
+              <div style={{color: INK, WebkitTextStroke: `12px ${INK}`, padding: '0 16px', filter: 'drop-shadow(8px 8px 0 #FFD42A)'}}>UGANDA</div>
+              <div style={{position: 'absolute', left: 0, top: 0, padding: '0 16px', backgroundImage: `url(${staticFile(FILL[k])})`, backgroundSize: 'cover', backgroundPosition: '50% 50%',
+                WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'saturate(1.25) contrast(1.08) brightness(1.18)'}}>UGANDA</div>
+            </div>
+          </div>
+          {/* the flag: black, yellow, red (twice), drawn on */}
+          {[INK, GOLD, RED, INK, GOLD, RED].map((col, i) => (
+            <div key={i} style={{position: 'absolute', left: 0, right: 0, bottom: 72 - i * 12, height: 12, background: col, transform: `scaleX(${prog(t, T.ug + 0.08 + i * 0.05, 0.4, Easing.out(Easing.cubic))})`, transformOrigin: 'left'}}/>
+          ))}
         </div>
+        {/* selection box with handles around the word (the MR keyword box) */}
+        {sel > 0 && <div style={{position: 'absolute', left: 52, top: 82, width: UGC.w - 104, height: 212, borderRadius: 8, border: `4px solid ${RED}`, background: hexA(RED, 0.06), opacity: sel,
+          transform: `scale(${lerp(0.94, 1, sel)})`, boxSizing: 'border-box'}}>
+          {[{left: -12, top: -12}, {right: -12, bottom: -12}].map((pos, i) => <span key={i} style={{position: 'absolute', width: 22, height: 22, borderRadius: 11, background: RED, border: '3px solid white', ...pos}}/>)}
+        </div>}
+        {/* preload the letter fills */}
+        <div style={{position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0}}>{FILL.map((f) => <Img key={f} src={staticFile(f)} style={{width: 1, height: 1}}/>)}</div>
       </div>
-      {/* the crane crosses the flag */}
-      {craneU > 0 && craneU < 1 && <div style={{position: 'absolute', left: lerp(-220, 1180, craneU), top: 560 + Math.sin(craneU * Math.PI * 4) * 18, transform: `rotate(${Math.sin(craneU * Math.PI * 4 + 1) * 6}deg)`,
-        width: 190, height: 190, borderRadius: 95, background: 'white', border: `6px solid ${INK}`, display: 'grid', placeItems: 'center', boxShadow: '0 20px 40px rgba(19,23,24,.3)'}}><Tail h={110}/></div>}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1250, textAlign: 'center', opacity: prog(t, T.ug + 0.4, 0.3) * (1 - outP)}}>
-        <span style={{display: 'inline-block', padding: '12px 28px', borderRadius: 999, background: 'white', border: `5px solid ${INK}`, font: `800 30px ${MONO}`, color: INK, letterSpacing: 3}}>THE PEARL OF AFRICA</span>
-      </div>
-      {/* preload the letter fills */}
-      <div style={{position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0}}>{FILL.map((f) => <Img key={f} src={staticFile(f)} style={{width: 1, height: 1}}/>)}</div>
-    </AbsoluteFill>
+      {craneU > 0 && craneU < 1 && toHead < 0.1 && <div style={{position: 'absolute', left: lerp(-200, 1160, craneU), top: 560 + Math.sin(craneU * Math.PI * 4) * 16, transform: `rotate(${Math.sin(craneU * Math.PI * 4 + 1) * 6}deg)`,
+        width: 150, height: 150, borderRadius: 75, background: 'white', border: `5px solid ${INK}`, display: 'grid', placeItems: 'center', boxShadow: '0 20px 40px rgba(19,23,24,.25)', zIndex: 31}}><Tail h={86}/></div>}
+      {t < SH.montage && <div style={{position: 'absolute', left: 0, right: 0, top: 1170, display: 'flex', justifyContent: 'center', opacity: prog(t, T.ug + 0.45, 0.3) * (1 - prog(t, SH.montage - 0.4, 0.25)), zIndex: 30}}>
+        <span style={{padding: '10px 26px', borderRadius: 999, background: GOLD, border: `4px solid ${INK}`, font: `800 28px ${MONO}`, color: INK, letterSpacing: 3}}>THE PEARL OF AFRICA</span></div>}
+    </>
   );
 };
-// the montage: full-bleed heroes cut on every "The…"
-const MONT = [
-  {at: SH.montage, img: IMG.g3, pos: '50% 35%', place: 'BWINDI IMPENETRABLE FOREST', label: 'The gorillas', z: [1.18, 1.04]},
-  {at: T.the2 - 0.06, img: IMG.jinja, pos: '50% 50%', place: 'JINJA · WHERE THE NILE BEGINS', label: 'The source of the Nile', z: [1.0, 1.1], drift: [-30, 0]},
-  {at: T.nile + 0.42, img: IMG.falls, pos: '50% 50%', place: 'MURCHISON FALLS · THE NILE', label: 'The source of the Nile', z: [1.14, 1.02]},
-  {at: T.the3 - 0.06, img: IMG.luwum, pos: '50% 50%', place: 'LUWUM STREET · KAMPALA', label: 'The street life', z: [1.0, 1.12], drift: [30, 0]},
-  {at: T.street + 0.55, img: IMG.taxis, pos: '50% 60%', place: 'KAMPALA ROAD', label: 'The street life', z: [1.12, 1.0]},
-  {at: T.the4 - 0.06, img: IMG.cassava, pos: '50% 50%', place: 'KAMPALA MARKET', label: 'The people', z: [1.04, 1.16]},
-];
-const Montage = ({t}) => {
-  if (t < SH.montage - 0.3 || t >= SH.dubai + 0.5) return null;
-  const k = MONT.reduce((acc, m, i) => (t >= m.at ? i : acc), -1);
-  const iris = prog(t, SH.montage - 0.3, 0.42, Easing.inOut(Easing.cubic));
-  const out = prog(t, SH.dubai - 0.05, 0.4, Easing.in(Easing.cubic));
-  const cur = MONT[Math.max(0, k)];
-  const next = MONT[Math.max(0, k) + 1];
-  const t1 = next ? next.at : SH.dubai + 0.4;
-  const flash = k > 0 ? 1 - prog(t, cur.at, 0.16) : 0;
-  const punch = k > 0 ? lerp(1.06, 1, prog(t, cur.at, 0.25, Easing.out(Easing.cubic))) : 1;
-  const ls = spr(t, cur.at + 0.05, BOUNCY);
-  const showLabel = !(next && next.label === cur.label && k >= 0 && MONT[k - 1]?.label === cur.label);
+// the gallery card (blur swaps between photos) + the persistent "Only in Uganda" checklist
+const GAL = {x: 90, y: 690, w: 900, h: 620};
+const Gallery = ({t}) => {
+  const at0 = SH.montage - 0.2;
+  if (t < at0 || t >= SH.dubai) return null;
+  const inS = spr(t, at0, SOFT);
+  const out = prog(t, SH.dubai - 0.32, 0.28);
+  const k = MONT.reduce((acc, m, i) => (t >= m.at ? i : acc), 0);
+  const cur = MONT[k], prev = MONT[k - 1];
+  const next = MONT[k + 1];
+  const swapP = k > 0 ? prog(t, cur.at, 0.2) : 1;
+  const ls = spr(t, cur.at + 0.04, BOUNCY);
+  const steps = [
+    {label: 'The gorillas', start: T.the1 - 0.3, done: T.gorillas + 0.3, note: 'Bwindi'},
+    {label: 'The source of the Nile', start: T.the2 - 0.3, done: T.nile + 0.25, note: 'Jinja'},
+    {label: 'The street life', start: T.the3 - 0.3, done: T.street + 0.4, note: 'Kampala'},
+    {label: 'The people', start: T.the4 - 0.3, done: T.people + 0.3, note: 'everywhere'},
+  ];
   return (
-    <AbsoluteFill style={{clipPath: iris < 1 ? `circle(${iris * 1150}px at 540px 960px)` : undefined, transform: `scale(${1 - out * 0.1}) translateY(${out * -200}px)`, opacity: 1 - out}}>
-      <AbsoluteFill style={{background: INK, transform: `scale(${punch})`}}>
-        <Photo src={cur.img} t={t} t0={cur.at} t1={t1} pos={cur.pos} z={cur.z} drift={cur.drift ?? [0, -24]}/>
-        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,14,.78) 0%, rgba(10,12,14,.35) 18%, rgba(10,12,14,0) 32%, rgba(10,12,14,0) 66%, rgba(10,12,14,.55) 100%)'}}/>
-      </AbsoluteFill>
-      {showLabel && <div style={{position: 'absolute', left: 54, top: 1500, transform: `translateY(${(1 - ls) * 80}px)`, opacity: clamp(ls * 2)}}>
-        <div style={{display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: GOLD, border: `3px solid ${INK}`, font: `800 28px ${MONO}`, color: INK, letterSpacing: 2}}>{cur.place}</div>
-      </div>}
-      {!showLabel && <div style={{position: 'absolute', left: 54, top: 1500}}><div style={{display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: GOLD, border: `3px solid ${INK}`, font: `800 28px ${MONO}`, color: INK, letterSpacing: 2}}>{cur.place}</div></div>}
-      <div style={{position: 'absolute', right: 40, top: 1520, display: 'flex', gap: 10}}>{MONT.map((_, i) => <div key={i} style={{width: i === k ? 34 : 12, height: 12, borderRadius: 6, background: i <= k ? 'white' : 'rgba(255,255,255,.4)'}}/>)}</div>
-      <div style={{position: 'absolute', inset: 0, background: 'white', opacity: flash * 0.55, pointerEvents: 'none'}}/>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - out, filter: out > 0 ? `blur(${out * 12}px)` : undefined}}>
+      <div style={{position: 'absolute', left: GAL.x, top: GAL.y, width: GAL.w, height: GAL.h, transform: `translateY(${(1 - inS) * 800}px) scale(${lerp(0.9, 1, inS)})`, opacity: clamp(inS * 2)}}>
+        <div style={{position: 'absolute', inset: 0, borderRadius: 40, overflow: 'hidden', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.28)', background: INK}}>
+          {prev && swapP < 1 && <Photo src={prev.img} t={t} t0={prev.at} t1={cur.at} pos={prev.pos} z={prev.z} drift={prev.drift ?? [0, -20]}/>}
+          <div style={{position: 'absolute', inset: 0, opacity: swapP, filter: swapP < 1 ? `blur(${(1 - swapP) * 12}px)` : undefined}}>
+            <Photo src={cur.img} t={t} t0={cur.at} t1={next ? next.at : SH.dubai} pos={cur.pos} z={cur.z} drift={cur.drift ?? [0, -20]}/>
+          </div>
+          <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,12,14,0) 60%, rgba(10,12,14,.5) 100%)'}}/>
+          <div style={{position: 'absolute', left: 26, bottom: 24, transform: `translateY(${(1 - ls) * 40}px)`, opacity: clamp(ls * 2)}}>
+            <span style={{display: 'inline-block', padding: '8px 16px', borderRadius: 10, background: GOLD, border: `3px solid ${INK}`, font: `800 24px ${MONO}`, color: INK, letterSpacing: 2}}>{cur.place}</span></div>
+          <div style={{position: 'absolute', right: 26, bottom: 32, display: 'flex', gap: 8}}>{MONT.map((_, i) => <div key={i} style={{width: i === k ? 30 : 10, height: 10, borderRadius: 5, background: i <= k ? 'white' : 'rgba(255,255,255,.45)'}}/>)}</div>
+        </div>
+      </div>
+      <Stepper t={t} at={SH.montage + 0.05} steps={steps} title="Only in Uganda" tag="the destination" y={1350}/>
+    </div>
   );
 };
 
@@ -841,6 +869,7 @@ const Swap = ({t}) => {
       </div>
       {t >= T.destination + 0.35 && <div style={{position: 'absolute', left: 0, right: 0, top: 1440, textAlign: 'center', ...enter(t, T.destination + 0.35, 0.3, 20)}}>
         <span style={{font: `800 24px ${MONO}`, color: GREY, letterSpacing: 4}}>SAME SLOT · SAME SIZE · DIFFERENT JOB</span></div>}
+      {t < SH.camp1 - 0.3 && <HeadCursor t={t} size={120} path={[[960, 1720, T.start - 0.65], [56, 867, T.start - 0.06], [1012, 867, T.destination + 0.35], [1200, 1700, T.destination + 1.0]]} clicks={[T.start - 0.06]}/>}
     </div>
   );
 };
@@ -926,6 +955,7 @@ const Campaigns = ({t}) => {
           <div style={{marginTop: 8, marginLeft: 12, font: `700 18px ${MONO}`, color: GREY}}>COMMENT · 1s</div>
         </div>}
         <div style={{position: 'absolute', left: 60, top: 1640, font: `700 18px ${MONO}`, color: GREY, letterSpacing: 2, opacity: f1In * (1 - f1Out)}}>INSTAGRAM FEED · CONCEPT</div>
+        {f1Out < 0.5 && <HeadCursor t={t} size={110} path={[[1180, 1760, T.locals + 0.2], [285, 1168, T.you1 - 0.14], [285, 1168, T.you1 + 0.3], [-220, 1700, T.you1 + 0.95]]} clicks={[T.you1 - 0.08, T.you1 + 0.08]}/>}
       </>}
       {on2 && <>
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${(1 - phIn) * 1200}px) rotate(${(1 - phIn) * 6}deg)`, transformOrigin: '540px 1200px'}}>
@@ -1113,35 +1143,48 @@ const Ending = ({t}) => {
   );
 };
 
+// ===================== series pill =====================
+const SeriesPill = () => {
+  const t = useT();
+  if (t < 0.2 || t >= CTA_AT) return null;
+  const o = 1 - prog(t, CTA_AT - 0.3, 0.3);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 148, display: 'flex', justifyContent: 'center', opacity: o, zIndex: 40}}>
+      <div style={{...enter(t, 0.2, 0.35, 10), display: 'flex', alignItems: 'center', gap: 12, padding: '9px 22px 9px 14px', borderRadius: 999, background: 'white', border: `2px solid ${C.edge}`,
+        boxShadow: '0 8px 22px rgba(0,0,0,.06)', font: `700 22px ${SANS}`, color: INK, letterSpacing: 1.5}}>
+        <span style={{width: 12, height: 12, borderRadius: 6, background: RED, boxShadow: `0 0 0 ${4 + Math.sin(t * 4) * 2}px ${hexA(RED, 0.18)}`}}/>EP 3 <span style={{color: '#9AA1AD'}}>·</span> IF I RAN THEIR CAMPAIGNS</div>
+    </div>
+  );
+};
+
 // ===================== scenes =====================
 const S_MAIN = () => {
   const t = useT();
   const [sx, sy] = shake(t, [T.exceptUg - 0.12, T.land0, T.seats - 0.05, T.notP - 0.05], 9);
   // camera: push into the one empty cell before "Uganda."
   const camP = prog(t, T.has + 0.35, SH.ug - T.has - 0.35, Easing.inOut(Easing.cubic));
-  const dimP = camP;
+  const pull = prog(t, SH.ug, 0.3);                       // focus pull: the table blurs back as the UGANDA card comes forward
+  const dimP = camP * (1 - pull);
+  const [ux, uy] = shake(t, [T.ug - 0.05], 14);
   return (
     <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
       <Cold t={t}/>
       <Opener t={t}/>
       <Tear t={t}/>
       <SeatFeeling t={t}/>
-      <div style={{position: 'absolute', inset: 0, transformOrigin: `${UGCELL.x}px ${UGCELL.y}px`, transform: `translate(${(540 - UGCELL.x) * camP}px, ${(960 - UGCELL.y) * camP}px) scale(${1 + camP * 0.9})`}}>
+      {pull < 1 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${UGCELL.x}px ${UGCELL.y}px`, transform: `translate(${(540 - UGCELL.x) * camP}px, ${(960 - UGCELL.y) * camP}px) scale(${(1 + camP * 0.9) * (1 + pull * 0.2)})`,
+        opacity: 1 - pull, filter: pull > 0 ? `blur(${pull * 10}px)` : undefined}}>
         <Table t={t}/>
         <Lineup t={t}/>
         <SloganExtras t={t}/>
+      </div>}
+      {dimP > 0 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 540px 960px, rgba(19,23,24,0) 140px, rgba(19,23,24,${0.3 * dimP}) 560px)`, pointerEvents: 'none'}}/>}
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${ux}px, ${uy}px)`}}>
+        <Gallery t={t}/>
+        <UgCard t={t}/>
       </div>
-      {dimP > 0 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 540px 960px, rgba(19,23,24,0) 120px, rgba(19,23,24,${0.55 * dimP}) 520px)`, pointerEvents: 'none'}}/>}
-    </AbsoluteFill>
-  );
-};
-const S_UG = () => {
-  const t = useT();
-  const [sx, sy] = shake(t, [T.ug - 0.05], 16);
-  return (
-    <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
-      <UgWord t={t}/>
-      <Montage t={t}/>
+      {/* the badge as cursor: clicks the one empty slot */}
+      {t < SH.hook && <HeadCursor t={t} size={120} path={[[900, 1760, T.except - 0.25], [SLOT[0] + TW / 2, SLOT[1] + TH / 2, T.exceptUg - 0.14], [SLOT[0] + TW / 2, SLOT[1] + TH / 2, T.exceptUg + 0.35], [1200, 1800, SH.hook - 0.35]]} clicks={[T.exceptUg - 0.12]}/>}
     </AbsoluteFill>
   );
 };
@@ -1174,11 +1217,10 @@ const S_OUTRO = () => {
 
 const SCENES = [
   {from: 0, theme: 'white', Comp: S_MAIN},
-  {from: SH.ug, theme: 'accent', enter: 'bloom', Comp: S_UG},
   {from: SH.dubai, theme: 'white', enter: 'swap', Comp: S_MAIN2},
   {from: OUTRO, theme: 'white', enter: 'swap', Comp: S_OUTRO},
 ];
-const CAPS_T = CAPS.map((p, i) => ({...p, end: p.end ?? (p.dark && !CAPS[i + 1]?.dark ? SH.dubai : CAPS[i + 1]?.words[0].t)}));
+const CAPS_T = CAPS.map((p, i) => ({...p, end: p.end ?? CAPS[i + 1]?.words[0].t}));
 
 // ---------- sound ----------
 const CUES = [
@@ -1202,9 +1244,12 @@ const CUES = [
   // table
   c('whoosh', TABLE_AT, 0.6), ...ROWS.flatMap((r) => [c('pop_2', T[r.labAt ?? r.cue] - 0.15, 0.5), ...[0, 1, 2, 3].map((i) => c('pop_1', T[r.cue] - 0.05 + i * 0.07, 0.4))]),
   c('whoosh_soft', T.butOnly - 0.15, 0.6), ...[0, 1, 2].map((i) => c('strike', T.only + 0.05 + i * 0.28, 0.4)), c('pop_3', T.has, 0.5),
-  // UGANDA
-  c('pop_4', T.ug - 0.05), c('success', T.ug + 0.05, 0.6), c('whoosh', T.ug + 0.15, 0.5),
-  ...MONT.slice(1).map((m) => c('whoosh_soft', m.at - 0.08, 0.5)), c('whoosh', SH.montage - 0.3, 0.6),
+  // UGANDA (card focus-pulls in, selection box, crane, then the gallery + checklist)
+  c('pop_4', T.ug - 0.05), c('success', T.ug + 0.05, 0.6), c('whoosh', T.ug + 0.15, 0.5), c('marker', T.ug + 0.3, 0.5),
+  c('whoosh', SH.montage - 0.3, 0.6), ...MONT.slice(1).map((m) => c('whoosh_soft', m.at - 0.05, 0.45)),
+  c('click', T.exceptUg - 0.12, 0.6), c('click', T.start - 0.06, 0.6), c('click', T.you1 - 0.08, 0.5), c('click', T.you1 + 0.08, 0.5),
+  c('strike', T.water + 0.4, 0.5), ...[0, 1, 2, 3].map((i) => c('pop_2', [T.gorillas + 0.3, T.nile + 0.25, T.street + 0.4, T.people + 0.3][i], 0.5)),
+  ...RIVALS.flatMap((r) => typing(T[r.cue] + 0.15, r.line, r.line.length / 0.6, 0.18)), c('pop_1', 0.25, 0.35),
   // Dubai
   c('pop_2', T.dubai, 0.45), c('click', T.build + 0.2, 0.5), c('pop_3', T.attractions - 0.05, 0.55), c('whoosh', T.ug2 - 0.2, 0.55), c('pop_3', T.woke - 0.05, 0.55),
   // swap
@@ -1230,8 +1275,8 @@ const MUSIC_VOL = 0.058 * Math.pow(10, (META.voiceLufs + 23.9) / 20);
 const Video = () => (
   <>
     <Stage scenes={SCENES}/>
-    <Captions phrases={CAPS_T.filter((p) => !p.dark)} theme="white"/>
-    <Captions phrases={CAPS_T.filter((p) => p.dark)} theme="dark"/>
+    <SeriesPill/>
+    <Captions phrases={CAPS_T} theme="white"/>
     <Audio src={staticFile(META.voice)}/>
     <SoundLayer cues={CUES} music={MUSIC} musicVolume={MUSIC_VOL} musicLen={106.5} loopFrom={0} fadeIn={0.3} fadeOut={1.5}/>
   </>
