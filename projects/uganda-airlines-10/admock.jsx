@@ -12,8 +12,6 @@ const H = (f) => `projects/uganda-airlines-10/hero/${f}`;
 export const CAMPAIGNS = {
   tourist: {img: H('gorila-de-monta-a-gorilla-beringei-berin-5.jpg'), pos: '38% 45%', wide: H('gorila-de-monta-a-gorilla-beringei-berin-5.jpg'), widePos: '50% 42%', wideFlip: true,
     head: ['The locals have', 'been expecting you.'], em: 1, sub: 'Mountain gorillas · Bwindi, Uganda', cta: 'Fly direct from London'},
-  tourist2: {img: H('gorila-de-monta-a-gorilla-beringei-berin-3.jpg'), pos: '52% 40%', wide: H('gorila-de-monta-a-gorilla-beringei-berin-3.jpg'), widePos: '50% 40%',
-    head: ['The locals have', 'been expecting you.'], em: 1, sub: 'Mountain gorillas · Bwindi, Uganda', cta: 'Fly direct from London'},
   home: {img: H('ai-home-dinner.png'), pos: '50% 60%', wide: H('ai-home-dinner.png'), widePos: '50% 66%',
     head: ['Home misses', 'you too.'], em: 1, sub: 'Your seat is still at the table.', cta: 'Book your way home'},
 };
@@ -23,7 +21,7 @@ export const Stripe = ({h, style}) => (
   <div style={{display: 'flex', height: h, ...style}}>{[INK, GOLD, RED, INK, GOLD, RED].map((c, i) => <div key={i} style={{flex: 1, background: c}}/>)}</div>
 );
 
-// one ad, laid out for any size (feed 4:5, story 9:16, poster 5:8, banner 3:1)
+// one ad, laid out for any size (feed 4:5, story 9:16, banner 3:1)
 export const AdMock = ({kind = 'tourist', w = 1080, h = 1350, scale = 1, headP = 1, zoom = 1}) => {
   const c = CAMPAIGNS[kind];
   const wide = w / h > 2;

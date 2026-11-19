@@ -15,9 +15,5 @@
 | File:Kampala luwum st.jpg | Abdul majjid | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kampala_luwum_st.jpg | kampala-luwum-st-jpg-0.jpg |
 | File:Taxis on Kampala road.jpg | Mutegekicliff | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Taxis_on_Kampala_road.jpg | taxis-on-kampala-road-jpg-2.jpg |
 | File:Dubai skyline unsplash.jpg | Robert Bock | CC0 | https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg | dubai-skyline-unsplash-jpg-2.jpg |
-| File:Cockfosters Underground Station (Piccadilly Line) - 52803953847.jpg | hugh llewelyn | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cockfosters_Underground_Station_(Piccadilly_Line)_-_52803953847.jpg | cockfosters-underground-station-piccadil-0.jpg |
-| File:Cockfosters Underground Station (Piccadilly Line) - 52804764859.jpg | hugh llewelyn | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cockfosters_Underground_Station_(Piccadilly_Line)_-_52804764859.jpg | cockfosters-underground-station-piccadil-1.jpg |
-| File:Cockfosters Underground Station (Piccadilly Line) - 52804768149.jpg | hugh llewelyn | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cockfosters_Underground_Station_(Piccadilly_Line)_-_52804768149.jpg | cockfosters-underground-station-piccadil-2.jpg |
-| File:Northfields. (150729.193954).jpg | Andrew Riley | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Northfields._(150729.193954).jpg | northfields-150729-193954-jpg-3.jpg |
 | File:Kireka Sunday Market 01.jpg | Ssemmanda will | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kireka_Sunday_Market_01.jpg | kireka-sunday-market-01-jpg-0.jpg |
 | File:Woman in the market selling cassava.jpg | Museruka Emmanuel  | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Woman_in_the_market_selling_cassava.jpg | woman-in-the-market-selling-cassava-jpg-2.jpg |

@@ -4,7 +4,7 @@
 // → rivals sell a feeling (luxury / the whole world / being Dutch) → their line is a postcard, not a promise → the comparison table
 // (plane, seat, meal, tiny water — everyone ticks every box) → one row only they can tick: UGANDA (music drops out, then hits)
 // → hero montage (gorillas, the Nile, street life, people) → Dubai had to build it → match cut: their banner becomes ours
-// → two campaigns placed in the real world (a London Underground poster for visitors, an Instagram story for Ugandans abroad)
+// → two digital campaigns (an Instagram feed ad for visitors, an Instagram story for Ugandans abroad)
 // → real route map → "Now that's a promise." Concepts are labelled; real logos from public/logos (SOURCES.md);
 // photos credited in public/projects/uganda-airlines-10/hero/CREDITS.md; music is procedural (scripts/make_groove.py).
 import React from 'react';
@@ -34,7 +34,7 @@ const IMG = {
   falls: HERO('murchison-falls-52292-jpg.jpg'), jinja: HERO('river-nile-jinja-uganda-jpg.jpg'),
   luwum: HERO('kampala-luwum-st-jpg-0.jpg'), taxis: HERO('taxis-on-kampala-road-jpg-2.jpg'),
   cassava: HERO('woman-in-the-market-selling-cassava-jpg-2.jpg'), market: HERO('kireka-sunday-market-01-jpg-0.jpg'),
-  dubai: HERO('dubai-skyline-unsplash-jpg-2.jpg'), tube: HERO('tube-placement.jpg'), dinner: HERO('ai-home-dinner.png'),
+  dubai: HERO('dubai-skyline-unsplash-jpg-2.jpg'), dinner: HERO('ai-home-dinner.png'),
   ourBanner: 'projects/uganda-airlines-10/mock/tourist-banner.jpg',
 };
 const LOGO = 'logos/uganda-airlines.svg', TAIL = 'logos/uganda-airlines-tail.svg';
@@ -74,7 +74,7 @@ T.ug = q('Uganda');
 T.the1 = q('The'); T.gorillas = q('gorillas'); T.the2 = q('The'); T.nile = q('Nile'); T.the3 = q('The'); T.street = q('street'); T.the4 = q('The'); T.people = q('people');
 T.dubai = q('Dubai'); T.build = q('build'); T.attractions = q('attractions'); T.ug2 = q('Uganda'); T.woke = q('woke'); T.likeThis = q('like');
 T.so2 = q('So'); T.stop = q('stop'); T.flight = q('flight'); T.start = q('start'); T.destination = q('destination');
-T.two = q('Two'); T.one1 = q('One'); T.visitors = q('visitors'); T.locals = q('locals'); T.expecting = q('expecting');
+T.two = q('Two'); T.one1 = q('One'); T.visitors = q('visitors'); T.locals = q('locals'); T.expecting = q('expecting'); T.you1 = q('you');
 T.and2 = q('And'); T.ugandans = q('Ugandans'); T.home = q('Home'); T.too = q('too');
 T.all = q('All'); T.direct = q('direct'); T.london = q('London'); T.mumbai = q('Mumbai'); T.joburg = q('Johannesburg'); T.africa = q('Africa');
 T.fly2 = q('Fly'); T.pearl2 = q('Pearl'); T.now = q('Now'); T.promise2 = q('promise');
@@ -170,6 +170,10 @@ const TowerCrane = ({h = 520, jib = 0, drop = 0}) => (
     </g>
   </svg>
 );
+const HEART_D = 'M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.5 4.3 6.7C19.5 16.4 12 21 12 21z';
+const IGHeart = ({s = 26, fill}) => <svg width={s} height={s} viewBox="0 0 24 24"><path d={HEART_D} fill={fill ?? 'none'} stroke={fill ?? '#111'} strokeWidth="1.9"/></svg>;
+const IGBubble = ({s = 26}) => <svg width={s} height={s} viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 1 1-3.3-6.7A8.4 8.4 0 0 1 20.5 11.5zM20.5 20.5l-3.2-1.4" fill="none" stroke="#111" strokeWidth="1.9" strokeLinejoin="round"/></svg>;
+const IGSend = ({s = 26}) => <svg width={s} height={s} viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5" fill="none" stroke="#111" strokeWidth="1.9" strokeLinejoin="round"/></svg>;
 const FloorShadow = ({x, y, w, a = 0.22}) => (
   <div style={{position: 'absolute', left: x - w / 2, top: y - w * 0.07, width: w, height: w * 0.14, borderRadius: '50%', background: `radial-gradient(closest-side, rgba(19,23,24,${a}), rgba(19,23,24,0))`}}/>
 );
@@ -859,26 +863,70 @@ const Campaigns = ({t}) => {
   const out = prog(t, SH.map - 0.35, 0.35, Easing.in(Easing.cubic));
   if (t < at0 - 0.05 || out >= 1) return null;
   const on2 = t >= SH.camp2;
-  // tube placement: wide context → push into the poster
-  const tubeIn = spr(t, T.one1 + 0.25, SOFT), tubeOut = prog(t, SH.camp2 - 0.1, 0.4, Easing.in(Easing.cubic));
-  const pu = prog(t, T.one1 + 0.6, T.expecting + 0.6 - T.one1 - 0.6, Easing.inOut(Easing.cubic));
-  const s = lerp(0.5, 1.28, pu), cx = lerp(2290, 2468, pu), cy = lerp(1450, 1585, pu);
-  const CW = 1000, CH = 1040;
+  const PW = 470, SCRW = PW - 2 * PW * 0.032, SCRH = PW * 2.05 - 2 * PW * 0.032;
+  // campaign 01: Instagram feed ad (phone left, targeting right)
+  const f1In = spr(t, T.one1 + 0.2, SOFT), f1Out = prog(t, SH.camp2 - 0.1, 0.4, Easing.in(Easing.cubic));
+  const feedScroll = 1 - prog(t, T.one1 + 0.35, 0.8, Easing.out(Easing.cubic));
+  const headP1 = clamp((t - (T.locals - 0.25)) / (T.expecting + 0.5 - T.locals + 0.25));
+  const liked = t >= T.you1 + 0.05;
+  const tap = prog(t, T.you1 + 0.05, 0.7);
   // phone story
   const phIn = spr(t, SH.camp2 + 0.1, SOFT);
   const headP = clamp((t - (T.home - 0.15)) / (T.too + 0.35 - T.home + 0.15));
   const storyP = clamp((t - SH.camp2) / 5.5);
-  const PW = 470, SCRW = PW - 2 * PW * 0.032, SCRH = PW * 2.05 - 2 * PW * 0.032;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-out * 140}px)`}}>
       <NumCard t={t} n={1} title="Visitors" sub="SELL THE DESTINATION" x={50} at={T.two - 0.05} active={t >= T.one1 - 0.1 && !on2} dim={on2}/>
       <NumCard t={t} n={2} title="Ugandans abroad" sub="SELL HOME" x={555} at={T.two + 0.12} active={on2} dim={t >= T.one1 - 0.1 && !on2}/>
-      {t >= T.one1 + 0.25 && tubeOut < 1 && <div style={{position: 'absolute', left: 40, top: 630, width: CW, height: CH, transform: `translateY(${(1 - tubeIn) * 1100 - tubeOut * 1300}px)`}}>
-        <div style={{position: 'absolute', inset: 0, borderRadius: 40, overflow: 'hidden', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.3)', background: INK}}>
-          <Img src={staticFile(IMG.tube)} style={{position: 'absolute', left: CW / 2 - cx * s, top: CH / 2 - cy * s, width: 3840 * s, height: 2560 * s, maxWidth: 'none'}}/>
-          <div style={{position: 'absolute', left: 24, top: 24, padding: '8px 16px', borderRadius: 999, background: 'white', border: `4px solid ${INK}`, font: `800 22px ${MONO}`, color: INK, letterSpacing: 1}}>LONDON UNDERGROUND · CONCEPT PLACEMENT</div>
+      {t >= T.one1 + 0.2 && f1Out < 1 && <>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${(1 - f1In) * 1200}px) translateX(${-f1Out * 1200}px) rotate(${(1 - f1In) * -6}deg)`, transformOrigin: '300px 1200px'}}>
+          <FloorShadow x={285} y={1640} w={480} a={0.25}/>
+          <PhoneFrame x={50} y={640} w={PW} tilt={-2}>
+            <div style={{position: 'absolute', inset: 0, background: 'white', overflow: 'hidden'}}>
+              <div style={{position: 'absolute', left: 22, top: 14, font: `700 15px ${SANS}`, color: INK}}>9:41</div>
+              <div style={{position: 'absolute', left: 16, right: 16, top: 44, height: 40, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+                <div style={{font: `900 24px ${SANS}`, color: INK, letterSpacing: -0.5}}>Home</div>
+                <div style={{display: 'flex', gap: 14}}><IGHeart s={24}/><IGSend s={24}/></div>
+              </div>
+              <div style={{position: 'absolute', left: 0, right: 0, top: 90, transform: `translateY(${feedScroll * 640}px)`}}>
+                <div style={{height: 96, display: 'flex', gap: 12, padding: '4px 12px', borderBottom: '1px solid #EEE'}}>
+                  {[IMG.g5, IMG.falls, IMG.luwum, IMG.cassava, IMG.jinja].map((im, k) => <div key={k} style={{width: 66, height: 66, borderRadius: 33, padding: 3, background: 'linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7)', flex: 'none'}}>
+                    <div style={{width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden', border: '2px solid white', boxSizing: 'border-box'}}><Img src={staticFile(im)} style={{width: '100%', height: '100%', objectFit: 'cover'}}/></div></div>)}
+                </div>
+                <div style={{height: 52, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px'}}>
+                  <div style={{width: 34, height: 34, borderRadius: 17, border: `2px solid ${C.edge}`, display: 'grid', placeItems: 'center'}}><Tail h={20}/></div>
+                  <div><div style={{font: `700 15px ${SANS}`, color: INK}}>ugandaairlines</div><div style={{font: `500 12px ${SANS}`, color: '#777'}}>Sponsored</div></div>
+                  <div style={{marginLeft: 'auto', font: `900 16px ${SANS}`, color: INK, letterSpacing: 2}}>···</div>
+                </div>
+                <div style={{position: 'relative', width: SCRW, height: SCRW * 1.25, overflow: 'hidden'}}>
+                  <div style={{width: 1080, height: 1350, transform: `scale(${SCRW / 1080})`, transformOrigin: 'top left'}}><AdMock kind="tourist" w={1080} h={1350} headP={headP1}/></div>
+                  {tap > 0 && tap < 1 && <div style={{position: 'absolute', left: SCRW / 2 - 60, top: SCRW * 0.625 - 60, transform: `scale(${lerp(0.4, 1.15, Math.min(1, tap * 3))})`, opacity: 1 - prog(tap, 0.55, 0.45)}}>
+                    <svg width="120" height="120" viewBox="0 0 24 24"><path d={HEART_D} fill="white"/></svg></div>}
+                </div>
+                <div style={{height: 40, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 12px', background: '#EEF4FF', borderBottom: '1px solid #DCE6FF'}}>
+                  <span style={{font: `700 15px ${SANS}`, color: '#0866FF'}}>Book now</span><span style={{font: `800 16px ${SANS}`, color: '#0866FF'}}>›</span></div>
+                <div style={{height: 44, display: 'flex', alignItems: 'center', gap: 14, padding: '0 12px'}}><IGHeart s={24} fill={liked ? '#ED4956' : undefined}/><IGBubble s={24}/><IGSend s={24}/></div>
+                <div style={{padding: '0 12px', font: `700 14px ${SANS}`, color: INK}}>{liked ? '12,409' : '12,408'} likes</div>
+                <div style={{padding: '2px 12px', font: `500 14px/1.3 ${SANS}`, color: INK}}><b>ugandaairlines</b> Bwindi called. Fly direct from London.</div>
+              </div>
+            </div>
+          </PhoneFrame>
         </div>
-      </div>}
+        {t >= T.visitors - 0.1 && <div style={{position: 'absolute', left: 560, top: 660, width: 480, transform: `translateX(${-f1Out * 1200}px) rotate(2deg) scale(${spr(t, T.visitors - 0.1, BOUNCY)})`, transformOrigin: 'right top', zIndex: 7}}>
+          <div style={{padding: '22px 24px', borderRadius: 28, background: 'white', border: `4px solid ${INK}`, boxShadow: '0 16px 34px rgba(19,23,24,.15)'}}>
+            <div style={{font: `800 20px ${MONO}`, color: GREY, letterSpacing: 3}}>WHO SEES IT</div>
+            <div style={{marginTop: 8, font: `900 38px/1.05 ${SANS}`, color: INK, letterSpacing: -1}}>People dreaming of a big trip</div>
+            <div style={{marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 10}}>{['Safari', 'Wildlife', 'Adventure travel', 'London', 'Mumbai', 'Johannesburg'].map((x, k) => (
+              <div key={x} style={{padding: '6px 16px', borderRadius: 999, background: k < 3 ? GOLD : 'white', border: `3px solid ${INK}`, font: `800 24px ${SANS}`, color: INK, transform: `scale(${spr(t, T.visitors + 0.1 + k * 0.08, BOUNCY)})`}}>{x}</div>))}</div>
+            <div style={{marginTop: 16, font: `700 20px ${MONO}`, color: GREY, letterSpacing: 2}}>FORMAT · INSTAGRAM FEED</div>
+          </div>
+        </div>}
+        {t >= T.you1 + 0.3 && <div style={{position: 'absolute', left: 560, top: 1250, transform: `translateX(${-f1Out * 1200}px) rotate(3deg) scale(${spr(t, T.you1 + 0.3, BOUNCY)})`, transformOrigin: 'left center', zIndex: 8}}>
+          <div style={{padding: '18px 26px', borderRadius: '30px 30px 8px 30px', background: 'white', border: `4px solid ${INK}`, boxShadow: '0 16px 34px rgba(19,23,24,.2)', font: `800 32px ${SANS}`, color: INK}}>Wait… direct from London?</div>
+          <div style={{marginTop: 8, marginLeft: 12, font: `700 18px ${MONO}`, color: GREY}}>COMMENT · 1s</div>
+        </div>}
+        <div style={{position: 'absolute', left: 60, top: 1640, font: `700 18px ${MONO}`, color: GREY, letterSpacing: 2, opacity: f1In * (1 - f1Out)}}>INSTAGRAM FEED · CONCEPT</div>
+      </>}
       {on2 && <>
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${(1 - phIn) * 1200}px) rotate(${(1 - phIn) * 6}deg)`, transformOrigin: '540px 1200px'}}>
           <FloorShadow x={795} y={1640} w={480} a={0.25}/>
@@ -1162,7 +1210,7 @@ const CUES = [
   // swap
   c('pop_2', SH.swap + 0.1, 0.5), c('pop_3', T.stop - 0.1, 0.55), c('strike', T.flight - 0.05), c('whoosh', T.start - 0.05, 0.6), c('success', T.destination + 0.25, 0.6), c('pop_1', T.destination + 0.35, 0.4),
   // campaigns
-  c('pop_3', T.two - 0.05, 0.55), c('pop_3', T.two + 0.12, 0.55), c('whoosh', T.one1 + 0.25, 0.6), c('whoosh_soft', T.locals - 0.2, 0.5),
+  c('pop_3', T.two - 0.05, 0.55), c('pop_3', T.two + 0.12, 0.55), c('whoosh', T.one1 + 0.2, 0.6), c('whoosh_soft', T.one1 + 0.4, 0.5), c('pop_2', T.visitors - 0.1, 0.5), ...[0, 1, 2, 3, 4, 5].map((k) => c('pop_1', T.visitors + 0.1 + k * 0.08, 0.3)), ...typing(T.locals - 0.25, 'The locals have been expecting you.', 34 / (T.expecting + 0.75 - T.locals), 0.3), c('pop_3', T.you1 + 0.05, 0.55), c('notify', T.you1 + 0.3, 0.55),
   c('whoosh', SH.camp2 + 0.1, 0.6), c('pop_2', SH.camp2 + 0.5, 0.5), ...[0, 1, 2, 3, 4].map((k) => c('pop_1', SH.camp2 + 0.7 + k * 0.08, 0.35)), ...typing(T.home - 0.15, 'Home misses you too.', 20 / (T.too + 0.5 - T.home), 0.35), c('pop_2', T.too - 0.1, 0.5), c('notify', T.too + 0.15, 0.6),
   // map
   c('whoosh_soft', SH.map, 0.6), c('pop_3', T.direct - 0.05), ...['london', 'mumbai', 'joburg'].flatMap((kk) => [c('whoosh_soft', T[kk] - 0.15, 0.45), c('pop_2', T[kk] - 0.1, 0.55)]),

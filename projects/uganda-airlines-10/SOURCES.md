@@ -10,14 +10,13 @@
 All from Wikimedia Commons, free licences. Author, licence and link for every file are in
 `public/projects/uganda-airlines-10/hero/CREDITS.md` (mountain gorillas in Bwindi by Diego Delso, CC BY-SA 4.0;
 Murchison Falls by Jedesto, CC BY-SA 4.0; River Nile at Jinja by Owobusingye, CC BY 4.0; Kampala streets by Abdul majjid
-and Mutegekicliff, CC BY-SA 4.0; market by Museruka Emmanuel, CC BY-SA 4.0; Dubai skyline by Robert Bock, CC0;
-Cockfosters station by Hugh Llewelyn, CC BY-SA 2.0).
+and Mutegekicliff, CC BY-SA 4.0; market by Museruka Emmanuel, CC BY-SA 4.0; Dubai skyline by Robert Bock, CC0).
 
 ## Made for this concept
 - `hero/ai-home-dinner.png`: AI-generated image (Higgsfield, GPT Image 2.6, 19 Nov 2026): an evening family table in Uganda with an empty chair.
   Not a photo of real people or a real place; used only in the "Home misses you too." concept ad.
-- `hero/tube-placement.jpg`: our concept posters perspective-placed into the Cockfosters platform photo (Hugh Llewelyn, CC BY-SA 2.0),
-  replacing the two posters that were in the frames. Concept placement, not a real campaign.
+- Both campaigns are digital only: Campaign 01 (visitors) as an Instagram feed ad, Campaign 02 (Ugandans abroad) as an Instagram story,
+  plus a 3:1 web banner for their own homepage slot. Phone and feed UI are generic drawings (no platform logos).
 - Concept ads (`admock.jsx`, stills in `Exports/mockups/v10/`) are labelled "CONCEPT · NOT A REAL AD".
 - Music: procedural 12/8 percussion bed made by `scripts/make_groove.py` (fully synthetic, no samples); sections in `groove-sections.json`.
 - Map: Natural Earth 110m countries via the `world-atlas` package (public domain), drawn with d3-geo.
