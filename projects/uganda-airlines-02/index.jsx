@@ -72,8 +72,8 @@ const OUTRO = VOICE_END + 2.4;
 const T_FOL = {at: OUTRO + 0.04, fill: OUTRO + 0.31, button: OUTRO + 0.71, cursorIn: OUTRO + 0.85, click: OUTRO + 1.31, handle: OUTRO + 1.77};
 const END = OUTRO + 3.9;
 
-const PUNCH_FROM = T.so - 0.08, PUNCH_TO = T.because - 0.12;
-const TOUR_FROM = T.twoB - 0.15, TOUR_TO = T.compare - 0.45;
+const PUNCH_FROM = T.so - 0.08, PUNCH_TO = T.emDoesnt - 0.35;
+const TOUR_FROM = T.twoB - 0.15, TOUR_TO = T.compare - 0.25;
 // ---------- motion helpers ----------
 const spr = (t, at, cfg = {damping: 12, stiffness: 170, mass: 0.7}) => (t < at ? 0 : spring({frame: (t - at) * 30, fps: 30, config: cfg}));
 const SOFT = {damping: 15, stiffness: 120, mass: 0.9};
@@ -544,7 +544,7 @@ const Editor = ({t, at, out, audience, line, typeFrom, typeTo, hiWord, hiAt, pho
               {seg(hiEnd, line.length)}
               {fine && t >= fine.at && <span style={{color: RED}}>*</span>}
               <span style={{opacity: t >= typeFrom - 0.1 && t < typeTo + 0.3 && Math.floor(t * 3) % 2 === 0 ? 1 : 0, color: RED}}>|</span>
-              {fine && t >= fine.at && <div style={{position: 'absolute', right: -14, bottom: -46, padding: '12px 20px', background: GOLD, border: `4px solid ${INK}`, borderRadius: 12, font: `700 26px ${MONO}`, color: INK, letterSpacing: 0,
+              {fine && t >= fine.at && <div style={{position: 'absolute', right: -14, bottom: -46, padding: '12px 20px', background: GOLD, border: `4px solid ${INK}`, borderRadius: 12, font: `800 34px ${MONO}`, color: INK, letterSpacing: 0,
                 transform: `rotate(-3deg) scale(${spr(t, fine.at, BOUNCY)})`, boxShadow: '0 14px 30px rgba(19,23,24,.25)', whiteSpace: 'nowrap'}}>{fine.text}</div>}
             </div>
           </div>
