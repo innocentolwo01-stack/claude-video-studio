@@ -209,3 +209,53 @@ export const CoinStream = ({t, at, from, to, n = 14, dur = 1.6, color = '#F6C54A
       font: `900 26px ${SANS}`, color: '#8A5E0E', transform: `rotate(${u * 360 + i * 30}deg) scale(${lerp(1, 0.6, u)})`}}>{sign}</div>;
   });
 };
+
+// ---------- 3D coverflow carousel (curved wall grid + reflections) ----------
+// cards: [{render: (active) => JSX}] ; angle (deg) = carousel rotation (card i is centred when angle = i * step)
+export const CurvedGrid = ({cx = 540, cy = 980, R = 820, h = 1400, color = '#FFFFFF', opacity = 0.14, spin = 0}) => {
+  const lines = [];
+  for (let a = -84; a <= 84; a += 10) {
+    const aa = ((a + (spin % 12)) * Math.PI) / 180;
+    const x = cx + R * Math.sin(aa), depth = Math.cos(aa);
+    lines.push(<line key={'v' + a} x1={x} y1={cy - h / 2 * (0.75 + 0.25 * depth)} x2={x} y2={cy + h / 2 * (0.75 + 0.25 * depth)} stroke={color} strokeWidth={1.6 * (0.4 + 0.6 * depth)} opacity={opacity * (0.3 + 0.7 * depth)}/>);
+  }
+  for (let k = -6; k <= 6; k++) {
+    const y = cy + k * (h / 12);
+    const bow = k * 34;  // horizontal lines bow toward the viewer like a cylinder wall
+    lines.push(<path key={'h' + k} d={`M ${cx - R} ${y - bow * 0.6} Q ${cx} ${y + bow} ${cx + R} ${y - bow * 0.6}`} fill="none" stroke={color} strokeWidth="1.4" opacity={opacity * 0.8}/>);
+  }
+  return <svg width="1080" height="1920" style={{position: 'absolute', inset: 0}}>{lines}</svg>;
+};
+
+export const Coverflow = ({t, cards, angle, cx = 540, cy = 980, R = 760, cw = 440, ch = 780, perspective = 1700, reflect = true, activeIndex}) => {
+  const n = cards.length, step = 360 / n;
+  const items = cards.map((card, i) => {
+    let a = i * step - angle;
+    a = ((a + 180) % 360 + 360) % 360 - 180;  // -180..180
+    return {card, i, a};
+  }).filter((x) => Math.abs(x.a) < 100).sort((p, q) => Math.abs(q.a) - Math.abs(p.a));
+  return (
+    <div style={{position: 'absolute', inset: 0, perspective, perspectiveOrigin: `${cx}px ${cy - 40}px`}}>
+      {items.map(({card, i, a}) => {
+        const near = 1 - Math.min(1, Math.abs(a) / 60);
+        const active = activeIndex === i;
+        const face = (
+          <div style={{width: cw, height: ch, borderRadius: 40, overflow: 'hidden', position: 'relative', background: '#111',
+            boxShadow: `0 ${30 + 30 * near}px ${60 + 40 * near}px rgba(0,0,0,${0.25 + 0.25 * near})`, border: '6px solid #0E1116'}}>
+            {card.render(active)}
+            <div style={{position: 'absolute', inset: 0, background: `rgba(10,14,22,${(1 - near) * 0.45})`}}/>
+          </div>
+        );
+        return (
+          <div key={i} style={{position: 'absolute', left: cx - cw / 2, top: cy - ch / 2, width: cw, height: ch, transformStyle: 'preserve-3d',
+            transform: `translateX(${Math.sin(a * Math.PI / 180) * R * 0.95}px) translateZ(${(Math.cos(a * Math.PI / 180) - 1) * R * 2.4}px) rotateY(${a * 1.05}deg)`,
+            filter: `blur(${(1 - near) * 1.5}px)`}}>
+            {face}
+            {reflect && <div style={{position: 'absolute', left: 0, top: ch + 14, width: cw, height: ch, transform: 'scaleY(-1)', opacity: 0.22 * (0.4 + 0.6 * near),
+              WebkitMaskImage: 'linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 35%)', maskImage: 'linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 35%)'}}>{face}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
