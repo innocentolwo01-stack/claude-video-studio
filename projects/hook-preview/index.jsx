@@ -2,11 +2,11 @@
 import React from 'react';
 import {Composition, registerRoot, AbsoluteFill, Audio, Img, staticFile, Easing, spring} from 'remotion';
 import {useT, Background, Captions, SANS, clamp, lerp, pop, prog, enter, hexA, Chip} from '../../kit/kit.jsx';
-import {Coverflow, CurvedGrid, CameraPush, Shine} from '../../kit/premium.jsx';
+import {WallCarousel, FrontCard, Shine} from '../../kit/premium.jsx';
 import {SoundLayer, MUSIC, c, ticks} from '../../kit/audio.jsx';
-import WORDS from '../monzo-demo-02/words.json';
-import META from '../monzo-demo-02/meta.json';
-import {CAPS} from '../monzo-demo-02/caps.js';
+import WORDS from '../monzo-demo-03/words.json';
+import META from '../monzo-demo-03/meta.json';
+import {CAPS} from '../monzo-demo-03/caps.js';
 
 const NAVY = '#14233C', CORAL = '#FF4F40';
 const P = (f) => `projects/monzo-paid-ads-01/${f}`;
@@ -37,6 +37,9 @@ const MonzoFace = (active) => (
     {active && <Shine t={0} at={0} strength={0.25} radius={34}/>}
   </div>
 );
+const PhotoCard = (img) => () => (
+  <div style={{position: 'absolute', inset: 0, background: '#222'}}><Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(.6)'}}/></div>
+);
 const CARDS = [
   {render: MonzoFace},
   {render: BrandCard({name: 'Ryanair', ep: 'EP 1', color: '#073590', img: R1('img/plane-landing.png')})},
@@ -48,33 +51,50 @@ const CARDS = [
   {render: BrandCard({name: 'Duolingo', ep: 'EP ?', color: '#3E9F02'})},
   {render: BrandCard({name: 'Red Bull', ep: 'EP ?', color: '#1A2B5C'})},
   {render: BrandCard({name: 'easyJet', ep: 'EP ?', color: '#E35A00'})},
+  {render: PhotoCard(P('photos/02-barcelona-taxi.jpg'))},
+  {render: PhotoCard(P('photos/04-reception-lounge-at-amantaka-luxury-reso.jpg'))},
+  {render: PhotoCard(P('photos/01-caf-coffee-day-in-kempegowda-airport-aug.jpg'))},
+  {render: PhotoCard(R1('img/poster-nofilter.png'))},
 ];
 
+// front-card brand flicker list (names only) — it ticks through these while the wall spins, then lands on Monzo
+const FLICK = [['Ryanair', '#073590'], ['Nike', '#111111'], ['Spotify', '#1DB954'], ['Netflix', '#E50914'], ['Airbnb', '#FF5A5F'], ['IKEA', '#0058A3'], ['Duolingo', '#58CC02'], ['easyJet', '#FF6600']];
 const Hook = () => {
   const t = useT();
-  const n = CARDS.length, step = 360 / n;
-  // spin: starts with the voice, decelerates onto card 0 (Monzo) exactly on the word, then a small spring settle
-  const t0 = Math.max(0.15, T_IF - 0.1);
-  const turns = 2;
-  const u = clamp((t - t0) / (T_MZ - t0));
-  const eased = 1 - Math.pow(1 - u, 3.2);
-  const settle = t > T_MZ ? spring({frame: (t - T_MZ) * 30, fps: 30, config: {damping: 9, stiffness: 120, mass: 0.6}}) : 0;
-  const angle = -(turns * 360) * (1 - eased) + (t > T_MZ ? (1 - settle) * -6 : 0);
+  const FOR = WORDS.find((x) => x.w.startsWith('for')).end;  // spin begins as "for…" ends
+  const tS = FOR - 0.15;
+  const u = clamp((t - tS) / (T_MZ - tS));
+  const eased = 1 - Math.pow(1 - u, 3);
+  const settle = t > T_MZ ? spring({frame: (t - T_MZ) * 30, fps: 30, config: {damping: 10, stiffness: 140, mass: 0.6}}) : 1;
+  // the wall drifts slowly before, spins ~1.5 turns during the pause, overshoots and settles on the word
+  const angle = t < tS ? t * 6 : tS * 6 + 540 * eased + (t > T_MZ ? (1 - settle) * 14 : 0);
   const landed = t >= T_MZ;
-  const zoom = landed ? lerp(1, 1.08, prog(t, T_MZ + 0.15, 0.9, Easing.inOut(Easing.cubic))) : lerp(0.92, 1, prog(t, 0, 1.2));
+  // front card ticks through brands with the spin, slowing down
+  const ticksDone = Math.floor(18 * eased);
+  const [fname, fcol] = FLICK[ticksDone % FLICK.length];
+  const flickBlur = !landed && t >= tS ? Math.max(0, 6 * (1 - eased)) : 0;
+  const push = landed ? lerp(1, 1.05, prog(t, T_MZ + 0.2, 1.0, Easing.inOut(Easing.cubic))) : 1;
   return (
     <AbsoluteFill>
       <Background theme="brand"/>
-      <CurvedGrid spin={-angle} opacity={0.22} cy={1000} R={900}/>
-      <div style={{position: 'absolute', inset: 0, transform: `scale(${zoom})`, transformOrigin: '540px 980px'}}>
-        <Coverflow t={t} cards={CARDS} angle={-angle} activeIndex={landed ? 0 : -1} R={700} cw={520} ch={920} cy={1000} perspective={1500}/>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '540px 1000px'}}>
+        <WallCarousel t={t} cards={CARDS} angle={angle} R={1250} cw={440} ch={760} dim={0.3}/>
+        <FrontCard t={t} at={0.1} y={1020} outline="#FFFFFF" pill={<span style={{font: `900 64px ${SANS}`, color: '#0B0F18', letterSpacing: -1}}>{landed ? <>EP <span style={{color: CORAL}}>2</span></> : <>EP <span style={{color: CORAL}}>?</span></>}</span>}>
+          {!landed ? (
+            <div style={{position: 'absolute', inset: 0, background: t < tS ? '#EEF1F6' : fcol, display: 'grid', placeItems: 'center'}}>
+              {t < tS ? <div style={{textAlign: 'center'}}>
+                  <div style={{width: 150, height: 150, margin: '0 auto', borderRadius: 75, border: `6px solid ${NAVY}`, display: 'grid', placeItems: 'center', font: `400 110px ${SANS}`, color: NAVY}}>?</div>
+                  <div style={{marginTop: 30, font: `900 54px ${SANS}`, color: '#0B0F18'}}>WHICH BRAND?</div></div>
+                : <div style={{font: `900 96px ${SANS}`, color: 'white', letterSpacing: -3, filter: `blur(${flickBlur}px)`}}>{fname}</div>}
+              <div style={{position: 'absolute', inset: 22, borderRadius: 44, border: `5px dashed ${t < tS ? hexA(NAVY, 0.35) : 'rgba(255,255,255,.35)'}`}}/>
+            </div>
+          ) : <MonzoFace active/>}
+        </FrontCard>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center', font: `900 60px ${SANS}`, color: 'white', letterSpacing: -2, ...enter(t, 0.1)}}>IF I RAN THE PAID ADS FOR…</div>
-      {landed && <div style={{position: 'absolute', left: 0, right: 0, top: 1600, textAlign: 'center', transform: `scale(${pop(t, T_MZ + 0.08)})`}}><Chip color="white" bg={CORAL} style={{font: `900 32px ${SANS}`, padding: '12px 26px'}}>Episode 2 · Monzo</Chip></div>}
       <Captions phrases={CAPS.slice(0, 3)} theme="dark"/>
       <Audio src={staticFile(META.voice)}/>
-      <SoundLayer cues={[c('whoosh', t0, 0.7), ...ticks(t0 + 0.05, T_MZ - 0.05, 20, 'out', 'tick_a', 0.4), c('success', T_MZ), c('pop_4', T_MZ + 0.08)]} music={MUSIC} voiceLufs={META.voiceLufs}/>
+      <SoundLayer cues={[c('whoosh', tS, 0.8), ...ticks(tS + 0.05, T_MZ - 0.04, 18, 'out', 'tick_a', 0.45), c('success', T_MZ), c('pop_4', T_MZ + 0.05)]} music={MUSIC} voiceLufs={META.voiceLufs}/>
     </AbsoluteFill>
   );
 };
-registerRoot(() => <Composition id="Reel" component={Hook} durationInFrames={180} fps={30} width={1080} height={1920}/>);
+registerRoot(() => <Composition id="Reel" component={Hook} durationInFrames={210} fps={30} width={1080} height={1920}/>);

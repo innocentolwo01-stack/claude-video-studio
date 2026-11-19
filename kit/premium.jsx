@@ -259,3 +259,54 @@ export const Coverflow = ({t, cards, angle, cx = 540, cy = 980, R = 760, cw = 44
     </div>
   );
 };
+
+// ---------- panoramic wall carousel (viewer inside a cylinder of cards) + a big card floating in front ----------
+// angle: ring rotation in degrees. cards: [{render}] behind; the front card is rendered by the caller on top.
+export const WallCarousel = ({t, cards, angle, cy = 1000, R = 1150, cw = 400, ch = 700, perspective = 900, gridColor = '#FFFFFF', gridOpacity = 0.16, dim = 0.35}) => {
+  const n = cards.length, step = 360 / n;
+  const items = [];
+  cards.forEach((card, i) => {
+    let a = i * step + angle;
+    a = ((a + 180) % 360 + 360) % 360 - 180;
+    if (Math.abs(a) < 88) items.push({card, i, a});
+  });
+  items.sort((p, q) => Math.abs(p.a) - Math.abs(q.a));  // far (centre) first, near (edges) last
+  const place = (a, extra = '') => `translate3d(${Math.sin(a * Math.PI / 180) * R}px, 0px, ${-Math.cos(a * Math.PI / 180) * R + R * 0.62}px) rotateY(${-a}deg) ${extra}`;
+  // wall grid: vertical ribs + horizontal bands on the same cylinder
+  const ribs = [];
+  for (let k = -12; k <= 12; k++) {
+    const a = k * 7.5 + (angle % 7.5);
+    if (Math.abs(a) > 86) continue;
+    ribs.push(<div key={'r' + k} style={{position: 'absolute', left: 540 - 1, top: cy - 900, width: 2, height: 1800, background: gridColor, opacity: gridOpacity, transform: place(a)}}/>);
+  }
+  const bands = [-3, -2, -1, 0, 1, 2, 3].map((k) => (
+    <div key={'b' + k} style={{position: 'absolute', left: 0, right: 0, top: cy + k * 230, height: 2, background: gridColor, opacity: gridOpacity * 0.7,
+      transform: `perspective(${perspective}px) rotateX(${k * -9}deg)`, transformOrigin: `540px ${-k * 230}px`}}/>
+  ));
+  return (
+    <div style={{position: 'absolute', inset: 0, perspective, perspectiveOrigin: `540px ${cy}px`, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d'}}>
+        {bands}{ribs}
+        {items.map(({card, i, a}) => (
+          <div key={i} style={{position: 'absolute', left: 540 - cw / 2, top: cy - ch / 2, width: cw, height: ch, transform: place(a), borderRadius: 26, overflow: 'hidden',
+            boxShadow: '0 20px 50px rgba(0,0,0,.35)', filter: `blur(${1.2 + (1 - Math.abs(a) / 90) * 1.5}px) saturate(.8)`}}>
+            {card.render(false)}
+            <div style={{position: 'absolute', inset: 0, background: `rgba(10,14,22,${dim})`}}/>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// big outlined phone-shaped card in front + pill above (the reference's "front card")
+export const FrontCard = ({t, at = 0, x = 540, y = 1000, w: W = 500, h: H = 880, outline = '#0B0F18', pill, children, scale = 1}) => {
+  const s = pop(t, at, 0.4) * scale;
+  return (
+    <div style={{position: 'absolute', left: x - W / 2, top: y - H / 2, width: W, height: H, transform: `scale(${s})`}}>
+      {pill && <div style={{position: 'absolute', left: '50%', top: -150, transform: 'translateX(-50%)', padding: '18px 56px', borderRadius: 999, background: 'white', border: `7px solid ${outline}`,
+        boxShadow: '0 18px 40px rgba(0,0,0,.25)', whiteSpace: 'nowrap'}}>{pill}</div>}
+      <div style={{position: 'absolute', inset: 0, borderRadius: 64, background: 'white', border: `10px solid ${outline}`, boxShadow: '0 50px 100px rgba(0,0,0,.45)', overflow: 'hidden'}}>{children}</div>
+    </div>
+  );
+};
