@@ -10,7 +10,7 @@ export const BRAND = {
   // main accent (selection boxes, buttons, active states)
   accent: '#073590',
   // episode palette (subject = Ryanair; colours from Ryanair's media centre via Simple Icons): navy chapters, yellow highlights
-  dark: '#06276B', darkCard: '#0B3A8F', darkCardLine: '#1D4FA8', highlight: '#F1C933', secondary: '#F1C933',
+  dark: '#06276B', darkCard: '#0B3A8F', darkCardLine: '#1D4FA8', highlight: '#F1C933', secondary: '#F1C933', brandBg: '#073590',
   // mascot: null = no mascot (a round brand badge with your initial stands in for it),
   // or a 1280×1280 transparent PNG path inside public/, e.g. 'styles/my-style/head.png'
   character: null,

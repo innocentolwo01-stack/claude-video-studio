@@ -66,12 +66,16 @@ export const Background = ({theme = 'white'}) => {
         <pattern id="bg-grid" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform={`translate(${(t * 2.2) % 72} ${(t * 1.3) % 72})`}>
           <path d="M72 0H0V72" stroke="#111" strokeWidth="1.8" fill="none" opacity=".2"/>
         </pattern>
+        <pattern id="bg-grid-brand" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform={`translate(${(t * 2.2) % 72} ${(t * 1.3) % 72})`}>
+          <path d="M72 0H0V72" stroke={theme === 'accent' ? (BRAND.accent ?? '#111') : '#FFFFFF'} strokeWidth="1.8" fill="none" opacity={theme === 'accent' ? '.22' : '.13'}/>
+        </pattern>
         <pattern id="bg-dots" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform={`translate(${(t * 2.2) % 38} ${(t * 1.3) % 38})`}>
           <circle cx="3" cy="3" r="2.3" fill="white" opacity=".26"/>
         </pattern>
       </defs>
-      <rect width="1080" height="1920" fill={white ? '#FFFFFF' : C.dark}/>
-      <rect width="1080" height="1920" fill={white ? 'url(#bg-grid)' : 'url(#bg-dots)'} mask="url(#bg-mask)"/>
+      {/* themes: white (MR default), dark (chapter), brand = full brand-colour field (BRAND.brandBg), accent = brand secondary colour */}
+      <rect width="1080" height="1920" fill={white ? '#FFFFFF' : theme === 'brand' ? (BRAND.brandBg ?? C.dark) : theme === 'accent' ? (BRAND.secondary ?? '#F1C933') : C.dark}/>
+      <rect width="1080" height="1920" fill={white ? 'url(#bg-grid)' : theme === 'brand' || theme === 'accent' ? 'url(#bg-grid-brand)' : 'url(#bg-dots)'} mask="url(#bg-mask)"/>
     </svg>
   );
 };
