@@ -258,16 +258,17 @@ export const Customizer = ({t, at, x = 90, y = 1080, w = 900, font, color, motio
 export const customizerTarget = (x, y, w, rowIdx, frac) => [x + 34 + 170 + frac * (w - 68 - 170), y + 10 + rowIdx * 100 + 50];
 
 // ---------- Guide booklet ----------
-export const GuideBook = ({t, w = 380, h = 500, handle = BRAND.handle}) => (
+// title: [line1 (sans), line2 (serif italic), line3 (sans)] — defaults to the original guide; tag: the pill text; colors: [light, mid, dark]
+export const GuideBook = ({t, w = 380, h = 500, handle = BRAND.handle, title = ['AI video', 'editing,', 'my way.'], tag = 'THE GUIDE', colors}) => (
   <div style={{position: 'relative', width: w, height: h}}>
     {[3, 2, 1].map((k) => <div key={k} style={{position: 'absolute', left: k * 7, top: k * 7, width: w, height: h, borderRadius: 18, background: 'white', border: `2px solid ${C.edge}`}}/>)}
-    <div style={{position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', background: `linear-gradient(160deg, #5B8CF0, ${C.blue} 45%, #1F3FA8)`, border: '2px solid #1F3FA8', boxShadow: '0 30px 70px rgba(31,63,168,.35)'}}>
+    <div style={{position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', background: `linear-gradient(160deg, ${(colors ?? ['#5B8CF0'])[0]}, ${(colors ?? [0, C.blue])[1]} 45%, ${(colors ?? [0, 0, '#1F3FA8'])[2]})`, border: `2px solid ${(colors ?? [0, 0, '#1F3FA8'])[2]}`, boxShadow: '0 30px 70px rgba(31,63,168,.35)'}}>
       <div style={{position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,.08) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,.08) 1.5px, transparent 1.5px)', backgroundSize: '36px 36px'}}/>
-      <div style={{position: 'absolute', left: 30, top: 30, padding: '6px 14px', borderRadius: 999, background: 'rgba(255,255,255,.18)', color: 'white', font: `800 17px ${SANS}`, letterSpacing: 2}}>THE GUIDE</div>
+      <div style={{position: 'absolute', left: 30, top: 30, padding: '6px 14px', borderRadius: 999, background: 'rgba(255,255,255,.18)', color: 'white', font: `800 17px ${SANS}`, letterSpacing: 2}}>{tag}</div>
       <div style={{position: 'absolute', left: 30, right: 30, top: 96, color: 'white'}}>
-        <div style={{font: `800 46px/1 ${SANS}`, letterSpacing: -1.5}}>AI video</div>
-        <div style={{font: `italic 400 60px/1 ${SERIF}`}}>editing,</div>
-        <div style={{font: `800 46px/1.05 ${SANS}`, letterSpacing: -1.5}}>my way.</div>
+        <div style={{font: `800 46px/1 ${SANS}`, letterSpacing: -1.5}}>{title[0]}</div>
+        <div style={{font: `italic 400 60px/1 ${SERIF}`}}>{title[1]}</div>
+        <div style={{font: `800 46px/1.05 ${SANS}`, letterSpacing: -1.5}}>{title[2]}</div>
       </div>
       <div style={{position: 'absolute', left: 30, bottom: 28, display: 'flex', alignItems: 'center', gap: 12}}>
         <div style={{position: 'relative', width: 58, height: 58, borderRadius: 29, background: 'white', overflow: 'hidden'}}><Head t={t} x={29} y={32} size={64}/></div>
@@ -278,7 +279,7 @@ export const GuideBook = ({t, w = 380, h = 500, handle = BRAND.handle}) => (
 );
 
 // ---------- CommentCTA: comment bar types the keyword, comment flies to the head, guide pops out ----------
-export const CommentCTA = ({t, at, keyword = 'EDIT', typeAt, sendAt, guideAt, head = [540, 700], igLogo, barY = 1330}) => {
+export const CommentCTA = ({t, at, keyword = 'EDIT', typeAt, sendAt, guideAt, head = [540, 700], igLogo, barY = 1330, guide = {}}) => {
   const barIn = prog(t, at, 0.4);
   const barOut = prog(t, sendAt + 0.25, 0.35, Easing.in(Easing.cubic));
   const n = Math.floor(clamp((t - typeAt) / 0.3, 0, 1) * keyword.length);
@@ -313,7 +314,7 @@ export const CommentCTA = ({t, at, keyword = 'EDIT', typeAt, sendAt, guideAt, he
       )}
       {t >= guideAt && (
         <div style={{position: 'absolute', left: gx, top: gy, transform: `translate(-50%, -50%) scale(${lerp(0.15, 1, g)}) rotate(${lerp(-25, -4, g)}deg)`}}>
-          <GuideBook t={t}/>
+          <GuideBook t={t} {...guide}/>
         </div>
       )}
       {dm && (

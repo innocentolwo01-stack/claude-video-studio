@@ -447,7 +447,8 @@ const S_MAIN2 = () => {
       <Plan t={t}/>
       {t < T.comment + 0.15 && <HeadCursor t={t} from={T.so - 0.05} path={CUR2} clicks={CLICKS2} size={130}/>}
       {CLICKS2.map((at, i) => <Ripple key={i} t={t} at={at} x={[400, 870, 300, 400][i]} y={[690, 1080, 820, 820][i]}/>)}
-      {t >= T.comment + 0.1 && <CommentCTA t={t} at={T.comment + 0.15} keyword="RYANAIR" typeAt={T.ryLast - 0.1} sendAt={T.teardown + 0.2} guideAt={T.teardown + 0.5} head={[540, 760]}/>}
+      {t >= T.comment + 0.1 && <CommentCTA t={t} at={T.comment + 0.15} keyword="RYANAIR" typeAt={T.ryLast - 0.1} sendAt={T.teardown + 0.2} guideAt={T.teardown + 0.5} head={[540, 760]}
+        guide={{title: ['Ryanair', 'ad teardown', '+ 3 concepts'], tag: 'THE BREAKDOWN', colors: ['#2F5FC0', NAVY, '#041F55']}}/>}
       {t >= T.comment + 0.1 && <Actor t={t} appear={T.comment + 0.2} size={240} badge={1} ring={YEL} boil={0.4} trail={false} boops={[T.teardown + 0.6]} path={[{t: 0, x: 540, y: 760}]}
         states={[{from: T.comment + 0.2, to: T.teardown + 0.5, mood: 'talk', look: [540, 1350]}, {from: T.teardown + 0.5, to: END, mood: 'happy'}]}/>}
     </AbsoluteFill>

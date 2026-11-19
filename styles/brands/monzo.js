@@ -10,7 +10,7 @@ export const BRAND = {
   // main accent (selection boxes, buttons, active states)
   accent: '#FF4F40',
   // episode palette (subject = Monzo): Hot Coral #FF4F40 (commonly cited, not official), navy #14233C (Simple Icons, monzo.com/press)
-  dark: '#14233C', darkCard: '#1E3150', darkCardLine: '#2D4366', highlight: '#FF4F40', secondary: '#14233C',
+  dark: '#14233C', darkCard: '#1E3150', darkCardLine: '#2D4366', highlight: '#FF4F40', secondary: '#FF4F40', brandBg: '#14233C',
   // mascot: null = no mascot (a round brand badge with your initial stands in for it),
   // or a 1280×1280 transparent PNG path inside public/, e.g. 'styles/my-style/head.png'
   character: null,
