@@ -20,7 +20,7 @@ m = json.loads(re.findall(r'\{[^{}]*\}', log)[-1])
 print(f"pass 1: I={m['input_i']} LUFS, TP={m['input_tp']} dBTP, LRA={m['input_lra']}")
 af = (f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
       f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.src, '-af', af, '-ar', '48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', a.out], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a.src, '-af', af, '-ar', '48000', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', a.out], check=True)
 chk = subprocess.run(['ffmpeg', '-hide_banner', '-i', a.out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 summary = chk[chk.rfind('Summary:'):]
 i = re.search(r'I:\s+(-?[\d.]+) LUFS', summary).group(1)

@@ -27,7 +27,7 @@ while a.version is None and os.path.exists(os.path.join(ROOT, 'Exports', f'{a.na
 out = os.path.join('Exports', f'{a.name}-{"draft" if a.draft else f"v{v:02d}"}.mp4')
 raw = os.path.join('Exports', f'.{a.name}-raw.mp4')
 npx = shutil.which('npx') or 'npx'
-cmd = [npx, 'remotion', 'render', entry, 'Reel', out if a.draft else raw, '--codec=h264', '--crf=18']
+cmd = [npx, 'remotion', 'render', entry, 'Reel', out if a.draft else raw, '--codec=h264', '--crf=18', '--pixel-format=yuv420p']
 if a.draft:
     cmd.append('--scale=0.5')
 subprocess.run(cmd, cwd=ROOT, check=True)
