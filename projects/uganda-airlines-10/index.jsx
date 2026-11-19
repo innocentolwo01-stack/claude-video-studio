@@ -675,7 +675,7 @@ const Table = ({t}) => {
 };
 
 // ===================== 7. UGANDA — the word, the flag, the crane =====================
-const FILL = [IMG.falls, IMG.luwum, IMG.cassava, IMG.jinja, IMG.g3];
+const FILL = [IMG.falls, IMG.cassava, IMG.jinja, IMG.luwum, IMG.g3];
 const UgWord = ({t}) => {
   if (t >= SH.montage + 0.4) return null;
   const word = spr(t, T.ug - 0.07, {damping: 8, stiffness: 240, mass: 0.6});
@@ -691,9 +691,13 @@ const UgWord = ({t}) => {
           transformOrigin: 'left', opacity: (col === GOLD ? 0 : 1) * (1 - outP)}}/>
       ))}
       <div style={{position: 'absolute', left: 0, right: 0, top: 960, height: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: 1 - outP, filter: outP > 0 ? `blur(${outP * 14}px)` : undefined}}>
-        <div style={{transform: `scale(${scale}) rotate(${(1 - word) * -6}deg)`, font: `900 212px/1 ${SANS}`, letterSpacing: -5, whiteSpace: 'nowrap',
-          backgroundImage: `url(${staticFile(FILL[k])})`, backgroundSize: 'cover', backgroundPosition: '50% 50%', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
-          WebkitTextStroke: `5px ${INK}`, filter: 'drop-shadow(9px 9px 0 white) drop-shadow(0 18px 30px rgba(19,23,24,.35))', padding: '0 20px'}}>UGANDA</div>
+        <div style={{position: 'relative', transform: `scale(${scale}) rotate(${(1 - word) * -6}deg)`, font: `900 212px/1 ${SANS}`, letterSpacing: -5, whiteSpace: 'nowrap'}}>
+          {/* back layer: solid ink outline + offset white shadow (hides the font's overlapping contours) */}
+          <div style={{color: INK, WebkitTextStroke: `12px ${INK}`, padding: '0 20px', filter: 'drop-shadow(9px 9px 0 white) drop-shadow(0 18px 30px rgba(19,23,24,.35))'}}>UGANDA</div>
+          {/* front layer: the country inside the letters */}
+          <div style={{position: 'absolute', left: 0, top: 0, padding: '0 20px', backgroundImage: `url(${staticFile(FILL[k])})`, backgroundSize: 'cover', backgroundPosition: '50% 50%',
+            WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'saturate(1.25) contrast(1.08) brightness(1.18)'}}>UGANDA</div>
+        </div>
       </div>
       {/* the crane crosses the flag */}
       {craneU > 0 && craneU < 1 && <div style={{position: 'absolute', left: lerp(-220, 1180, craneU), top: 560 + Math.sin(craneU * Math.PI * 4) * 18, transform: `rotate(${Math.sin(craneU * Math.PI * 4 + 1) * 6}deg)`,
@@ -788,29 +792,50 @@ const Swap = ({t}) => {
   const dead = prog(t, T.flight - 0.05, 0.35);
   const hit = spr(t, T.destination + 0.25, BOUNCY);
   const [sx, sy] = shake(t, [T.stop + 0.02], 8);
-  const BX = 40, BY = 760, BW = 1000, BH = 333;
+  const BW = 968, BH = 323;
+  // their homepage, mocked as a browser: the banner slot is the hero
+  const Field = ({k, v, w}) => <div style={{width: w, padding: '10px 16px', borderRadius: 14, border: `3px solid ${C.edge}`, background: '#F6F7F9'}}>
+    <div style={{font: `700 15px ${MONO}`, color: GREY, letterSpacing: 2}}>{k}</div><div style={{font: `800 26px ${SANS}`, color: INK}}>{v}</div></div>;
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `translate(${sx}px, ${sy}px) translateY(${-out * 140}px)`}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 630, display: 'flex', justifyContent: 'center', transform: `scale(${spr(t, at0 + 0.1, BOUNCY)})`}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 470, display: 'flex', justifyContent: 'center', transform: `scale(${spr(t, at0 + 0.1, BOUNCY)})`}}>
         <div style={{padding: '10px 26px', borderRadius: 999, background: after ? GOLD : 'white', border: `5px solid ${INK}`, font: `900 34px ${SANS}`, color: INK}}>{after ? 'Our ad · concept' : 'Their ad · today'}</div>
       </div>
-      <div style={{position: 'absolute', left: BX, top: BY, width: BW, height: BH, transform: `translateY(${(1 - inS) * 700}px) scale(${lerp(0.9, 1, inS) * lerp(1, 1.04, hit)})`, opacity: clamp(inS * 2)}}>
-        <div style={{position: 'absolute', inset: 0, borderRadius: 26, overflow: 'hidden', border: `6px solid ${INK}`, boxShadow: '0 40px 80px rgba(19,23,24,.3)', background: INK}}>
-          <Img src={staticFile(AD('london.webp'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: `grayscale(${dead * 0.85}) brightness(${1 - dead * 0.15})`}}/>
-          <Img src={staticFile(IMG.ourBanner)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)`}}/>
-          {wipe > 0 && wipe < 1 && <div style={{position: 'absolute', top: 0, bottom: 0, left: `${wipe * 100}%`, width: 8, marginLeft: -4, background: GOLD, boxShadow: '0 0 24px rgba(255,212,42,.9)'}}>
-            <div style={{position: 'absolute', left: -26, top: BH / 2 - 30, width: 60, height: 60, borderRadius: 30, background: GOLD, border: `4px solid ${INK}`, display: 'grid', placeItems: 'center', font: `900 26px ${SANS}`, color: INK}}>↔</div></div>}
-          {after && <Shine t={t} at={T.destination + 0.2} period={2.2} strength={0.3} radius={20}/>}
+      <div style={{position: 'absolute', left: 30, top: 560, width: 1020, height: 700, transform: `translateY(${(1 - inS) * 800}px) scale(${lerp(0.9, 1, inS)})`, opacity: clamp(inS * 2)}}>
+        <div style={{position: 'absolute', inset: 0, borderRadius: 34, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.25)', overflow: 'hidden'}}>
+          <div style={{height: 58, background: '#EEF0F4', borderBottom: `2px solid ${C.edge}`, display: 'flex', alignItems: 'center', gap: 10, padding: '0 20px'}}>
+            {['#FF5F57', '#FEBC2E', '#28C840'].map((cc) => <div key={cc} style={{width: 16, height: 16, borderRadius: 8, background: cc}}/>)}
+            <div style={{marginLeft: 18, flex: 1, height: 34, borderRadius: 17, background: 'white', border: `2px solid ${C.edge}`, display: 'flex', alignItems: 'center', padding: '0 16px', font: `600 19px ${MONO}`, color: '#4B5563'}}>ugandairlines.com</div>
+          </div>
+          <div style={{height: 82, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px'}}>
+            <Logo w={250}/>
+            <div style={{display: 'flex', gap: 24, font: `700 21px ${SANS}`, color: '#4B5563'}}>{['Book', 'Manage', 'Experience', 'Offers'].map((x) => <span key={x}>{x}</span>)}</div>
+          </div>
+          <div style={{position: 'absolute', left: 20, top: 146, width: BW, height: BH, transform: `scale(${lerp(1, 1.03, hit)})`}}>
+            <div style={{position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', background: INK}}>
+              <Img src={staticFile(AD('london.webp'))} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: `grayscale(${dead * 0.85}) brightness(${1 - dead * 0.15})`}}/>
+              <Img src={staticFile(IMG.ourBanner)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)`}}/>
+              {wipe > 0 && wipe < 1 && <div style={{position: 'absolute', top: 0, bottom: 0, left: `${wipe * 100}%`, width: 8, marginLeft: -4, background: GOLD, boxShadow: '0 0 24px rgba(255,212,42,.9)'}}>
+                <div style={{position: 'absolute', left: -26, top: BH / 2 - 30, width: 60, height: 60, borderRadius: 30, background: GOLD, border: `4px solid ${INK}`, display: 'grid', placeItems: 'center', font: `900 26px ${SANS}`, color: INK}}>↔</div></div>}
+              {after && <Shine t={t} at={T.destination + 0.2} period={2.2} strength={0.3} radius={18}/>}
+            </div>
+            {after && <div style={{position: 'absolute', inset: -10, borderRadius: 26, border: `6px solid ${GOLD}`, opacity: 1 - prog(t, T.destination + 0.25, 0.6), transform: `scale(${1 + prog(t, T.destination + 0.25, 0.6) * 0.06})`}}/>}
+          </div>
+          <div style={{position: 'absolute', left: 20, right: 20, top: 500, display: 'flex', gap: 14, alignItems: 'stretch'}}>
+            <Field k="FROM" v="London (LGW)" w={260}/><Field k="TO" v="Entebbe (EBB)" w={260}/><Field k="DEPART" v="Any date" w={200}/>
+            <div style={{flex: 1, borderRadius: 14, background: RED, display: 'grid', placeItems: 'center', font: `900 28px ${SANS}`, color: 'white'}}>Search</div>
+          </div>
+          <div style={{position: 'absolute', left: 20, right: 20, top: 612, display: 'flex', gap: 14}}>{[0, 1, 2].map((k) => <div key={k} style={{flex: 1, height: 60, borderRadius: 14, background: '#F1F3F6'}}/>)}</div>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1300, textAlign: 'center'}}>
         {!after ? (t >= T.stop - 0.1 && <div style={{display: 'inline-block', position: 'relative', font: `900 56px ${SANS}`, color: INK, letterSpacing: -1, transform: `scale(${spr(t, T.stop - 0.1, BOUNCY)})`}}>
           Selling: <span style={{color: RED}}>the flight</span>
           <div style={{position: 'absolute', left: -10, right: -10, top: '52%', height: 10, borderRadius: 5, background: RED, transform: `scaleX(${dead})`, transformOrigin: 'left'}}/></div>)
           : <div style={{display: 'inline-block', font: `900 56px ${SANS}`, color: INK, letterSpacing: -1, transform: `scale(${spr(t, T.start + (T.destination - T.start) / 2, BOUNCY)})`}}>
             Selling: <span style={{font: `italic 400 70px ${SERIF}`, background: GOLD, padding: '0 12px', borderRadius: 8}}>the destination</span></div>}
       </div>
-      {t >= T.destination + 0.35 && <div style={{position: 'absolute', left: 0, right: 0, top: 1290, textAlign: 'center', ...enter(t, T.destination + 0.35, 0.3, 20)}}>
+      {t >= T.destination + 0.35 && <div style={{position: 'absolute', left: 0, right: 0, top: 1440, textAlign: 'center', ...enter(t, T.destination + 0.35, 0.3, 20)}}>
         <span style={{font: `800 24px ${MONO}`, color: GREY, letterSpacing: 4}}>SAME SLOT · SAME SIZE · DIFFERENT JOB</span></div>}
     </div>
   );
