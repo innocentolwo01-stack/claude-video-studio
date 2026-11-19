@@ -16,6 +16,9 @@ import {Actor} from '../../kit/character.jsx';
 import {FollowOutro} from '../../kit/cta-v3.jsx';
 import {SoundLayer, MUSIC, c, ticks, typing, stageCues} from '../../kit/audio.jsx';
 import {Shine, FrontCard} from '../../kit/premium.jsx';
+import {geoNaturalEarth1, geoPath, geoInterpolate} from 'd3-geo';
+import {feature} from 'topojson-client';
+import WORLD from 'world-atlas/countries-110m.json';
 import {CAPS} from './caps.js';
 import WORDS from './words.json';
 import META from './meta.json';
@@ -78,7 +81,7 @@ T.tourists = q('Campaign'); T.tourWord = q('Tourists'); T.destination = q('desti
 T.gorillas = q('gorillas'); T.nile = q('Nile'); T.safari = q('safari'); T.energy = q('energy'); T.kampala = q('Kampala');
 T.ugandans = q('Campaign'); T.ugWord = q('Ugandans'); T.dont = q('don'); T.ugandaNo = q('Uganda'); T.know = q('know'); T.better = q('better');
 T.home = q('home'); T.coming = T.home - 0.35; T.missing = q('missing'); T.reason = q('reason'); T.travelBack = q('back');
-T.both = q('both'); T.direct = q('direct'); T.london = q('London'); T.layover = q('layover'); T.dubai = q('Dubai'); T.sandwich = q('sandwich'); T.mortgage = q('mortgage');
+T.both = q('both'); T.direct = q('direct'); T.london = q('London'); T.mumbai = q('Mumbai'); T.joburg = q('Johannesburg'); T.lagos = q('Lagos'); T.africa = q('Africa'); T.layover = q('layover'); T.dubai = q('Dubai'); T.sandwich = q('sandwich'); T.mortgage = q('mortgage');
 T.andEnd = q('And'); T.gapEnd = q('witness'); T.becomes = q('becomes'); T.wayTo = q('way'); T.ugandaEnd = q('Uganda');
 T.wayHome = q('way'); T.homeEnd = q('home');
 
@@ -756,22 +759,45 @@ const HomeAd = ({t}) => {
   );
 };
 
-// ---------- one direct flight for both ----------
+// ---------- direct flights for both: the real route map (Natural Earth 110m countries via world-atlas, d3-geo) ----------
+// Routes = current Uganda Airlines nonstop destinations from Entebbe (Wikipedia list + July 2026 schedule report, checked 19 Nov 2026).
+// Dubai and Kinshasa are listed as suspended, so Dubai appears only as somebody else's hub (grey, for the layover joke).
 const CARD = {x: 70, y: 520, w: 940, h: 1110};
-const LON = [250, 330], EBB = [640, 900], DXB = [800, 560];
+const MAP_W = 880, MAP_H = 900;
+const EBB_LL = [32.44, 0.04];
+const NAMED = [
+  {code: 'LGW', name: 'London', ll: [-0.19, 51.15], cue: 'london', lab: [-150, -66]},
+  {code: 'BOM', name: 'Mumbai', ll: [72.87, 19.09], cue: 'mumbai', lab: [-120, 26]},
+  {code: 'JNB', name: 'Johannesburg', ll: [28.24, -26.14], cue: 'joburg', lab: [26, -22]},
+  {code: 'LOS', name: 'Lagos', ll: [3.32, 6.58], cue: 'lagos', lab: [-60, 30]},
+];
+const OTHERS = [[-0.17, 5.61], [36.93, -1.32], [39.6, -4.03], [30.14, -1.97], [29.32, -3.32], [31.6, 4.87], [45.3, 2.01], [39.2, -6.88], [37.07, -3.43], [39.22, -6.22], [28.45, -15.33], [31.09, -17.93]];
+const DXB_LL = [55.36, 25.25];
+const PROJ = geoNaturalEarth1().fitExtent([[30, 40], [MAP_W - 30, MAP_H - 40]], {type: 'MultiPoint', coordinates: [[-14, 55], [76, 55], [76, -30], [-14, -30]]});
+const GEO = geoPath(PROJ);
+const COUNTRIES = feature(WORLD, WORLD.objects.countries).features.map((f) => ({id: f.id, d: GEO(f)})).filter((f) => f.d);
+const arc = (a, b, n = 48) => {
+  const ip = geoInterpolate(a, b);
+  return Array.from({length: n + 1}, (_, i) => PROJ(ip(i / n)));
+};
+const ptsToD = (pts) => 'M ' + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ');
+const ROUTES = [...NAMED.map((c) => ({...c, pts: arc(c.ll, EBB_LL)})), ...OTHERS.map((ll, i) => ({code: 'o' + i, ll, pts: arc(ll, EBB_LL)}))];
+const VIA = [...arc(NAMED[0].ll, DXB_LL), ...arc(DXB_LL, EBB_LL).slice(1)];
+const along = (pts, p) => {
+  const f = clamp(p) * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), u = f - i;
+  const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+  return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI + 90];
+};
 const RouteCard = ({t}) => {
   const at0 = T.both - 0.1;
   const out = prog(t, T.andEnd - 0.2, 0.4, Easing.in(Easing.cubic));
   if (t < at0 || out >= 1) return null;
   const inS = spr(t, at0, SOFT);
-  const u = prog(t, T.direct - 0.05, T.london + 0.7 - T.direct, Easing.inOut(Easing.cubic));
-  const P0 = LON, P2 = EBB, P1 = [180, 760];
-  const bez = (s) => [(1 - s) ** 2 * P0[0] + 2 * (1 - s) * s * P1[0] + s * s * P2[0], (1 - s) ** 2 * P0[1] + 2 * (1 - s) * s * P1[1] + s * s * P2[1]];
-  const [px, py] = bez(u);
-  const [qx, qy] = bez(Math.min(1, u + 0.02));
-  const ang = Math.atan2(qy - py, qx - px) * 180 / Math.PI + 90;
-  const len = 1000;
-  const hubOut = prog(t, T.dubai + 0.1, 0.4);
+  const [ex, ey] = PROJ(EBB_LL);
+  const [dx, dy] = PROJ(DXB_LL);
+  const africaAt = T.africa - 0.1;
+  const viaOn = prog(t, T.layover - 0.4, 0.3), viaOut = prog(t, T.dubai + 0.1, 0.4);
+  const count = Math.round(12 * prog(t, africaAt, 0.9));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `scale(${1 - out * 0.15})`, transformOrigin: '540px 1000px'}}>
       <FloorShadow x={540} y={CARD.y + CARD.h + 40} w={900} a={0.2 * inS}/>
@@ -781,35 +807,60 @@ const RouteCard = ({t}) => {
           <div style={{position: 'absolute', right: 34, top: 44, display: 'flex', gap: 10, ...enter(t, T.both - 0.05, 0.3, 20)}}>
             {[['CAMPAIGN 1', GOLD], ['CAMPAIGN 2', 'white']].map(([l, bg]) => <div key={l} style={{padding: '8px 16px', borderRadius: 999, background: bg, border: `3px solid ${INK}`, font: `900 22px ${SANS}`, color: INK}}>{l}</div>)}
           </div>
-          <div style={{position: 'absolute', left: 30, right: 30, top: 170, bottom: 30, borderRadius: 30, overflow: 'hidden', background: '#F3F5F8', border: `3px solid ${C.edge}`,
-            backgroundImage: `radial-gradient(${hexA(INK, 0.16)} 2.2px, transparent 2.6px)`, backgroundSize: '26px 26px', opacity: prog(t, at0 + 0.15, 0.3)}}>
-            <svg width={880} height={910} style={{position: 'absolute', left: 0, top: 0}}>
-              <g opacity={(1 - hubOut * 0.75) * prog(t, at0 + 0.2, 0.4)}>
-                <path d={`M ${LON[0]} ${LON[1] - 170} Q ${DXB[0] - 80} ${LON[1] - 170} ${DXB[0]} ${DXB[1] - 170}`} fill="none" stroke="#9AA1AD" strokeWidth="6" strokeDasharray="14 14"/>
-                <path d={`M ${DXB[0]} ${DXB[1] - 170} Q ${DXB[0] + 10} ${EBB[1] - 230} ${EBB[0]} ${EBB[1] - 170}`} fill="none" stroke="#9AA1AD" strokeWidth="6" strokeDasharray="14 14"/>
-                <circle cx={DXB[0]} cy={DXB[1] - 170} r="14" fill="#9AA1AD"/>
-              </g>
-              <path d={`M ${P0[0]} ${P0[1] - 170} Q ${P1[0]} ${P1[1] - 170} ${P2[0]} ${P2[1] - 170}`} fill="none" stroke={RED} strokeWidth="10" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len * (1 - u)}/>
+          <div style={{position: 'absolute', left: 30, right: 30, top: 170, bottom: 30, borderRadius: 30, overflow: 'hidden', background: '#EEF3F8', border: `3px solid ${C.edge}`, opacity: prog(t, at0 + 0.15, 0.3)}}>
+            <svg width={MAP_W} height={MAP_H} style={{position: 'absolute', left: 0, top: 0}}>
+              {COUNTRIES.map((c) => <path key={c.id} d={c.d} fill={c.id === '800' ? GOLD : '#D9DFE7'} stroke={c.id === '800' ? INK : '#FFFFFF'} strokeWidth={c.id === '800' ? 2.5 : 1}/>)}
+              {/* somebody else's hub: London → Dubai → Entebbe, dashed grey, struck on "no layover in Dubai" */}
+              {viaOn > 0 && <path d={ptsToD(VIA)} fill="none" stroke="#8A93A3" strokeWidth={5} strokeDasharray="12 12" opacity={viaOn * (1 - viaOut * 0.7)}/>}
+              {ROUTES.map((r) => {
+                const named = r.cue != null;
+                const at = named ? T[r.cue] - 0.15 : africaAt + (Number(r.code.slice(1)) * 0.07);
+                const p = prog(t, at, named ? 0.7 : 0.5, Easing.inOut(Easing.cubic));
+                if (p <= 0) return null;
+                return <path key={r.code} d={ptsToD(r.pts)} fill="none" stroke={named ? RED : INK} strokeWidth={named ? 7 : 3.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={named ? 1 : 0.75}/>;
+              })}
             </svg>
-            <div style={{position: 'absolute', left: DXB[0] - 150, top: DXB[1] - 170 + 26, display: 'flex', alignItems: 'center', gap: 10, padding: '8px 14px', borderRadius: 14, background: 'white', border: `3px solid ${C.edge}`,
-              opacity: (1 - hubOut * 0.55) * prog(t, at0 + 0.3, 0.3)}}>
-              <div style={{font: `800 22px ${MONO}`, color: '#5A6475', textDecoration: hubOut > 0.5 ? 'line-through' : 'none'}}>LAYOVER · DUBAI</div>
-            </div>
-            {t >= T.sandwich - 0.05 && <div style={{position: 'absolute', left: DXB[0] - 190, top: DXB[1] - 170 + 100, padding: '10px 18px', borderRadius: 14, background: GOLD, border: `4px solid ${INK}`, font: `900 28px ${SANS}`, color: INK,
-              transform: `rotate(-5deg) scale(${spr(t, T.sandwich - 0.05, BOUNCY)})`}}>
-              <span style={{position: 'relative'}}>Sandwich: priced like a mortgage<span style={{position: 'absolute', left: -4, top: '50%', height: 6, borderRadius: 3, background: RED, width: `${prog(t, T.mortgage + 0.3, 0.25) * 104}%`}}/></span></div>}
-            {[[LON, 'London', 'LGW', T.london - 0.1], [EBB, 'Entebbe', 'EBB', T.london + 0.55]].map(([p, name, code, at], i) => t >= at && (
-              <div key={i} style={{position: 'absolute', left: p[0], top: p[1] - 170, transform: `translate(-50%, -50%) scale(${spr(t, at, BOUNCY)})`}}>
-                <div style={{width: 40, height: 40, borderRadius: 20, background: i ? GOLD : INK, border: '6px solid white', boxShadow: '0 8px 18px rgba(19,23,24,.3)'}}/>
-                <div style={{position: 'absolute', left: i ? -230 : 56, top: -14, whiteSpace: 'nowrap', padding: '8px 18px', borderRadius: 14, background: 'white', border: `4px solid ${INK}`, font: `900 34px ${SANS}`, color: INK}}>
-                  {name} <span style={{font: `700 22px ${MONO}`, color: '#7A8292'}}>{code}</span></div>
-              </div>
-            ))}
-            {u > 0 && u < 1 && <div style={{position: 'absolute', left: px, top: py - 170, transform: `translate(-50%, -50%) rotate(${ang}deg)`}}><Plane size={64} color={INK}/></div>}
-            {u >= 1 && <div style={{position: 'absolute', left: EBB[0], top: EBB[1] - 170, transform: 'translate(-50%, -50%)'}}><Tail h={70}/></div>}
+            {/* small destinations (dots) */}
+            {OTHERS.map((ll, i) => {
+              const at = africaAt + i * 0.07;
+              if (t < at) return null;
+              const [x, y] = PROJ(ll);
+              return <div key={i} style={{position: 'absolute', left: x - 8, top: y - 8, width: 16, height: 16, borderRadius: 8, background: 'white', border: `4px solid ${INK}`, transform: `scale(${spr(t, at, BOUNCY)})`}}/>;
+            })}
+            {/* named cities */}
+            {NAMED.map((c, i) => {
+              const at = T[c.cue] - 0.15;
+              if (t < at) return null;
+              const [x, y] = PROJ(c.ll);
+              const s = spr(t, at, BOUNCY);
+              const pl = prog(t, at, 0.7, Easing.inOut(Easing.cubic));
+              const [px, py, ang] = along(ROUTES[i].pts, pl);
+              return (
+                <React.Fragment key={c.code}>
+                  <div style={{position: 'absolute', left: x - 14, top: y - 14, width: 28, height: 28, borderRadius: 14, background: RED, border: '5px solid white', boxShadow: '0 6px 14px rgba(19,23,24,.3)', transform: `scale(${s})`}}/>
+                  <div style={{position: 'absolute', left: x + c.lab[0], top: y + c.lab[1], whiteSpace: 'nowrap', padding: '6px 14px', borderRadius: 12, background: 'white', border: `4px solid ${INK}`,
+                    font: `900 28px ${SANS}`, color: INK, transform: `scale(${s})`, transformOrigin: 'left top'}}>{c.name} <span style={{font: `700 18px ${MONO}`, color: '#7A8292'}}>{c.code}</span></div>
+                  {pl > 0 && pl < 1 && <div style={{position: 'absolute', left: px, top: py, transform: `translate(-50%, -50%) rotate(${ang}deg)`}}><Plane size={46} color={INK}/></div>}
+                </React.Fragment>
+              );
+            })}
+            {/* Dubai: somebody else's hub */}
+            {viaOn > 0 && <div style={{position: 'absolute', left: dx - 10, top: dy - 10, width: 20, height: 20, borderRadius: 10, background: '#8A93A3', border: '4px solid white', opacity: 1 - viaOut * 0.5}}/>}
+            {viaOn > 0 && <div style={{position: 'absolute', left: dx - 240, top: dy - 20, padding: '5px 12px', borderRadius: 10, background: 'white', border: `3px solid ${C.edge}`, font: `800 20px ${MONO}`, color: '#5A6475',
+              opacity: viaOn * (1 - viaOut * 0.4), textDecoration: viaOut > 0.5 ? 'line-through' : 'none'}}>LAYOVER · DUBAI</div>}
+            {t >= T.sandwich - 0.05 && <div style={{position: 'absolute', left: 24, top: 700, padding: '8px 14px', borderRadius: 12, background: GOLD, border: `4px solid ${INK}`, font: `900 22px ${SANS}`, color: INK,
+              transform: `rotate(-5deg) scale(${spr(t, T.sandwich - 0.05, BOUNCY)})`, whiteSpace: 'nowrap'}}>
+              <span style={{position: 'relative'}}>Sandwich: priced like a mortgage<span style={{position: 'absolute', left: -4, top: '50%', height: 5, borderRadius: 3, background: RED, width: `${prog(t, T.mortgage + 0.3, 0.25) * 104}%`}}/></span></div>}
+            {/* Entebbe hub */}
+            <div style={{position: 'absolute', left: ex - 24, top: ey - 24, width: 48, height: 48, borderRadius: 24, background: GOLD, border: `6px solid ${INK}`, boxShadow: `0 0 0 ${8 + Math.sin(t * 5) * 5}px ${hexA(GOLD, 0.45)}`}}/>
+            <div style={{position: 'absolute', left: ex + 30, top: ey + 4, display: 'flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 12, background: INK, color: 'white', font: `900 28px ${SANS}`, whiteSpace: 'nowrap'}}>
+              <Tail h={30}/>Entebbe</div>
+            {t >= africaAt && <div style={{position: 'absolute', left: 24, bottom: 24, padding: '10px 18px', borderRadius: 14, background: 'white', border: `4px solid ${INK}`, font: `900 30px ${SANS}`, color: INK,
+              transform: `scale(${spr(t, africaAt, BOUNCY)})`, transformOrigin: 'left bottom'}}>+{count} across Africa</div>}
+            <div style={{position: 'absolute', right: 20, bottom: 18, font: `600 14px ${MONO}`, color: '#9AA1AD'}}>Map: Natural Earth</div>
           </div>
-          <Pill t={t} at={T.direct} x={520} y={650} size={52}><Plane size={40} rot={90}/> DIRECT</Pill>
-          <Stamp t={t} at={T.layover - 0.05} x={610} y={470} text="NO LAYOVER" color={RED} rot={-6} size={70}/>
+          <Pill t={t} at={T.direct - 0.05} x={470} y={260} size={44}><Plane size={34} rot={90}/> DIRECT</Pill>
+          <Stamp t={t} at={T.layover - 0.05} x={470} y={520} text="NO LAYOVER" color={RED} rot={-6} size={62}/>
         </div>
       </div>
     </div>
@@ -817,7 +868,7 @@ const RouteCard = ({t}) => {
 };
 
 // ---------- two boarding passes: "Uganda" and "Home" ----------
-const Pass = ({t, at, dest, destAt, sub, y, rot, accent}) => {
+const Pass = ({t, at, dest, destAt, sub, y, rot, accent, from = 'LGW', fromCity = 'LONDON'}) => {
   const s = spr(t, at, SOFT);
   const d = spr(t, destAt, BOUNCY);
   return (
@@ -826,12 +877,12 @@ const Pass = ({t, at, dest, destAt, sub, y, rot, accent}) => {
         <div style={{flex: 1, padding: '24px 30px'}}>
           <Logo w={380}/>
           <div style={{display: 'flex', alignItems: 'center', gap: 26, marginTop: 18}}>
-            <div><div style={{font: `900 76px ${SANS}`, color: INK, letterSpacing: -3}}>LGW</div><div style={{font: `600 18px ${MONO}`, color: '#7A8292'}}>LONDON</div></div>
+            <div><div style={{font: `900 76px ${SANS}`, color: INK, letterSpacing: -3}}>{from}</div><div style={{font: `600 18px ${MONO}`, color: '#7A8292'}}>{fromCity}</div></div>
             <Plane size={50} rot={90} color={RED}/>
             <div><div style={{font: `900 76px ${SANS}`, color: INK, letterSpacing: -3}}>EBB</div><div style={{font: `600 18px ${MONO}`, color: '#7A8292'}}>ENTEBBE</div></div>
           </div>
           <div style={{display: 'flex', gap: 40, marginTop: 14}}>
-            {[['FLIGHT', 'UR 111'], ['STOPS', 'None']].map(([k, v]) => <div key={k}><div style={{font: `600 18px ${MONO}`, color: '#7A8292', letterSpacing: 2}}>{k}</div><div style={{font: `900 34px ${SANS}`, color: INK}}>{v}</div></div>)}
+            {[['FLIGHT', 'Direct'], ['STOPS', 'None']].map(([k, v]) => <div key={k}><div style={{font: `600 18px ${MONO}`, color: '#7A8292', letterSpacing: 2}}>{k}</div><div style={{font: `900 34px ${SANS}`, color: INK}}>{v}</div></div>)}
           </div>
         </div>
         <div style={{width: 280, background: accent, borderLeft: `4px dashed ${INK}`, padding: '28px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
@@ -852,7 +903,7 @@ const Passes = ({t}) => {
       <Tag t={t} at={T.gapEnd - 0.05} x={40} y={420} rot={-5} bg="white" color="#8A93A3" until={CTA_AT}>
         <span style={{position: 'relative'}}>Fresh out of witness protection<span style={{position: 'absolute', left: -6, top: '50%', height: 7, borderRadius: 4, background: RED, width: `${prog(t, T.becomes + 0.1, 0.3) * 104}%`}}/></span></Tag>
       <Pass t={t} at={T.andEnd} destAt={T.wayTo + 0.15} dest="Uganda" sub="Campaign 1 · tourists" y={600} rot={-3} accent={GOLD}/>
-      <Pass t={t} at={T.becomes - 0.1} destAt={T.wayHome + 0.1} dest="Home" sub="Campaign 2 · Ugandans abroad" y={980} rot={3} accent="#FFE9E9"/>
+      <Pass t={t} at={T.becomes - 0.1} destAt={T.wayHome + 0.1} dest="Home" sub="Campaign 2 · Ugandans abroad" y={980} rot={3} accent="#FFE9E9" from="JNB" fromCity="JOHANNESBURG"/>
     </div>
   );
 };
@@ -863,7 +914,7 @@ const STEPS = [
   ['Find the promise', T.every + 0.2, PUNCH_FROM],
   ['Sell Uganda', UG_FROM + 0.3, UG_TO],
   ['2 campaigns, 2 demographics', UG_TO + 0.2, T.both - 0.3],
-  ['One flight for both', T.both - 0.1, CTA_AT - 0.1],
+  ['Direct, for both', T.both - 0.1, CTA_AT - 0.1],
 ];
 const StepPill = ({t}) => {
   const i = STEPS.findIndex(([, a, b]) => t >= a && t < b);
@@ -957,7 +1008,7 @@ const CUES = [
   ...TOUR_PICS.map((p) => c('pop_3', T[p.at ?? p.k] - 0.1, 0.5)),
   c('whoosh', T.ugandans - 0.15, 0.6), ...typing(T.dont - 0.05, 'Visit Uganda.', 13 / (T.ugandaNo + 0.15 - T.dont), 0.45), c('strike', T.ugandaNo + 0.2), c('pop_2', T.know - 0.05, 0.5),
   ...typing(T.coming, 'Home.', 5 / (T.home + 0.25 - T.coming), 0.45), c('marker', T.home + 0.2, 0.6), c('success', T.home, 0.6), c('pop_3', T.missing - 0.05, 0.55), c('pop_3', T.reason - 0.05, 0.55),
-  c('whoosh_soft', T.both - 0.25, 0.6), c('pop_3', T.direct), c('whoosh_soft', T.direct - 0.05, 0.6), c('pop_1', T.london - 0.1, 0.5), c('pop_2', T.london + 0.55, 0.6),
+  c('whoosh_soft', T.both - 0.1, 0.6), c('pop_3', T.direct - 0.05), ...['london', 'mumbai', 'joburg', 'lagos'].flatMap((k) => [c('whoosh_soft', T[k] - 0.15, 0.45), c('pop_2', T[k] - 0.1, 0.55)]), ...ticks(T.africa - 0.1, T.africa + 0.75, 12, 'linear', 'tick_a', 0.4),
   c('strike', T.layover - 0.05), c('pop_2', T.sandwich - 0.05, 0.5), c('strike', T.mortgage + 0.3, 0.5),
   c('whoosh', T.andEnd - 0.1, 0.6), c('pop_1', T.gapEnd - 0.05), c('strike', T.becomes + 0.1), c('whoosh_soft', T.becomes - 0.1, 0.6), c('pop_4', T.wayTo + 0.15, 0.6), c('success', T.wayTo + 0.2, 0.5),
   c('pop_4', T.wayHome + 0.1, 0.6), c('success', T.homeEnd, 0.7),

@@ -2,15 +2,20 @@
   "name": "reels-studio",
   "private": true,
   "license": "UNLICENSED",
-  "engines": {"node": ">=18"},
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "studio": "remotion studio",
     "demo": "remotion render projects/demo/index.jsx Reel Exports/demo.mp4 --codec=h264 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",
+    "d3-geo": "^3.1.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.544"
+    "remotion": "4.0.544",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }
