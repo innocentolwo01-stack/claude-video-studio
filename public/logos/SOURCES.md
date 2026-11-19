@@ -8,3 +8,5 @@
 | Facebook | facebook.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/facebook.svg (Simple Icons, CC0; colour #0866FF) | 2026-11-17 |
 | Instagram | instagram.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg (Simple Icons, CC0; colour #FF0069) | 2026-11-17 |
 | Monzo | monzo.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/monzo.svg (Simple Icons, CC0; navy #14233C per monzo.com/press) | 2026-11-17 |
+| Uganda Airlines | uganda-airlines.svg | https://upload.wikimedia.org/wikipedia/en/b/b0/Uganda_Airlines_2019_Logo.svg (Wikipedia file page File:Uganda_Airlines_2019_Logo.svg; non-free logo, used to identify the brand in commentary) | 2026-11-19 |
+| Uganda Airlines tail mark | uganda-airlines-tail.svg | crop (viewBox) of uganda-airlines.svg above | 2026-11-19 |
