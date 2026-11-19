@@ -7,6 +7,9 @@ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skil
 ## First thing in a new session
 If `whisper/whisper-cli` or `whisper/models/ggml-small.bin` or `voices/` is missing, run `bash scripts/setup.sh` (idempotent, ~1 min). On macOS, `brew install node ffmpeg python cmake` first if missing. Use `python3` for the scripts.
 
+## Graphics standard
+For every brand episode follow `docs/GRAPHICS-STANDARD.md` (full brand colour field, real-looking phone hero, `kit/premium.jsx`, ChatGPT hero images, no emojis or flat placeholder shapes).
+
 ## Layout
 - `brand.js` → re-exports the active brand from `styles/brands/<brand>.js`; switch/create with `python -I scripts/use_brand.py`. `styles/my-style.js` is the house template new brands are copied from (filled by the skill's first-run setup): handle, bio, numbers, accent, mascot, face positions, music, SFX folder. `styles/default.js` holds the defaults.
 - `kit/` → shared components (read `docs/KIT-REFERENCE.md`). Don't edit for a single video; copy into the project.
