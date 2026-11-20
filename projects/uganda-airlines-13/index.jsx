@@ -74,8 +74,9 @@ T.klm = q('KLM', 'K'); T.travelWell = q('Travel'); T.more = q('More'); T.toB = q
 T.and1 = q('And'); T.ua1 = q('Uganda'); T.flyCrane = q('Fly'); T.pearl = q('Pearl'); T.beautiful = q('Beautiful'); T.poetic = q('poetic'); T.iKnow = q('know'); T.postcard = q('postcard'); T.book1 = q('book');
 T.and2 = q('And'); T.campaigns0 = q('campaigns'); T.functional = q('functional'); T.corporate = q('corporate'); T.safe = q('safe'); T.routes = q('routes'); T.fares0 = q('fares'); T.bookNow = q('Book'); T.wheres = q('where'); T.ugQ = q('Uganda');
 T.ua2 = q('Uganda'); T.outspend = q('outspend'); T.luxQ = q('outluxury', 'out'); T.heresThing = q('here'); T.needTo = q('need');
-T.stop = q('Stop'); T.flight = q('flight'); T.start = q('Start'); T.reason = q('reason'); T.take = q('take'); T.ug = q('Uganda');
+T.because = q('Because'); T.something = q('something'); T.dontHave = q('don'); T.ug = q('Uganda');
 T.gorillas = q('gorillas'); T.nile = q('Nile'); T.kampala = q('Kampala'); T.food = q('food'); T.music = q('music'); T.people = q('people');
+T.stop = q('Stop'); T.flight = q('flight'); T.start = q('Start'); T.reason = q('reason'); T.take = q('take');
 T.and13 = q('And'); T.two = q('two'); T.audiences = q('audiences'); T.londonRoute = q('London');
 T.first = q('First'); T.tourists = q('tourists'); T.aeroplane = q('aeroplane', 'airplane', 'plane'); T.startWith = q('Start'); T.ugStart = q('Uganda');
 T.test1 = q('test'); T.cT1 = q('gorillas'); T.cT2 = q('Nile'); T.cT3 = q('Kampala');
@@ -90,16 +91,16 @@ T.then2 = q('Then'); T.retarget = q('retarget'); T.engaged = q('engaged'); T.far
 T.forTourists = q('For'); T.wayTo = q('way'); T.ugEnd = q('Uganda'); T.forUg = q('For'); T.wayHome = q('way'); T.homeEnd = q('home'); T.after = q('after'); T.comeback = q('comeback', 'come'); T.telling = q('telling');
 
 const SH = {
-  hist: T.quick - 0.3, bridge: T.lot - 0.3, promise: T.hasOne - 0.35, slogan: T.and1 - 0.25, ads: T.and2 - 0.3, score: T.ua2 - 0.3, punch: T.stop - 0.3,
+  hist: T.quick - 0.3, bridge: T.lot - 0.3, promise: T.hasOne - 0.35, slogan: T.and1 - 0.25, ads: T.and2 - 0.3, score: T.ua2 - 0.3, punch: T.ug - 0.28,
   aud: T.and13 - 0.1, tour: T.first - 0.15, mt: T.test1 - 0.45, dias: T.now2 - 0.2, mh: T.so2 - 0.2, rt: T.then2 - 0.2, map: T.london - 0.3, end: T.forTourists - 0.3,
 };
 
 
 const VOICE_END = META.duration;
 const CTA_AT = VOICE_END + 0.1;
-const OUTRO = VOICE_END + 2.4;
+const OUTRO = VOICE_END + 2.2;
 const T_FOL = {at: OUTRO + 0.04, fill: OUTRO + 0.31, button: OUTRO + 0.71, cursorIn: OUTRO + 0.85, click: OUTRO + 1.31, handle: OUTRO + 1.77};
-const END = OUTRO + 3.9;
+const END = OUTRO + 3.4;
 
 // ---------- motion helpers ----------
 const spr = (t, at, cfg = {damping: 12, stiffness: 170, mass: 0.7}) => (t < at ? 0 : spring({frame: (t - at) * 30, fps: 30, config: cfg}));
@@ -595,37 +596,60 @@ const Scoreboard = ({t}) => {
   if (t < at0 || out >= 1) return null;
   const inS = spr(t, at0, SOFT);
   const calm = t >= T.needTo - 0.1;
+  const ex = T.because - 0.1;
+  const exA = prog(t, T.dontHave - 0.1, 0.6, Easing.out(Easing.cubic));
   return (
-    <div style={{position: 'absolute', left: 70, top: 500, width: 940, transform: `translateY(${(1 - inS) * 400}px) rotateX(${(1 - inS) * 14}deg)`, opacity: clamp(inS * 2) * (1 - out)}}>
-      <div style={{borderRadius: 44, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.18)', padding: '30px 38px 34px'}}>
+    <div style={{position: 'absolute', left: 70, top: 470, width: 940, transform: `translateY(${(1 - inS) * 400}px) rotateX(${(1 - inS) * 14}deg)`, opacity: clamp(inS * 2) * (1 - out)}}>
+      <div style={{borderRadius: 44, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.18)', padding: '28px 38px 30px'}}>
         <div style={{font: `800 22px ${MONO}`, color: '#7A8292', letterSpacing: 3}}>THE HONEST SCOREBOARD</div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 22, marginTop: 24, paddingBottom: 22, borderBottom: `3px solid ${C.line}`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 22, marginTop: 20, paddingBottom: 18, borderBottom: `3px solid ${C.line}`}}>
           <div style={{font: `900 34px ${SANS}`, color: INK}}>The big airlines</div>
           <div style={{marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 14}}><Tail h={56}/><div style={{font: `900 34px ${SANS}`, color: INK}}>Uganda Airlines</div></div>
         </div>
-        {SCORE.map(([lab, key, logo, col, name], i) => {
+        {SCORE.map(([lab, key, logo, col], i) => {
           const at = T[key] - 0.3;
           const a = prog(t, at, 0.5, Easing.out(Easing.cubic)), b = prog(t, at + 0.15, 0.4, Easing.out(Easing.cubic));
           return (
-            <div key={i} style={{marginTop: 30, opacity: t >= at - 0.05 ? (calm ? 0.45 : 1) : 0.25}}>
+            <div key={i} style={{marginTop: 24, opacity: t >= at - 0.05 ? (calm ? 0.4 : 1) : 0.25}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-                <Mask src={logo} size={54} w={70} color={col}/>
-                <div style={{font: `900 46px ${SANS}`, color: INK, letterSpacing: -1}}>{lab}</div>
-                {t >= at + 0.45 && <div style={{marginLeft: 'auto', transform: `scale(${spr(t, at + 0.45, BOUNCY)})`}}><Cross size={52}/></div>}
+                <Mask src={logo} size={50} w={66} color={col}/>
+                <div style={{font: `900 44px ${SANS}`, color: INK, letterSpacing: -1}}>{lab}</div>
+                {t >= at + 0.45 && <div style={{marginLeft: 'auto', transform: `scale(${spr(t, at + 0.45, BOUNCY)})`}}><Cross size={48}/></div>}
               </div>
-              <div style={{marginTop: 12, height: 40, borderRadius: 20, background: '#EEF0F4', overflow: 'hidden'}}><div style={{width: `${a * 100}%`, height: '100%', background: col, borderRadius: 20}}/></div>
-              <div style={{marginTop: 10, display: 'flex', alignItems: 'center', gap: 12}}>
-                <div style={{width: `${b * 6}%`, minWidth: b > 0 ? 34 : 0, height: 40, borderRadius: 20, background: INK}}/>
+              <div style={{marginTop: 10, height: 36, borderRadius: 18, background: '#EEF0F4', overflow: 'hidden'}}><div style={{width: `${a * 100}%`, height: '100%', background: col, borderRadius: 18}}/></div>
+              <div style={{marginTop: 8, display: 'flex', alignItems: 'center', gap: 12}}>
+                <div style={{width: `${b * 6}%`, minWidth: b > 0 ? 32 : 0, height: 36, borderRadius: 18, background: INK}}/>
                 {b > 0.9 && <div style={{font: `700 24px ${MONO}`, color: '#7A8292'}}>…</div>}
               </div>
             </div>
           );
         })}
-        <div style={{marginTop: 26, textAlign: 'right', font: `600 22px ${MONO}`, color: '#9AA1AD', ...enter(t, T.luxQ + 0.5, 0.3, 10)}}>(roughly to scale)</div>
+        {/* the row that flips it: something they don't have */}
+        <div style={{marginTop: 26, padding: t >= ex ? '18px 20px 20px' : 0, borderRadius: 26, background: t >= ex ? '#FFF8DA' : 'none', border: t >= ex ? `4px solid ${INK}` : 'none',
+          transform: t >= ex ? `scale(${spr(t, ex, BOUNCY)})` : 'scale(0)', height: t >= ex ? 'auto' : 0}}>
+          {t >= ex && <>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+              <div style={{font: `900 44px ${SANS}`, color: INK, letterSpacing: -1}}>{typed(t, ex, T.dontHave + 0.3, 'Something they don’t have')}</div>
+              {exA > 0.8 && <div style={{marginLeft: 'auto', transform: `scale(${spr(t, T.dontHave + 0.4, BOUNCY)})`}}><Check size={52}/></div>}
+            </div>
+            <div style={{marginTop: 12, display: 'flex', alignItems: 'center', gap: 12}}>
+              <div style={{font: `700 20px ${MONO}`, color: '#7A8292', width: 150}}>THE BIG ONES</div>
+              <div style={{flex: 1, height: 36, borderRadius: 18, border: `3px dashed ${C.edge}`, boxSizing: 'border-box'}}/>
+              <div style={{font: `900 28px ${SANS}`, color: RED, width: 40, textAlign: 'right'}}>0</div>
+            </div>
+            <div style={{marginTop: 10, display: 'flex', alignItems: 'center', gap: 12}}>
+              <div style={{font: `700 20px ${MONO}`, color: INK, width: 150}}>UGANDA AIR.</div>
+              <div style={{flex: 1, height: 36, borderRadius: 18, background: '#EEF0F4', overflow: 'hidden'}}><div style={{width: `${exA * 100}%`, height: '100%', borderRadius: 18,
+                backgroundImage: `repeating-linear-gradient(45deg, ${GOLD} 0 16px, #F2C200 16px 32px)`}}/></div>
+              <div style={{width: 40, display: 'grid', placeItems: 'center'}}><Tail h={30}/></div>
+            </div>
+          </>}
+        </div>
+        <div style={{marginTop: 18, textAlign: 'right', font: `600 22px ${MONO}`, color: '#9AA1AD', ...enter(t, T.luxQ + 0.5, 0.3, 10)}}>(roughly to scale)</div>
       </div>
-      {t >= T.heresThing - 0.1 && !calm && <div style={{position: 'absolute', left: 0, right: 0, top: 760, textAlign: 'center', ...enter(t, T.heresThing - 0.1, 0.3, 14)}}>
-        <span style={{font: `800 34px ${MONO}`, color: INK, letterSpacing: 4}}>BUT HERE'S THE THING…</span></div>}
-      <Stamp t={t} at={T.needTo - 0.1} x={470} y={800} text="IT DOESN'T NEED TO." color={MINT} rot={-5} size={64}/>
+      {t >= T.heresThing - 0.1 && t < T.because - 0.1 && !calm && <div style={{position: 'absolute', left: 0, right: 0, top: -64, textAlign: 'center', ...enter(t, T.heresThing - 0.1, 0.3, 14)}}>
+        <span style={{font: `800 34px ${MONO}`, color: INK, letterSpacing: 4, background: 'white', padding: '6px 14px', borderRadius: 10}}>BUT HERE'S THE THING…</span></div>}
+      <Stamp t={t} at={T.needTo - 0.1} x={470} y={430} text="IT DOESN'T NEED TO." color={MINT} rot={-5} size={64} until={T.because - 0.15}/>
     </div>
   );
 };
@@ -693,44 +717,47 @@ const PRODUCT = [
 const SLOTS = [[60, 640, -4], [550, 620, 3], [60, 960, 3], [550, 940, -3], [60, 1280, -2], [550, 1260, 2]];
 const S_PUNCH = () => {
   const t = useT();
-  const [sx, sy] = shake(t, [T.reason - 0.04, T.ug - 0.05], 14);
+  const [sx, sy] = shake(t, [T.ug - 0.05, T.reason - 0.04], 14);
   const slam = spr(t, T.reason - 0.04, {damping: 8, stiffness: 260, mass: 0.6});
   const word = spr(t, T.ug - 0.05, {damping: 8, stiffness: 240, mass: 0.6});
   const up = spr(t, T.gorillas - 0.25, SOFT);
+  const cmp = spr(t, T.stop - 0.25, SOFT);
   const sk = prog(t, T.flight + 0.05, 0.3, Easing.out(Easing.cubic));
-  const reasonOut = prog(t, T.ug - 0.25, 0.2);
+  const glow = t >= T.reason + 0.25 ? 0.5 + 0.5 * Math.sin((t - T.reason) * 6) : 0;
   return (
     <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
-      {t < T.ug - 0.05 && <div style={{position: 'absolute', left: 50, right: 50, top: 640, textAlign: 'center', opacity: 1 - reasonOut}}>
-        <div style={{position: 'relative', display: 'inline-block', font: `800 86px/1.1 ${SANS}`, color: hexA(INK, 0.55), letterSpacing: -2, ...enter(t, SH.punch + 0.05, 0.3, 30)}}>
-          Selling the flight.
-          <div style={{position: 'absolute', left: -10, top: '52%', height: 12, borderRadius: 6, background: RED, width: `${sk * 104}%`}}/>
-        </div>
-      </div>}
-      {t >= T.reason - 0.04 && t < T.ug - 0.05 && <div style={{position: 'absolute', left: 0, right: 0, top: 900, textAlign: 'center', opacity: 1 - reasonOut}}>
-        <span style={{display: 'inline-block', padding: '16px 44px 24px', background: INK, color: 'white', font: `900 96px/1.05 ${SANS}`, letterSpacing: -3, borderRadius: 22,
-          transform: `rotate(${-3 + (1 - slam) * 10}deg) scale(${lerp(2.4, 1, slam)})`, boxShadow: '0 40px 80px rgba(0,0,0,.35)'}}>The reason<br/><span style={{font: `italic 400 110px ${SERIF}`, color: GOLD}}>to go.</span></span></div>}
-      {t >= T.ug - 0.05 && <div style={{position: 'absolute', left: 0, right: 0, top: lerp(780, 430, up), textAlign: 'center'}}>
+      {cmp < 0.98 && <div style={{position: 'absolute', left: 0, right: 0, top: lerp(780, 430, up), textAlign: 'center', opacity: 1 - cmp, transform: `translateY(${-cmp * 120}px)`}}>
         <div style={{display: 'inline-flex', alignItems: 'center', gap: 26, transform: `scale(${lerp(2.2, 1, word) * lerp(1, 0.55, up)}) rotate(${(1 - word) * -8}deg)`, transformOrigin: 'center'}}>
           <span style={{font: `900 230px/1 ${SANS}`, color: INK, letterSpacing: -10}}>Uganda.</span>
           <Tail h={170}/>
         </div>
       </div>}
-      {PRODUCT.map((p, i) => {
-        const at = T[p.k] - 0.1;
-        if (t < at) return null;
-        const s = spr(t, at, BOUNCY);
-        const [x, y, r] = SLOTS[i];
-        return (
-          <div key={i} style={{position: 'absolute', left: x, top: y, width: 470, height: 300, transform: `translateY(${(1 - s) * 600}px) rotate(${r + (1 - s) * 12}deg) scale(${0.7 + 0.3 * s})`, zIndex: 2 + i}}>
-            <div style={{position: 'absolute', inset: 0, borderRadius: 30, overflow: 'hidden', border: `6px solid ${INK}`, boxShadow: '0 30px 60px rgba(19,23,24,.35)', background: '#222'}}>
-              <Img src={staticFile(p.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}}/>
-              <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.72))'}}/>
-              <div style={{position: 'absolute', left: 22, right: 22, bottom: 18, font: `900 42px/1 ${SANS}`, color: 'white', letterSpacing: -1.5}}>{p.label}</div>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${lerp(1, 0.62, cmp)})`, transformOrigin: '540px 1650px'}}>
+        {PRODUCT.map((p, i) => {
+          const at = T[p.k] - 0.1;
+          if (t < at) return null;
+          const s = spr(t, at, BOUNCY);
+          const [x, y, r] = SLOTS[i];
+          return (
+            <div key={i} style={{position: 'absolute', left: x, top: y, width: 470, height: 300, transform: `translateY(${(1 - s) * 600}px) rotate(${r + (1 - s) * 12}deg) scale(${0.7 + 0.3 * s})`, zIndex: 2 + i}}>
+              <div style={{position: 'absolute', inset: 0, borderRadius: 30, overflow: 'hidden', border: `6px solid ${INK}`, boxShadow: `0 30px 60px rgba(19,23,24,.35)${glow ? `, 0 0 0 ${8 + glow * 8}px ${hexA(GOLD, 0.9)}` : ''}`, background: '#222'}}>
+                <Img src={staticFile(p.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}}/>
+                <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.72))'}}/>
+                <div style={{position: 'absolute', left: 22, right: 22, bottom: 18, font: `900 42px/1 ${SANS}`, color: 'white', letterSpacing: -1.5}}>{p.label}</div>
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
+      {t >= T.stop - 0.2 && <div style={{position: 'absolute', left: 50, right: 50, top: 470, textAlign: 'center'}}>
+        <div style={{position: 'relative', display: 'inline-block', font: `800 86px/1.1 ${SANS}`, color: sk > 0 ? hexA(INK, 0.55) : INK, letterSpacing: -2, ...enter(t, T.stop - 0.2, 0.3, 30)}}>
+          Selling the flight.
+          <div style={{position: 'absolute', left: -10, top: '52%', height: 12, borderRadius: 6, background: RED, width: `${sk * 104}%`}}/>
+        </div>
+      </div>}
+      {t >= T.reason - 0.04 && <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', zIndex: 20}}>
+        <span style={{display: 'inline-block', padding: '16px 44px 24px', background: INK, color: 'white', font: `900 96px/1.05 ${SANS}`, letterSpacing: -3, borderRadius: 22,
+          transform: `rotate(${-3 + (1 - slam) * 10}deg) scale(${lerp(2.4, 1, slam)})`, boxShadow: '0 40px 80px rgba(0,0,0,.35)'}}>The reason<br/><span style={{font: `italic 400 110px ${SERIF}`, color: GOLD}}>to go.</span></span></div>}
     </AbsoluteFill>
   );
 };
@@ -1162,9 +1189,9 @@ const CUES = [
   c('whoosh', SH.ads + 0.05, 0.6), ...RA.map((_, i) => c('pop_1', T.campaigns0 - 0.25 + i * 0.09, 0.4)), c('strike', T.functional - 0.05, 0.5), c('strike', T.corporate - 0.05, 0.5), c('strike', T.safe - 0.05, 0.6),
   c('marker', T.routes - 0.1, 0.5), c('marker', T.fares0 - 0.1, 0.5), c('pop_4', T.bookNow - 0.1, 0.6), c('click', T.bookNow + 0.1, 0.6), c('alert', T.ugQ - 0.15, 0.6), c('click', T.ugQ - 0.05, 0.5),
   // honest scoreboard
-  c('whoosh', SH.score, 0.6), c('tick_b', T.outspend - 0.3, 0.4), c('alert', T.outspend + 0.15, 0.4), c('tick_b', T.luxQ - 0.3, 0.4), c('alert', T.luxQ + 0.15, 0.4), c('success', T.needTo - 0.1, 0.7),
+  c('whoosh', SH.score, 0.6), c('tick_b', T.outspend - 0.3, 0.4), c('alert', T.outspend + 0.15, 0.4), c('tick_b', T.luxQ - 0.3, 0.4), c('alert', T.luxQ + 0.15, 0.4), c('success', T.needTo - 0.1, 0.7), c('pop_3', T.because - 0.1, 0.55), ...typing(T.because - 0.1, 'Something they dont have', 24 / (T.dontHave + 0.4 - T.because), 0.3), ...ticks(T.dontHave - 0.1, T.dontHave + 0.5, 8, 'out', 'tick_a', 0.35), c('success', T.dontHave + 0.4, 0.6),
   // yellow: the reason → Uganda
-  c('strike', T.flight + 0.05, 0.6), c('pop_4', T.reason - 0.04), c('whoosh', T.reason - 0.06, 0.5), c('pop_4', T.ug - 0.05), c('success', T.ug + 0.05, 0.6), ...PRODUCT.map((p) => c('pop_3', T[p.k] - 0.1, 0.55)),
+  c('whoosh_soft', T.stop - 0.25, 0.55), c('strike', T.flight + 0.05, 0.6), c('pop_4', T.reason - 0.04), c('whoosh', T.reason - 0.06, 0.5), c('pop_4', T.ug - 0.05), c('success', T.ug + 0.05, 0.6), ...PRODUCT.map((p) => c('pop_3', T[p.k] - 0.1, 0.55)),
   // audiences + test matrices
   c('pop_2', T.two - 0.05, 0.5), c('pop_1', T.two + 0.07, 0.4), c('whoosh_soft', SH.tour, 0.6), ...typing(T.aeroplane - 0.35, 'An aeroplane.', 13 / 0.45, 0.4), c('strike', T.aeroplane + 0.2),
   ...typing(T.ugStart - 0.05, 'Uganda.', 7 / 0.35, 0.4), c('pop_3', T.ugStart - 0.1, 0.55),
