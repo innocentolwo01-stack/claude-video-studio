@@ -3,8 +3,8 @@
 export const BRAND = {
   setupDone: true,
   // follow outro + every component that shows an account
-  handle: '@yourhandle',
-  bio: 'Your short bio here',
+  handle: '@lets.pitchit',
+  bio: 'What I\'d do if I ran their ads',
   followers: 10000, posts: 50, following: 300,
   // main accent (selection boxes, buttons, active states)
   accent: '#3B72E5',
