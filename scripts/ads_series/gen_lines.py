@@ -5,7 +5,7 @@ import os, sys, json, subprocess
 import torch, torchaudio as ta, librosa
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 from chatterbox.tts import ChatterboxTTS
-lines_p, work, seeds = sys.argv[1:4]  # [--energy 0.55 --pace 0.2]; os.makedirs(work, exist_ok=True)
+lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)  # [--energy 0.55 --pace 0.2]
 lines = json.load(open(lines_p))
 EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.7
 CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.3
