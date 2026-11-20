@@ -1388,7 +1388,7 @@ const Video = () => (
     <SeriesPill/>
     <Captions phrases={CAPS_T} theme="white"/>
     <Audio src={staticFile(META.voice)}/>
-    <SoundLayer cues={CUES} music={MUSIC} musicVolume={MUSIC_VOL} musicLen={106.5} loopFrom={0} fadeIn={0.3} fadeOut={1.5}/>
+    <SoundLayer cues={CUES} music={MUSIC} musicVolume={MUSIC_VOL} musicLen={147} loopFrom={0} fadeIn={0.3} fadeOut={1.5}/>
   </>
 );
 
