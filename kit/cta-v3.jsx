@@ -133,7 +133,9 @@ export const MorphCTA = ({t, T, keyword = 'EDIT', cx = 540, cy = 1250, igLogo, s
 };
 
 // ---------- 3D cylinder text (unrolls flat, then glows) ----------
-const ADV = {'@': 0.95, m: 0.92, r: 0.44, c: 0.6, e: 0.62, a: 0.62, t: 0.42, s: 0.55, '.': 0.3, i: 0.3};
+// advance widths (× font size) for the handle; every lowercase letter is listed so narrow ones (l, i, j, f) don't get a 0.6 slot
+const ADV = {'@': 0.95, '.': 0.3, '_': 0.55, a: 0.62, b: 0.63, c: 0.6, d: 0.63, e: 0.62, f: 0.38, g: 0.63, h: 0.62, i: 0.3, j: 0.3, k: 0.57, l: 0.3, m: 0.92,
+  n: 0.62, o: 0.62, p: 0.63, q: 0.63, r: 0.44, s: 0.55, t: 0.42, u: 0.62, v: 0.56, w: 0.82, x: 0.56, y: 0.56, z: 0.52};
 export const CylinderText = ({t, at, text, x = 540, y, size = 96, color = C.ink, dur = 0.7}) => {
   if (t < at) return null;
   // phase 1: spin around a tight cylinder into view; phase 2: the cylinder unrolls flat
