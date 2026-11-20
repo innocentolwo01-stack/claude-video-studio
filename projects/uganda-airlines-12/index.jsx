@@ -891,7 +891,7 @@ const RivalBig = ({r, i, t}) => {
           ))}
         </div>
         {i === 0 && <Sparkles t={t} at={T.luxury - 0.1} pts={[[640, 80, 54], [720, 220, 34], [560, 140, 26]]}/>}
-        {i === 0 && t >= T.onPlane2 - 0.08 && <div style={{position: 'absolute', left: 400, top: 120, transform: `rotate(-8deg) scale(${lerp(2.2, 1, spr(t, T.onPlane2 - 0.08, BOUNCY))})`, padding: '14px 28px', borderRadius: 18,
+        {i === 0 && t >= T.onPlane2 - 0.08 && <div style={{position: 'absolute', left: 150, top: 100, transform: `rotate(-8deg) scale(${lerp(2.2, 1, spr(t, T.onPlane2 - 0.08, BOUNCY))})`, padding: '14px 28px', borderRadius: 18,
           background: GOLD, border: `6px solid ${INK}`, font: `900 64px ${SANS}`, color: INK, boxShadow: '0 20px 40px rgba(0,0,0,.35)', whiteSpace: 'nowrap', zIndex: 5}}>ON A PLANE!</div>}
 
       </div>
