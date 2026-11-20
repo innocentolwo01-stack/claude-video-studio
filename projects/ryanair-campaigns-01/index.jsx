@@ -89,9 +89,9 @@ const SH = {
 
 const VOICE_END = META.duration;
 const CTA_AT = VOICE_END + 0.1;
-const OUTRO = VOICE_END + 2.2;
+const OUTRO = VOICE_END + 2.0;
 const T_FOL = {at: OUTRO + 0.04, fill: OUTRO + 0.31, button: OUTRO + 0.71, cursorIn: OUTRO + 0.85, click: OUTRO + 1.31, handle: OUTRO + 1.77};
-const END = OUTRO + 3.4;
+const END = OUTRO + 3.2;
 
 // ---------- motion helpers ----------
 const spr = (t, at, cfg = {damping: 12, stiffness: 170, mass: 0.7}) => (t < at ? 0 : spring({frame: (t - at) * 30, fps: 30, config: cfg}));
@@ -693,7 +693,7 @@ const S_PUNCH = () => {
     <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
       {cmp < 0.98 && <div style={{position: 'absolute', left: 0, right: 0, top: lerp(780, 430, up), textAlign: 'center', opacity: 1 - cmp, transform: `translateY(${-cmp * 120}px)`}}>
         <div style={{display: 'inline-flex', alignItems: 'center', gap: 26, transform: `scale(${lerp(2.2, 1, word) * lerp(1, 0.55, up)}) rotate(${(1 - word) * -8}deg)`, transformOrigin: 'center'}}>
-          <span style={{font: `900 168px/1 ${SANS}`, color: INK, letterSpacing: -7}}>More of Europe.</span>
+          <span style={{font: `900 124px/1 ${SANS}`, color: INK, letterSpacing: -5, whiteSpace: 'nowrap'}}>More of Europe.</span>
         </div>
       </div>}
       <div style={{position: 'absolute', inset: 0, transform: `scale(${lerp(1, 0.62, cmp)})`, transformOrigin: '540px 1650px'}}>
@@ -970,7 +970,7 @@ const Pass = ({t, at, dest, destAt, sub, y, rot, accent}) => {
         </div>
         <div style={{width: 330, background: accent, borderLeft: `4px dashed ${INK}`, padding: '28px 24px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
           <div style={{font: `700 18px ${MONO}`, color: INK, letterSpacing: 2}}>THE WAY TO</div>
-          <div style={{marginTop: 8, font: `900 54px/1 ${SANS}`, color: INK, letterSpacing: -2, transform: t >= destAt ? `scale(${lerp(1.6, 1, d)})` : undefined, transformOrigin: 'left center'}}>{t >= destAt ? dest : '— —'}</div>
+          <div style={{marginTop: 8, font: `900 44px/1.02 ${SANS}`, color: INK, letterSpacing: -1.5, transform: t >= destAt ? `scale(${lerp(1.6, 1, d)})` : undefined, transformOrigin: 'left center'}}>{t >= destAt ? dest : '— —'}</div>
         </div>
       </div>
       <Shine t={t} at={at} period={2.6} strength={0.25} radius={36}/>

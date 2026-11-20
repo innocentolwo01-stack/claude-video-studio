@@ -2,6 +2,7 @@
 
 The creator approved this on 20 Nov 2026 ("save this as the default way I want to do these videos").
 **Reference episode:** `projects/uganda-airlines-13`, render `Exports/uganda-airlines-13-v03.mp4` (2:59).
+Second episode built from it: `projects/ryanair-campaigns-01` (EP 4).
 Every new episode starts as a copy of that project. Keep its structure, look, pacing and voice method, and swap the content.
 
 ## 1. Script structure (the creator writes or approves it before any voice is made)
@@ -34,6 +35,12 @@ Campaigns are **digital only** (feed, stories, reels, banners, retargeting). No 
   Put a one-word reveal ("Uganda.") on its own line.
 - **No time-stretch** (Rubber Band made v12 sound robotic). If the length is over budget, cut words or trim pauses.
 - Write numbers and acronyms as spoken ("two thousand and one", "K L M"). Put digits that whisper prints in `numbers.json` next to the plan.
+- Names the TTS misreads go in `say.json` next to the plan (spoken form only; captions keep the real spelling), e.g.
+  `{"Ryanair": "Ryan air", "Jet2": "Jet two", "Chania": "Hania", "Mallorca": "Mayorka"}`.
+- Never give a brand name its own one-word take ("Ryanair." alone came out as "Why go there?"): start the next line with it
+  ("Ryanair. Yes. Europe's favourite airline…"). One-word reveals that are ordinary words ("Uganda.", "More of Europe.") are fine.
+- Budget check after assembly: voice ≤ ~173.5 s. If over, first pick faster clean takes, then `--cap 0.3`, then shorten the
+  between-line pauses (never the hook spin or the reveal), and only then ask the creator which words to cut.
 - Every take is checked with whisper. Re-roll any misheard line (e.g. "and KLM", "aeroglane", "add your target") and pick by ear-proxy: the clean transcript with the most unhurried duration.
 
 ```bash
@@ -50,6 +57,13 @@ python3 -I scripts/finish.py <name> && python3 -I scripts/qa_video.py Exports/<n
 ```
 `--cap 0.35` shortens pauses *inside* a take to 0.35 s. It is gentler than `prep.py`'s dead-air cut, which goes down to 0.07 s.
 `prep.py` must run with `--no-cut` so the word timings line up with the plan.
+Switch the brand first (`python3 -I scripts/use_brand.py <brand>`): the yellow chapter, caption boxes and outro use it.
+Each Remotion bundle is ~0.5 GB in /tmp; `stills.cjs` / `matrix_stills.cjs` delete theirs. After `finish.py`, run
+`rm -rf /tmp/remotion-webpack-bundle-*` (a full disk stops the render).
+Photos: `python3 -I scripts/ads_series/commons.py search "…"` then `get <dir> name=File:…` (free licences only, credits written).
+Ad mockups: `node scripts/ads_series/matrix_stills.cjs projects/<name>/matrix.jsx Exports/mockups/<ep>`.
+Their real ads: use the creator's screenshots or their site (cover private data). If neither is available, show the pattern
+as an illustration labelled "ILLUSTRATION OF THE PATTERN · NOT THEIR ACTUAL ADS", never as their real ads.
 
 ## 3. Look (the v4-02 style)
 - White grid background throughout. One **yellow accent chapter** for the reveal and montage only. No dark chapters, no full-screen video.

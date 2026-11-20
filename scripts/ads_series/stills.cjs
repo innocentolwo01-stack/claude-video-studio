@@ -13,5 +13,6 @@ const fs = require('fs');
     await renderStill({composition: comp, serveUrl, output: path.join(out, `f_${String(s).padStart(6, '0')}.png`), frame, scale: parseFloat(scale), browserExecutable: process.env.RB});
     process.stdout.write(s + ' ');
   }
+  fs.rmSync(serveUrl, {recursive: true, force: true});   // bundles are ~0.5 GB each: never leave them in /tmp
   console.log('done');
 })().catch((e) => { console.error(e); process.exit(1); });

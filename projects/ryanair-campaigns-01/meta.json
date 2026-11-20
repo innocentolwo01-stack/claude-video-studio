@@ -1,1 +1,6 @@
-{"name": "ryanair-campaigns-01", "voice": "projects/uganda-airlines-13/voice.wav", "duration": 174.09, "voiceLufs": -20}
+{
+ "name": "ryanair-campaigns-01",
+ "voice": "projects/ryanair-campaigns-01/voice.wav",
+ "duration": 173.947,
+ "voiceLufs": -20.1
+}
