@@ -15,8 +15,12 @@ NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty ninetee
 # spoken forms of numbers whisper prints as digits: put {"1985": "nineteen eighty five"} in numbers.json next to plan.json
 _np = os.path.join(os.path.dirname(os.path.abspath(plan_p)), 'numbers.json')
 if os.path.exists(_np): NUM.update(json.load(open(_np)))
+# spoken forms for the TTS, e.g. {"Jet2": "Jet two", "Chania": "Hania"}: put them in say.json next to plan.json
+_sp = os.path.join(os.path.dirname(os.path.abspath(plan_p)), 'say.json')
+SAY = json.load(open(_sp)) if os.path.exists(_sp) else {}
 def norm(s):
     s = s.lower().replace('k l m', 'klm')
+    s = re.sub(r'(?<=[a-z])2\b', ' two', s)
     for k, v in NUM.items(): s = re.sub(r'\b' + k + r'\b', v, s)
     s = s.replace('acra', 'accra').replace('akra', 'accra').replace('ntebe', 'entebbe')
     return re.sub(r'[^a-z]', '', s)
@@ -38,6 +42,7 @@ for i, item in enumerate(plan):
         pad = np.zeros(int(0.06 * sr), np.float32); clips += [pad, yt.astype(np.float32), pad, np.zeros(int(pause * sr), np.float32)]
         log.append({"i": i, "text": text, "heard": "(reused take)", "score": 1.0, "seed": "reuse", "dur": round(len(yt) / sr, 2), "pause": pause}); print("REUSE", i, flush=True); continue
     say = text.replace('KLM', 'K L M')
+    for k_, v_ in SAY.items(): say = say.replace(k_, v_)
     words = len(text.split())
     lo, hi = 0.25 * words, 0.6 * words + 0.9
     best = None
@@ -48,7 +53,7 @@ for i, item in enumerate(plan):
         p = f'{work}/p{i:02d}_{seed}.wav'; ta.save(p, wav, sr)
         y = wav.squeeze().numpy(); yt, _ = librosa.effects.trim(y, top_db=40); dur = len(yt) / sr
         h = heard(p)
-        a, b = norm(text), norm(h)
+        a, b = norm(say), norm(h)
         score = difflib.SequenceMatcher(a=a, b=b).ratio()
         extra = len(b) > len(a) * 1.06 + 2
         ok = score >= 0.96 and not extra and lo <= dur <= hi
