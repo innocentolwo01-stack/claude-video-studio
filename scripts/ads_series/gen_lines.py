@@ -1,0 +1,23 @@
+"""Generate takes for standalone lines (v4 settings) and print what whisper hears.
+usage: .venv-tts/bin/python -I scripts/ads_series/gen_lines.py lines.json workdir 7,101,19
+(lines.json = [[text, pause], ...]; writes workdir/b{i}_{seed}.wav and prints what whisper hears, so you can pick a take)"""
+import os, sys, json, subprocess
+import torch, torchaudio as ta, librosa
+os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
+from chatterbox.tts import ChatterboxTTS
+lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)
+lines = json.load(open(lines_p))
+def heard(p):
+    p16 = p[:-4] + '.16k.wav'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', p, '-ar', '16000', '-ac', '1', p16], check=True)
+    r = subprocess.run(['./whisper/whisper-cli', '-m', 'whisper/models/ggml-small.bin', '-f', p16, '-nt', '-np'], capture_output=True, text=True)
+    return ' '.join(r.stdout.split())
+torch.set_num_threads(os.cpu_count() or 4)
+model = ChatterboxTTS.from_pretrained(device='cpu')
+for i, (text, _) in enumerate(lines):
+    for seed in [int(s) for s in seeds.split(',')]:
+        torch.manual_seed(seed)
+        wav = model.generate(text, audio_prompt_path='voices/me.wav', exaggeration=0.7, cfg_weight=0.3)
+        p = f'{work}/b{i}_{seed}.wav'; ta.save(p, wav, model.sr)
+        yt, _ = librosa.effects.trim(wav.squeeze().numpy(), top_db=40)
+        print(json.dumps({'i': i, 'seed': seed, 'dur': round(len(yt) / model.sr, 2), 'heard': heard(p)}), flush=True)
