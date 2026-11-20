@@ -16,7 +16,8 @@ import {CAPS} from './caps.js';
 import WORDS from './words.json';
 import META from './meta.json';
 
-const INK = '#131718', RED = '#E5484D', GOLD = '#F1C933', MINT = '#1FA463', NAVY = '#073590';
+// Ryanair palette (flipped from the Uganda look: no black ink, no red): navy field, deep-navy ink, Ryanair yellow.
+const NAVY = '#073590', INK = '#0A1F5C', GOLD = '#F1C933', RED = NAVY, MINT = GOLD, ON_NAVY = 'rgba(255,255,255,.78)';
 const PH = (f) => `projects/ryanair-campaigns-01/photos/${f}`;
 const MXIMG = (kind, i, j) => `projects/ryanair-campaigns-01/matrix/${kind}-${i}${j}.jpg`;
 const IMG = {
@@ -106,7 +107,7 @@ const typed = (t, t0, t1, s) => s.slice(0, Math.round(s.length * clamp((t - t0) 
 // ---------- small pieces ----------
 const Logo = ({w = 360, style}) => <div style={{display: 'flex', alignItems: 'center', gap: w * 0.04, ...style}}><Mask src={HARP} size={w * 0.2} color={NAVY}/><div style={{font: `900 ${w * 0.15}px ${SANS}`, color: INK}}>Ryanair</div></div>;
 const Tail = ({h = 60, style}) => <Mask src={HARP} size={h} color={NAVY} style={style}/>;
-const Check = ({size = 40, color = MINT, stroke = 'white'}) => (
+const Check = ({size = 40, color = GOLD, stroke = NAVY}) => (
   <svg width={size} height={size} viewBox="0 0 40 40" style={{flex: 'none'}}><circle cx="20" cy="20" r="20" fill={color}/><path d="M11 20.5l6 6 12-13" fill="none" stroke={stroke} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
 );
 const Cross = ({size = 40, color = RED}) => (
@@ -370,7 +371,7 @@ const KnownFor = ({t}) => {
         </div>
       </div>}
       <Tag t={t} at={T.legroom - 0.1} x={70} y={1150} rot={-5} bg={GOLD} size={40} until={T.genius - 0.3}>Legroom?</Tag>
-      <Tag t={t} at={T.whatLeg - 0.05} x={260} y={1240} rot={4} bg={INK} color="white" border={false} size={40} until={T.genius - 0.3}>What legroom?</Tag>
+      <Tag t={t} at={T.whatLeg - 0.05} x={260} y={1240} rot={4} bg="white" color={INK} size={40} until={T.genius - 0.3}>What legroom?</Tag>
       {t >= rcptAt && <div style={{position: 'absolute', left: 540, top: 600, width: 480, transform: `translateY(${(1 - rcpt) * 600 - seatsOut * 300}px) rotate(3deg)`, opacity: clamp(rcpt * 2) * (1 - seatsOut)}}>
         <div style={{background: 'white', border: `5px solid ${INK}`, borderRadius: 18, boxShadow: '0 30px 60px rgba(19,23,24,.22)', padding: '26px 26px 30px',
           WebkitMaskImage: 'linear-gradient(180deg, #000 96%, transparent 100%)'}}>
@@ -426,7 +427,7 @@ const Bridge = ({t}) => {
             {t >= T.cheap + 0.3 && <div style={{marginLeft: 'auto', transform: `scale(${spr(t, T.cheap + 0.3, BOUNCY)})`}}><Check size={90}/></div>}
           </div>
         </div>
-        <Stamp t={t} at={T.job - 0.05} x={640} y={330} text="JOB DONE." color={MINT} rot={-5} size={70}/>
+        <Stamp t={t} at={T.job - 0.05} x={640} y={330} text="JOB DONE." color={NAVY} rot={-5} size={70}/>
         {t >= T.euro - 0.15 && <div style={{position: 'absolute', left: 90, top: 420, width: 190, height: 190, borderRadius: 95, background: 'linear-gradient(145deg,#F7DA72,#D4A92A)', border: `6px solid ${INK}`, display: 'grid', placeItems: 'center',
           font: `900 110px ${SANS}`, color: INK, transform: `scale(${coin}) rotate(${(1 - coin) * 90}deg)`, boxShadow: '0 20px 40px rgba(19,23,24,.25)'}}>€
           <svg width="190" height="190" style={{position: 'absolute', left: -6, top: -6}}><Stroke t={t} at={T.euro + 0.25} d="M 30 160 L 160 30" color={RED} w={16} dur={0.2}/></svg></div>}
@@ -450,8 +451,8 @@ const Bridge = ({t}) => {
       {t >= T.strong - 0.2 && (() => {
         const a1 = spr(t, T.strong - 0.2, SOFT), hl = prog(t, T.vp + 0.45, 0.3);
         return <div style={{position: 'absolute', left: 70, top: 760, maxWidth: 900, transform: `translateY(${(1 - a1) * 300}px) scale(${lerp(0.8, 1, a1)})`, transformOrigin: 'left bottom', opacity: clamp(a1 * 2)}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10}}><div style={{width: 56, height: 56, borderRadius: 28, background: NAVY, border: `3px solid ${INK}`, display: 'grid', placeItems: 'center'}}><Mask src={HARP} size={34} color={GOLD}/></div>
-            <div style={{font: `800 22px ${MONO}`, color: '#7A8292', letterSpacing: 3}}>TO WIN THEM, YOU NEED</div></div>
+          <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10}}><div style={{width: 56, height: 56, borderRadius: 28, background: GOLD, border: '3px solid white', display: 'grid', placeItems: 'center'}}><Mask src={HARP} size={34} color={NAVY}/></div>
+            <div style={{font: `800 22px ${MONO}`, color: ON_NAVY, letterSpacing: 3}}>TO WIN THEM, YOU NEED</div></div>
           <div style={{padding: '26px 34px', borderRadius: '36px 36px 36px 8px', background: 'white', border: `5px solid ${INK}`, boxShadow: '0 24px 50px rgba(19,23,24,.18)', font: `900 66px/1.08 ${SANS}`, color: INK, letterSpacing: -2}}>
             {typed(t, T.strong - 0.1, T.strong + 0.2, 'A strong ')}
             {t >= T.vp - 0.05 && <span style={{position: 'relative', whiteSpace: 'nowrap'}}><span style={{position: 'absolute', left: -8, right: -8, top: 10, bottom: -2, borderRadius: 10, background: GOLD, transform: `scaleX(${hl})`, transformOrigin: 'left'}}/>
@@ -515,11 +516,11 @@ const UACard = ({t}) => {
   const lowHi = t >= T.weKnow - 0.1, careQ = t >= T.care2 - 0.1;
   return (
     <div style={{position: 'absolute', left: X, top: Y, width: W, transform: `translateY(${(1 - inS) * 500}px) scale(${lerp(0.85, 1, inS)})`, opacity: clamp(inS * 2)}}>
-      <div style={{borderRadius: 36, background: NAVY, border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.25)', padding: '30px 40px 40px'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 16}}><Mask src={HARP} size={70} color={GOLD}/><div style={{font: `800 22px ${MONO}`, color: 'rgba(255,255,255,.8)', letterSpacing: 3}}>THEIR LINE</div></div>
-        <div style={{marginTop: 22, font: `900 92px/1.02 ${SANS}`, color: 'white', letterSpacing: -3}}>
+      <div style={{borderRadius: 36, background: 'white', border: `6px solid ${GOLD}`, boxShadow: '0 40px 90px rgba(0,10,40,.4)', padding: '30px 40px 40px'}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 16}}><Mask src={HARP} size={70} color={NAVY}/><div style={{font: `800 22px ${MONO}`, color: '#7A8292', letterSpacing: 3}}>THEIR LINE</div></div>
+        <div style={{marginTop: 22, font: `900 92px/1.02 ${SANS}`, color: INK, letterSpacing: -3}}>
           <div style={{opacity: t >= T.lowFares - 0.1 ? 1 : 0.15}}>Low fares.{lowHi && <span style={{marginLeft: 20, display: 'inline-block', transform: `scale(${spr(t, T.weKnow - 0.1, BOUNCY)})`}}><Check size={70}/></span>}</div>
-          <div style={{opacity: t >= T.greatCare - 0.1 ? 1 : 0.15, color: careQ ? GOLD : 'white'}}>Great care.{careQ && <span style={{marginLeft: 16, font: `900 92px ${SANS}`, color: GOLD}}>?</span>}</div>
+          <div style={{opacity: t >= T.greatCare - 0.1 ? 1 : 0.15}}>Great care.{careQ && <span style={{marginLeft: 16, padding: '0 22px', borderRadius: 20, background: GOLD, font: `900 92px ${SANS}`, color: NAVY, display: 'inline-block', transform: `rotate(6deg) scale(${spr(t, T.care2 - 0.1, BOUNCY)})`}}>?</span>}</div>
         </div>
       </div>
       {t >= T.comments - 0.2 && <div style={{position: 'absolute', left: 40, right: 40, top: 430, display: 'flex', alignItems: 'center', gap: 16, padding: '18px 24px', borderRadius: 999, background: 'white', border: `4px solid ${INK}`,
@@ -559,7 +560,7 @@ const Promises = ({t}) => {
       <CabinCard t={t}/>
       <UACard t={t}/>
       <Tag t={t} at={T.weKnow - 0.05} x={640} y={800} rot={5} bg={GOLD} until={T.and2}>We know.</Tag>
-      <Tag t={t} at={T.decide - 0.05} x={70} y={1500} rot={-4} bg={INK} color="white" border={false} size={36} until={T.and2}>Comments, decide.</Tag>
+      <Tag t={t} at={T.decide - 0.05} x={70} y={1500} rot={-4} bg="white" color={INK} size={36} until={T.and2}>Comments, decide.</Tag>
     </div>
   );
 };
@@ -625,13 +626,13 @@ const Scoreboard = ({t}) => {
       </div>
       {t >= T.heresThing - 0.1 && t < T.because - 0.1 && !calm && <div style={{position: 'absolute', left: 0, right: 0, top: -64, textAlign: 'center', ...enter(t, T.heresThing - 0.1, 0.3, 14)}}>
         <span style={{font: `800 34px ${MONO}`, color: INK, letterSpacing: 4, background: 'white', padding: '6px 14px', borderRadius: 10}}>BUT HERE'S THE THING…</span></div>}
-      <Stamp t={t} at={T.needTo - 0.1} x={470} y={430} text="IT DOESN'T NEED TO." color={MINT} rot={-5} size={64} until={T.because - 0.15}/>
+      <Stamp t={t} at={T.needTo - 0.1} x={470} y={430} text="IT DOESN'T NEED TO." color={NAVY} rot={-5} size={64} until={T.because - 0.15}/>
     </div>
   );
 };
 
 // ---------- their recent campaigns: the sale pattern (an illustration, not their actual ads) ----------
-const SALE = [['SEAT SALE', 'seatSale', NAVY, GOLD], ['BOOK NOW', 'bookNow', GOLD, NAVY], ['ANOTHER SEAT SALE', 'another', NAVY, GOLD]];
+const SALE = [['SEAT SALE', 'seatSale', GOLD, NAVY], ['BOOK NOW', 'bookNow', 'white', NAVY], ['ANOTHER SEAT SALE', 'another', GOLD, NAVY]];
 const RecentAds = ({t}) => {
   const at0 = SH.ads;
   const out = prog(t, SH.score - 0.35, 0.35, Easing.in(Easing.cubic));
@@ -655,7 +656,7 @@ const RecentAds = ({t}) => {
           </div>
         );
       })}
-      {t >= T.seatSale && t < T.already && <div style={{position: 'absolute', left: 0, right: 0, top: 1300, textAlign: 'center', font: `700 20px ${MONO}`, color: '#9AA1AD', letterSpacing: 2}}>ILLUSTRATION OF THE PATTERN · NOT THEIR ACTUAL ADS</div>}
+      {t >= T.seatSale && t < T.already && <div style={{position: 'absolute', left: 0, right: 0, top: 1300, textAlign: 'center', font: `700 20px ${MONO}`, color: ON_NAVY, letterSpacing: 2}}>ILLUSTRATION OF THE PATTERN · NOT THEIR ACTUAL ADS</div>}
       {t >= T.already - 0.15 && <div style={{position: 'absolute', left: 60, top: 980, width: 960, display: 'flex', gap: 30, transform: `translateY(${(1 - split) * 500}px)`, opacity: clamp(split * 2)}}>
         <div style={{flex: 1, borderRadius: 34, background: 'white', border: `5px solid ${INK}`, padding: '28px 30px', boxShadow: '0 30px 60px rgba(19,23,24,.18)'}}>
           <div style={{font: `800 20px ${MONO}`, color: '#7A8292', letterSpacing: 3}}>ALREADY FLY RYANAIR</div>
@@ -806,7 +807,7 @@ const PhotoTile = ({t, at, img, pos, label, x, y, rot, crossAt, toss}) => {
         <div style={{position: 'absolute', left: 20, bottom: 16, font: `900 38px/1 ${SANS}`, color: 'white', letterSpacing: -1}}>{label}</div>
       </div>
       {crossAt != null && <svg width="440" height="330" style={{position: 'absolute', left: 0, top: 0}}>
-        <Stroke t={t} at={crossAt} d="M 30 30 L 410 300" color={RED} w={16} dur={0.18}/><Stroke t={t} at={crossAt + 0.12} d="M 410 30 L 30 300" color={RED} w={16} dur={0.18}/></svg>}
+        <Stroke t={t} at={crossAt} d="M 30 30 L 410 300" color={GOLD} w={18} dur={0.18}/><Stroke t={t} at={crossAt + 0.12} d="M 410 30 L 30 300" color={GOLD} w={18} dur={0.18}/></svg>}
     </div>
   );
 };
@@ -822,7 +823,7 @@ const TourEditor = ({t}) => {
       </EditorCard>
       <PhotoTile t={t} at={T.aeroplane - 0.1} img={IMG.cabin} pos="50% 50%" label="A seat" x={60} y={1000} rot={-3} crossAt={T.aeroplane + 0.2}/>
       <PhotoTile t={t} at={T.startWith - 0.1} img={IMG.zadar} pos="50% 60%" label="Somewhere new" x={560} y={1030} rot={3}/>
-      <Tag t={t} at={T.kids - 0.05} x={560} y={900} rot={4} bg={INK} color="white" border={false} size={32} until={T.aeroplane}>Kids gone. Time on their hands.</Tag>
+      <Tag t={t} at={T.kids - 0.05} x={560} y={900} rot={4} bg="white" color={INK} size={32} until={T.aeroplane}>Kids gone. Time on their hands.</Tag>
     </div>
   );
 };
@@ -837,7 +838,7 @@ const DiasEditor = ({t}) => {
         <Caret t={t} on={t < T.missing + 0.6}/>
       </EditorCard>
       <PhotoTile t={t} at={T.showUs - 0.2} img={IMG.malaga} pos="50% 60%" label="Short flight. Then this." x={300} y={1020} rot={-2}/>
-      <Tag t={t} at={T.completely - 0.05} x={560} y={900} rot={4} bg={INK} color="white" border={false} size={36} until={out}>Completely different story.</Tag>
+      <Tag t={t} at={T.completely - 0.05} x={560} y={900} rot={4} bg="white" color={INK} size={36} until={out}>Completely different story.</Tag>
     </div>
   );
 };
@@ -985,7 +986,7 @@ const Passes = ({t}) => {
       <Pass t={t} at={SH.end + 0.05} destAt={T.ugEnd - 0.05} dest="Somewhere new" sub="Empty nesters" y={560} rot={-3} accent={GOLD}/>
       <Pass t={t} at={T.forUg - 0.15} destAt={T.homeEnd - 0.05} dest="The pool" sub="Families" y={900} rot={3} accent="#DCE8FF"/>
       <Tag t={t} at={T.fifteen2 - 0.1} x={60} y={1290} rot={-5} bg="white" size={38} until={CTA_AT}>1985: 15 seats</Tag>
-      <Tag t={t} at={T.fav2 - 0.1} x={380} y={1380} rot={3} bg={NAVY} color="white" border={false} size={40} until={CTA_AT}>“Europe’s favourite airline”</Tag>
+      <Tag t={t} at={T.fav2 - 0.1} x={380} y={1380} rot={3} bg={GOLD} size={40} until={CTA_AT}>“Europe’s favourite airline”</Tag>
       <Tag t={t} at={T.comeback - 0.05} x={520} y={1500} rot={-3} bg={GOLD} size={40} until={CTA_AT}>Maybe mine too ✓</Tag>
     </div>
   );
@@ -1052,7 +1053,7 @@ const S_MAIN2 = () => {
       <StepPill t={t}/>
       {t >= CTA_AT && <CommentCTA t={t} at={CTA_AT} keyword="RYANAIR" typeAt={CTA_AT + 0.4} sendAt={CTA_AT + 1.1} guideAt={CTA_AT + 1.4} head={[540, 760]}
         guide={{title: ['Ryanair', 'campaign plan', '+ 18 test ads'], tag: 'THE BREAKDOWN', colors: [GOLD, RED, INK]}}/>}
-      {t >= CTA_AT && <Actor t={t} appear={CTA_AT + 0.05} size={240} badge={1} ring={RED} boil={0.4} trail={false} boops={[CTA_AT + 1.5]} path={[{t: 0, x: 540, y: 760}]}
+      {t >= CTA_AT && <Actor t={t} appear={CTA_AT + 0.05} size={240} badge={1} ring={GOLD} boil={0.4} trail={false} boops={[CTA_AT + 1.5]} path={[{t: 0, x: 540, y: 760}]}
         states={[{from: CTA_AT, to: CTA_AT + 1.4, look: [540, 1350]}, {from: CTA_AT + 1.4, to: END, mood: 'happy'}]}/>}
     </AbsoluteFill>
   );
@@ -1071,10 +1072,16 @@ const S_OUTRO = () => {
 
 const SCENES = [
   {from: 0, theme: 'white', Comp: S_OPEN},
+  {from: SH.hist, theme: 'brand', enter: 'bloom', Comp: S_OPEN},
   {from: SH.punch, theme: 'accent', enter: 'bloom', Comp: S_PUNCH},
-  {from: SH.aud, theme: 'white', enter: 'bloom', Comp: S_MAIN2},
+  {from: SH.aud, theme: 'brand', enter: 'bloom', Comp: S_MAIN2},
   {from: OUTRO, theme: 'white', enter: 'swap', Comp: S_OUTRO},
 ];
+const CapsThemed = () => {
+  const t = useT();
+  const navy = (t >= SH.hist && t < SH.punch) || (t >= SH.aud && t < OUTRO);
+  return <Captions phrases={CAPS_T} theme={navy ? 'brand' : 'white'}/>;
+};
 const CAPS_T = CAPS.map((p, i) => ({...p, end: p.end ?? CAPS[i + 1]?.words[0].t}));
 
 const CUES = [
@@ -1129,7 +1136,7 @@ const CUES = [
 const Video = () => (
   <>
     <Stage scenes={SCENES}/>
-    <Captions phrases={CAPS_T} theme="white"/>
+    <CapsThemed/>
     <Audio src={staticFile(META.voice)}/>
     <SoundLayer cues={CUES} music={MUSIC} voiceLufs={META.voiceLufs}/>
   </>

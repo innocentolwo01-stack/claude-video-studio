@@ -3,7 +3,10 @@
 The creator approved this on 20 Nov 2026 ("save this as the default way I want to do these videos").
 **Reference episode:** `projects/uganda-airlines-13`, render `Exports/uganda-airlines-13-v03.mp4` (2:59).
 Second episode built from it: `projects/ryanair-campaigns-01` (EP 4).
-Every new episode starts as a copy of that project. Keep its structure, look, pacing and voice method, and swap the content.
+Every new episode starts as a copy of that project. **This is a guide, not a template** (the creator, 20 Nov 2026: "adapt it to
+what we're doing"). Keep what works (the flow of beats, cards and stamps, the natural voice, the confident test matrices, under 3:00)
+and adapt the rest to the brand and the angle: beats can be reordered, merged or replaced when the story needs it (Ryanair EP 4 swapped
+the comeback bridge for "everyone knows it's cheap" and a new-audiences angle).
 
 ## 1. Script structure (the creator writes or approves it before any voice is made)
 Send the script as numbered lines with `[placeholders]` and wait for "Go". Total length is **under 3:00**: the voice is about 173 s at most (≈ 380–400 words), plus 5.6 s of CTA and outro.
@@ -65,8 +68,13 @@ Ad mockups: `node scripts/ads_series/matrix_stills.cjs projects/<name>/matrix.js
 Their real ads: use the creator's screenshots or their site (cover private data). If neither is available, show the pattern
 as an illustration labelled "ILLUSTRATION OF THE PATTERN · NOT THEIR ACTUAL ADS", never as their real ads.
 
-## 3. Look (the v4-02 style)
-- White grid background throughout. One **yellow accent chapter** for the reveal and montage only. No dark chapters, no full-screen video.
+## 3. Look (the v4-02 style, in the brand's own colours)
+- **Each episode wears the brand's own palette, never the previous episode's.** Uganda Airlines was white + black ink + red + yellow (its
+  flag colours). Ryanair is the Ryanair navy field (`theme: 'brand'`) with deep-navy ink, Ryanair yellow highlights and a yellow reveal
+  chapter, with no black and no red. Set the palette constants at the top of `index.jsx` (INK / accent / highlight / negative / tick) from
+  the brand, and check everything that sits directly on the field still reads (labels, sticker tags, same-colour cards).
+- Open on white for the carousel, bloom into the brand field from the history lesson, use the brand's second colour for the one reveal
+  chapter, and finish with the white follow outro. Captions switch to light text on dark fields (see `CapsThemed`). No full-screen video.
 - Everything is a card: 5–7 px ink borders, big soft shadows, rounded 30–44 px corners, `Pill`, `Tag` (rotated sticker), `Stamp`
   (red/mint outlined, slams in), typed text with a caret, marker strokes, gold highlight behind key words.
 - Captions at the top (word-by-word, serif italic keywords, brand box). `StepPill` at the bottom (6 steps:

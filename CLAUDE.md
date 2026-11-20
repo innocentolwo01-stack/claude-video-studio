@@ -8,8 +8,9 @@ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skil
 If `whisper/whisper-cli` or `whisper/models/ggml-small.bin` or `voices/` is missing, run `bash scripts/setup.sh` (idempotent, ~1 min). On macOS, `brew install node ffmpeg python cmake` first if missing. Use `python3` for the scripts.
 
 ## Series default: "What I'd Do If I Ran Their Ads"
-Every episode of the series follows `docs/ADS-SERIES-FORMAT.md`, the creator-approved default: script structure, natural whole-line
-cloned voice (no time-stretch), the v4-02 look, 3 × 3 creative/message test matrices, under 3:00.
+Every episode of the series starts from `docs/ADS-SERIES-FORMAT.md`, the creator-approved default: script structure, natural whole-line
+cloned voice (no time-stretch), the v4-02 look, 3 × 3 creative/message test matrices, under 3:00. It is a guide, not a template:
+adapt beats to the brand and angle, and always use the brand's own colours (no leftover palette from another episode).
 Start each episode as a copy of the reference project `projects/uganda-airlines-13` (render v03). The tools are in `scripts/ads_series/`.
 The creator approves the numbered script before any voice is generated. Say "campaigns", never "paid ads".
 
