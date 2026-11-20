@@ -2,6 +2,7 @@
 
 Script: the creator's own, cut to under 3 minutes with their approval, with the creative/message test matrix added (`SCRIPT-draft.txt`, approved).
 v02 adds the creator's bridge after the history lesson (18 years of change: iPhones, social media, AI, a crazy competitive industry → you need a strong value proposition), replacing the "selling tickets / selling an idea" line; breath pauses trimmed slightly to stay under 3 minutes.
+v03: the hook says "campaigns" (not "paid ads"), and the creator's transition after "It doesn't need to." was added: "Because it has something these other airlines don't have. Uganda." → the montage → "Stop selling the flight…". Pauses inside takes longer than 0.35 s were shortened to 0.35 s (a gentler version of v4's dead-air cut) to stay under 3 minutes.
 Voice: the creator's cloned voice (voices/me.wav, Chatterbox), one whole line per take as in v4 (energy 0.7, pace 0.3), each take checked with whisper. No time-stretch.
 Style: built on the v4-02 composition (`projects/uganda-airlines-04/index.jsx`), the creator's preferred look.
 
