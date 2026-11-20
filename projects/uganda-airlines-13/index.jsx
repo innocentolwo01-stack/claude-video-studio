@@ -11,7 +11,7 @@ import {CommentCTA} from '../../kit/ui-v3.jsx';
 import {Actor} from '../../kit/character.jsx';
 import {FollowOutro} from '../../kit/cta-v3.jsx';
 import {SoundLayer, MUSIC, c, ticks, typing, stageCues} from '../../kit/audio.jsx';
-import {Shine, FrontCard} from '../../kit/premium.jsx';
+import {Shine, FrontCard, PhoneFrame} from '../../kit/premium.jsx';
 import {geoNaturalEarth1, geoPath, geoInterpolate} from 'd3-geo';
 import {feature} from 'topojson-client';
 import WORLD from 'world-atlas/countries-110m.json';
@@ -66,7 +66,8 @@ const T = {};
 T.so0 = q('This'); T.running = q('running'); T.forW = q('for'); T.forEnd = endOf(T.forW); T.ua0 = q('Uganda'); T.spin = T.forEnd - 0.15;
 T.yes = q('Yes'); T.national = q('national'); q('Uganda'); T.crane0 = q('Crane');
 T.quick = q('Quick'); q('Uganda'); T.shut = q('shut'); T.y2001 = q('two', '2001'); T.then = q('Then'); T.y2019 = q('twenty', '2019'); T.came = q('came'); T.eighteen = q('Eighteen', '18'); T.away = q('away');
-T.now0 = q('Now'); T.tickets = q('tickets'); T.idea = q('idea');
+T.lot = q('lot'); T.iphones = q('iPhones', 'iPhone'); T.social = q('Social'); T.aiW = q('AI'); T.aviation = q('aviation'); T.crazy = q('crazy');
+T.walk = q('walk'); T.ground = q('ground'); T.needR = q('need'); T.choose = q('choose'); T.strong = q('strong'); T.vp = q('value'); T.think = q('think'); T.hasOne = q('Every');
 T.emirates = q('Emirates'); T.flyBetter = q('Fly'); T.translation = q('Translation'); T.luxury = q('Luxury'); T.shower = q('shower'); q('plane'); T.onPlane2 = q('On');
 T.qatar = q('Qatar'); T.going = q('Going'); T.world = q('world');
 T.klm = q('KLM', 'K'); T.travelWell = q('Travel'); T.more = q('More'); T.toB = q('B');
@@ -89,7 +90,7 @@ T.then2 = q('Then'); T.retarget = q('retarget'); T.engaged = q('engaged'); T.far
 T.forTourists = q('For'); T.wayTo = q('way'); T.ugEnd = q('Uganda'); T.forUg = q('For'); T.wayHome = q('way'); T.homeEnd = q('home'); T.after = q('after'); T.comeback = q('comeback', 'come'); T.telling = q('telling');
 
 const SH = {
-  hist: T.quick - 0.3, promise: T.now0 - 0.3, slogan: T.and1 - 0.25, ads: T.and2 - 0.3, score: T.ua2 - 0.3, punch: T.stop - 0.3,
+  hist: T.quick - 0.3, bridge: T.lot - 0.3, promise: T.hasOne - 0.35, slogan: T.and1 - 0.25, ads: T.and2 - 0.3, score: T.ua2 - 0.3, punch: T.stop - 0.3,
   aud: T.and13 - 0.1, tour: T.first - 0.15, mt: T.test1 - 0.45, dias: T.now2 - 0.2, mh: T.so2 - 0.2, rt: T.then2 - 0.2, map: T.london - 0.3, end: T.forTourists - 0.3,
 };
 
@@ -319,7 +320,7 @@ const CraneIntro = ({t}) => {
 // ---------- quick history lesson: shut 2001, back 2019, eighteen years away ----------
 const Timeline = ({t}) => {
   const at0 = T.quick - 0.15;
-  const out = prog(t, SH.promise - 0.3, 0.35, Easing.in(Easing.cubic));
+  const out = prog(t, SH.bridge - 0.1, 0.35, Easing.in(Easing.cubic));
   if (t < at0 || out >= 1) return null;
   const inS = spr(t, at0, SOFT);
   const fill = prog(t, T.then - 0.1, T.eighteen + 0.5 - T.then, Easing.inOut(Easing.cubic));
@@ -351,6 +352,115 @@ const Timeline = ({t}) => {
   );
 };
 
+// ---------- bridge: a lot changed in 18 years → crowded market → you need a reason to be chosen ----------
+const BT = {w: 300, h: 400, y: 560, xs: [60, 390, 720]};
+const Heart = ({s = 30, fill = RED}) => <svg width={s} height={s} viewBox="0 0 24 24" style={{flex: 'none'}}><path d="M12 21s-7.5-4.6-9.5-9.3C1.2 8.5 3.3 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.5 0 5.6 3.5 4.3 6.7C19.5 16.4 12 21 12 21z" fill={fill}/></svg>;
+const ChangeTile = ({t, at, i, label, children}) => {
+  if (t < at) return null;
+  const s = spr(t, at, BOUNCY);
+  return (
+    <div style={{position: 'absolute', left: BT.xs[i], top: BT.y, width: BT.w, height: BT.h, transform: `translateY(${(1 - s) * 260}px) rotate(${(i - 1) * 2.5 + (1 - s) * 8}deg) scale(${lerp(0.7, 1, s)})`, opacity: clamp(s * 2)}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: 30, background: 'white', border: `5px solid ${INK}`, boxShadow: '0 24px 50px rgba(19,23,24,.18)', overflow: 'hidden'}}>
+        {children}
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 22, textAlign: 'center', font: `900 40px ${SANS}`, color: INK, letterSpacing: -1}}>{label}</div>
+      </div>
+    </div>
+  );
+};
+const BOARD = [
+  {name: 'Emirates', via: 'DXB', logo: 'logos/emirates.svg', col: '#D71921'},
+  {name: 'Qatar Airways', via: 'DOH', logo: 'logos/qatarairways.svg', col: '#8C1D4F'},
+  {name: 'KLM', via: 'AMS', logo: 'logos/klm.svg', col: '#00A1DE'},
+  {name: 'Turkish Airlines', via: 'IST'}, {name: 'Ethiopian', via: 'ADD'}, {name: 'Kenya Airways', via: 'NBO'}, {name: 'Brussels Airlines', via: 'BRU'},
+];
+const BRD = {x: 60, y: 1010, w: 960, row: 62};
+const Bridge = ({t}) => {
+  const at0 = SH.bridge;
+  const out = prog(t, SH.promise - 0.05, 0.3, Easing.in(Easing.cubic));
+  if (t < at0 || out >= 1) return null;
+  const gridOut = prog(t, T.needR - 0.25, 0.35, Easing.in(Easing.cubic));
+  const boardAt = T.aviation - 0.15;
+  const uaAt = T.walk - 0.15;
+  const likes = Math.round(lerp(12, 48210, prog(t, T.social, 1.6, Easing.in(Easing.quad))));
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-out * 140}px)`}}>
+      <Pill t={t} at={T.lot - 0.1} y={470} size={46} until={T.needR - 0.2}>18 years of <span style={{font: `italic 400 58px ${SERIF}`, background: GOLD, padding: '0 10px', borderRadius: 8}}>change</span></Pill>
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - gridOut, transform: `translateY(${-gridOut * 200}px) scale(${1 - gridOut * 0.1})`}}>
+        <ChangeTile t={t} at={T.iphones - 0.1} i={0} label="iPhones">
+          <PhoneFrame x={92} y={34} w={116}>
+            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(160deg, #1E2230, #0B0D11)', display: 'grid', placeItems: 'center'}}><Mask src="logos/apple.svg" size={58} color="white"/></div>
+          </PhoneFrame>
+        </ChangeTile>
+        <ChangeTile t={t} at={T.social - 0.1} i={1} label="Social media">
+          <div style={{position: 'absolute', left: 0, right: 0, top: 60, display: 'flex', justifyContent: 'center', gap: 26}}>
+            <Mask src="logos/instagram.svg" size={92} color="#FF0069"/><Mask src="logos/facebook.svg" size={92} color="#0866FF"/></div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 196, display: 'flex', justifyContent: 'center'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '10px 20px', borderRadius: 999, background: C.soft, border: `3px solid ${C.line}`, font: `800 32px ${SANS}`, color: INK,
+              transform: `scale(${1 + 0.08 * Math.sin(t * 14) * (1 - prog(t, T.social + 1.6, 0.3))})`}}><Heart s={34}/>{likes.toLocaleString('en-GB')}</div></div>
+        </ChangeTile>
+        <ChangeTile t={t} at={T.aiW - 0.1} i={2} label="AI">
+          <div style={{position: 'absolute', left: 0, right: 0, top: 44, display: 'flex', justifyContent: 'center'}}><Mask src="logos/openai.svg" size={84} color={INK}/></div>
+          <div style={{position: 'absolute', left: 22, right: 22, top: 158, padding: '14px 16px', borderRadius: 20, background: C.soft, border: `3px solid ${C.line}`, font: `700 24px/1.2 ${SANS}`, color: INK, minHeight: 92}}>
+            {typed(t, T.aiW, T.aiW + 1.1, 'Cheapest flight to Entebbe?')}<span style={{opacity: Math.floor(t * 4) % 2 ? 0 : 1, color: RED}}>|</span></div>
+        </ChangeTile>
+        {t >= boardAt && (() => {
+          const s = spr(t, boardAt, SOFT);
+          const rows = [...BOARD, ...(t >= uaAt ? [{ua: true}] : [])];
+          return (
+            <div style={{position: 'absolute', left: BRD.x, top: BRD.y, width: BRD.w, transform: `translateY(${(1 - s) * 500}px)`, opacity: clamp(s * 2)}}>
+              <div style={{borderRadius: 30, background: INK, border: `5px solid ${INK}`, boxShadow: '0 30px 70px rgba(19,23,24,.35)', padding: '20px 26px 18px', overflow: 'hidden'}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: 16, paddingBottom: 12, borderBottom: '2px solid rgba(255,255,255,.15)'}}>
+                  <Plane size={34} color={GOLD} rot={45}/><div style={{font: `800 26px ${MONO}`, color: GOLD, letterSpacing: 4}}>DEPARTURES</div>
+                  <div style={{marginLeft: 'auto', font: `800 26px ${MONO}`, color: 'white', letterSpacing: 3}}>LONDON → ENTEBBE</div>
+                </div>
+                {rows.map((r, k) => {
+                  const ra = r.ua ? uaAt : boardAt + 0.15 + k * 0.09;
+                  if (t < ra) return null;
+                  const f = prog(t, ra, 0.22, Easing.out(Easing.cubic));
+                  const blink = Math.floor((t + k * 0.37) * 2.2) % 2 === 0;
+                  return (
+                    <div key={k} style={{display: 'flex', alignItems: 'center', gap: 16, height: BRD.row, borderBottom: '1px solid rgba(255,255,255,.08)', transform: r.ua ? `translateX(${(1 - f) * 1000}px)` : `rotateX(${(1 - f) * 90}deg)`,
+                      background: r.ua ? hexA(GOLD, 0.16) : 'none', margin: r.ua ? '6px -12px 0' : 0, padding: r.ua ? '0 12px' : 0, borderRadius: r.ua ? 14 : 0}}>
+                      <div style={{width: 46, display: 'grid', placeItems: 'center'}}>{r.ua ? <Tail h={34}/> : r.logo ? <Mask src={r.logo} size={34} w={46} color="white"/> : <Plane size={28} color="rgba(255,255,255,.4)" rot={90}/>}</div>
+                      <div style={{font: `800 30px ${SANS}`, color: r.ua ? GOLD : 'white', flex: 1}}>{r.ua ? 'Uganda Airlines' : r.name}</div>
+                      <div style={{font: `700 22px ${MONO}`, color: 'rgba(255,255,255,.65)', width: 150}}>{r.ua ? 'NONSTOP' : `via ${r.via}`}</div>
+                      <div style={{font: `800 22px ${MONO}`, width: 150, textAlign: 'right', color: r.ua ? GOLD : MINT, opacity: r.ua || blink ? 1 : 0.55}}>{r.ua ? 'IS BACK' : 'BOARDING'}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
+        <Tag t={t} at={T.crazy - 0.05} x={600} y={940} rot={4} bg={RED} color="white" border={false} size={40} until={T.needR - 0.2}>Crazy competitive.</Tag>
+        <Stamp t={t} at={T.ground - 0.05} x={540} y={1330} text="IT'S NOT 2001 ANYMORE." color={RED} rot={-5} size={58}/>
+      </div>
+      {/* the customer's question and the only good answer */}
+      {t >= T.needR - 0.15 && (() => {
+        const q1 = spr(t, T.needR - 0.15, SOFT), a1 = spr(t, T.strong - 0.15, SOFT);
+        const hl = prog(t, T.vp + 0.45, 0.3);
+        return (
+          <>
+            <div style={{position: 'absolute', right: 70, top: 640, maxWidth: 760, transform: `translateY(${(1 - q1) * 300}px) scale(${lerp(0.8, 1, q1)})`, transformOrigin: 'right bottom', opacity: clamp(q1 * 2)}}>
+              <div style={{font: `800 22px ${MONO}`, color: '#7A8292', letterSpacing: 3, textAlign: 'right', marginBottom: 10}}>EVERY CUSTOMER</div>
+              <div style={{padding: '26px 34px', borderRadius: '36px 36px 8px 36px', background: '#EEF0F4', border: `4px solid ${C.edge}`, font: `900 62px/1.08 ${SANS}`, color: INK, letterSpacing: -2}}>
+                {typed(t, T.needR - 0.1, T.choose + 0.35, 'Why should I choose you?')}</div>
+            </div>
+            {t >= T.strong - 0.15 && <div style={{position: 'absolute', left: 70, top: 1000, maxWidth: 860, transform: `translateY(${(1 - a1) * 300}px) scale(${lerp(0.8, 1, a1)})`, transformOrigin: 'left bottom', opacity: clamp(a1 * 2)}}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10}}><div style={{width: 56, height: 56, borderRadius: 28, background: 'white', border: `3px solid ${INK}`, display: 'grid', placeItems: 'center'}}><Tail h={32}/></div>
+                <div style={{font: `800 22px ${MONO}`, color: '#7A8292', letterSpacing: 3}}>UGANDA AIRLINES NEEDS</div></div>
+              <div style={{padding: '26px 34px', borderRadius: '36px 36px 36px 8px', background: 'white', border: `5px solid ${INK}`, boxShadow: '0 24px 50px rgba(19,23,24,.18)', font: `900 66px/1.08 ${SANS}`, color: INK, letterSpacing: -2}}>
+                {typed(t, T.strong - 0.1, T.strong + 0.2, 'A strong ')}
+                {t >= T.vp - 0.05 && <span style={{position: 'relative', whiteSpace: 'nowrap'}}><span style={{position: 'absolute', left: -8, right: -8, top: 10, bottom: -2, borderRadius: 10, background: GOLD, transform: `scaleX(${hl})`, transformOrigin: 'left'}}/>
+                  <span style={{position: 'relative', font: `italic 400 74px ${SERIF}`}}>{typed(t, T.vp - 0.05, T.vp + 0.55, 'value proposition.')}</span></span>}
+              </div>
+            </div>}
+          </>
+        );
+      })()}
+    </div>
+  );
+};
 // ---------- SHOT B: "not just selling tickets, they're selling an idea" → each rival's idea, inside its real cabin ----------
 const RC = {w: 300, h: 560, y: 600, xs: [60, 390, 720]};
 const RivalCard = ({r, t, at, said, active, dim}) => {
@@ -436,17 +546,14 @@ const Promises = ({t}) => {
   const at0 = SH.promise;
   const out = prog(t, SH.ads - 0.3, 0.4, Easing.in(Easing.cubic));
   if (t < at0 || out >= 1) return null;
-  const cardsAt = T.idea - 0.1;
+  const cardsAt = T.hasOne - 0.1;
   const toStrip = spr(t, T.ua1 - 0.15, SOFT);
   const said = [T.emirates, T.qatar, T.klm];
   const lines = [T.flyBetter, T.going, T.travelWell];
   const cur = said.reduce((k, s, i) => (t >= s - 0.1 ? i : k), -1);
-  const strike = prog(t, T.tickets + 0.25, 0.3, Easing.out(Easing.cubic));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-out * 140}px)`}}>
-      {t < T.idea - 0.1 && <Pill t={t} at={T.tickets - 0.2} y={470} size={52}><span style={{position: 'relative', color: strike > 0 ? '#9AA1AD' : INK}}>Tickets
-        <span style={{position: 'absolute', left: -6, top: '52%', height: 8, borderRadius: 4, background: RED, width: `${strike * 108}%`}}/></span></Pill>}
-      <Pill t={t} at={T.idea - 0.1} y={470} size={46} until={T.ua1 - 0.1}>They sell <span style={{font: `italic 400 58px ${SERIF}`, background: GOLD, padding: '0 10px', borderRadius: 8}}>an idea</span></Pill>
+      <Pill t={t} at={T.hasOne - 0.1} y={470} size={46} until={T.ua1 - 0.1}>Every big airline has <span style={{font: `italic 400 58px ${SERIF}`, background: GOLD, padding: '0 10px', borderRadius: 8}}>one</span></Pill>
       {t >= cardsAt && RIVALS.map((r, i) => {
         const inS = spr(t, cardsAt + i * 0.09, BOUNCY);
         const active = i === cur && t < T.ua1 - 0.15;
@@ -939,8 +1046,9 @@ const Passes = ({t}) => {
 };
 // ---------- step pill ----------
 const STEPS = [
-  ['A quick history', SH.hist + 0.1, SH.promise - 0.2],
-  ['Find the promise', SH.promise, SH.ads - 0.3],
+  ['A quick history', SH.hist + 0.1, SH.bridge + 0.1],
+  ['Why a promise', SH.bridge + 0.3, SH.promise],
+  ['Find the promise', SH.promise + 0.1, SH.ads - 0.3],
   ['Spot the problem', SH.ads, SH.punch - 0.2],
   ['Test the creative', SH.aud + 0.2, SH.rt - 0.3],
   ['Retarget & book', SH.rt, CTA_AT - 0.1],
@@ -966,12 +1074,13 @@ const StepPill = ({t}) => {
 // ---------- scenes ----------
 const S_OPEN = () => {
   const t = useT();
-  const [sx, sy] = shake(t, [T.ua0, T.crane0 - 0.1, T.away + 0.1, T.onPlane2 - 0.05, Math.max(T.book1 - 0.1, T.postcard + 0.45), T.safe - 0.05, T.ugQ - 0.15, T.outspend + 0.15, T.luxQ + 0.15, T.needTo - 0.1], 10);
+  const [sx, sy] = shake(t, [T.ua0, T.crane0 - 0.1, T.away + 0.1, T.ground - 0.05, T.onPlane2 - 0.05, Math.max(T.book1 - 0.1, T.postcard + 0.45), T.safe - 0.05, T.ugQ - 0.15, T.outspend + 0.15, T.luxQ + 0.15, T.needTo - 0.1], 10);
   return (
     <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
       <Opener t={t}/>
       <CraneIntro t={t}/>
       <Timeline t={t}/>
+      <Bridge t={t}/>
       <Promises t={t}/>
       <RecentAds t={t}/>
       <Scoreboard t={t}/>
@@ -1031,7 +1140,11 @@ const CUES = [
   c('whoosh', T.quick - 0.15, 0.7), c('pop_3', T.shut - 0.05, 0.6), c('alert', T.shut + 0.2, 0.35), ...ticks(T.then - 0.1, T.eighteen + 0.4, 12, 'linear', 'tick_b', 0.35),
   c('pop_3', T.came - 0.05, 0.6), c('success', T.came + 0.1, 0.5), c('pop_2', T.eighteen - 0.05, 0.6), c('strike', T.away + 0.1),
   // tickets → an idea → rivals in their cabins
-  c('whoosh', SH.promise, 0.6), c('pop_2', T.tickets - 0.2, 0.5), c('strike', T.tickets + 0.25, 0.6), c('pop_3', T.idea - 0.1, 0.6), ...[0, 1, 2].map((i) => c('pop_1', T.idea - 0.1 + i * 0.09, 0.4)),
+  // bridge: 18 years of change → departures board → the customer's question
+  c('whoosh', SH.bridge, 0.6), c('pop_2', T.lot - 0.1, 0.5), c('pop_3', T.iphones - 0.1, 0.6), c('pop_3', T.social - 0.1, 0.6), ...ticks(T.social, T.social + 1.6, 10, 'in', 'tick_a', 0.3), c('pop_3', T.aiW - 0.1, 0.6), ...typing(T.aiW, 'Cheapest flight to Entebbe?', 27 / 1.1, 0.3),
+  c('whoosh_soft', T.aviation - 0.15, 0.6), ...BOARD.map((_, k) => c('tick_b', T.aviation + k * 0.09, 0.35)), c('alert', T.crazy - 0.05, 0.5), c('whoosh', T.walk - 0.15, 0.6), c('success', T.walk + 0.1, 0.4), c('strike', T.ground - 0.05, 0.8),
+  c('whoosh', T.needR - 0.25, 0.6), c('pop_2', T.needR - 0.15, 0.5), ...typing(T.needR - 0.1, 'Why should I choose you?', 24 / (T.choose + 0.45 - T.needR), 0.35), c('pop_3', T.strong - 0.15, 0.55), ...typing(T.strong - 0.1, 'A strong value proposition.', 27 / (T.vp + 0.65 - T.strong), 0.35), c('marker', T.vp + 0.45, 0.6),
+  c('whoosh', T.hasOne - 0.15, 0.6), c('pop_3', T.hasOne - 0.1, 0.6), ...[0, 1, 2].map((i) => c('pop_1', T.hasOne - 0.1 + i * 0.09, 0.4)),
   ...[T.flyBetter, T.going, T.travelWell].flatMap((at) => [c('pop_3', at - 0.1, 0.5), ...typing(at - 0.05, 'xxxxxxxx', 14, 0.3)]),
   c('whoosh_soft', T.emirates - 0.1, 0.5), ...CABINS.slice(1).map((c0) => c('whoosh_soft', T[c0.at] - 0.1, 0.45)), ...CABINS.map((c0) => c('pop_2', T[c0.labAt] - 0.1, 0.45)), c('pop_4', T.onPlane2 - 0.08, 0.7),
   c('whoosh', T.ua1 - 0.15, 0.6), c('pop_2', T.ua1, 0.6), c('marker', T.flyCrane, 0.5), c('pop_1', T.beautiful - 0.05, 0.6), c('pop_2', T.poetic - 0.1, 0.5), c('pop_1', T.iKnow - 0.05, 0.5),

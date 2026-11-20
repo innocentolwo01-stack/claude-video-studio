@@ -13,3 +13,4 @@
 | Emirates | emirates.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/emirates.svg (Simple Icons 16.38.0, CC0; red #D71921) | 2026-11-19 |
 | Qatar Airways | qatarairways.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/qatarairways.svg (Simple Icons 16.38.0, CC0; burgundy #5C0632) | 2026-11-19 |
 | KLM | klm.svg | https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/klm.svg (Simple Icons 16.38.0, CC0; blue #00A1DE) | 2026-11-19 |
+| Apple | apple.svg | https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/apple.svg (Simple Icons 16.38.0, CC0; shown for "iPhones") | 2026-11-20 |
