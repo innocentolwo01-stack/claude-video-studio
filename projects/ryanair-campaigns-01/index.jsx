@@ -29,7 +29,7 @@ const IMG = {
 };
 const HARP = 'logos/ryanair.svg';
 const RIVALS = [
-  {name: 'Jet2', logo: 'logos/jet2.svg', color: '#E2231A', line: 'Nothing beats a Jet2 holiday.'},
+  {name: 'Jet2', logo: 'logos/jet2.svg', lw: 230, lh: 40, color: '#E2231A', line: 'Nothing beats a Jet2 holiday.'},
   {name: 'easyJet', logo: 'logos/easyjet.svg', color: '#FF6600', line: 'Get out there.'},
   {name: 'British Airways', logo: 'logos/britishairways.svg', color: '#075AAA', line: 'A British original.'},
 ];
@@ -469,7 +469,7 @@ const RivalCard = ({r, t, at, said, active, dim}) => {
   return (
     <div style={{position: 'absolute', inset: 0, borderRadius: 34, overflow: 'hidden', background: `linear-gradient(165deg, ${r.color}, ${hexA('#000000', 0.55)} 160%)`, border: `5px solid ${INK}`,
       boxShadow: active ? '0 40px 80px rgba(19,23,24,.35)' : '0 20px 40px rgba(19,23,24,.18)', opacity: dim ? 0.55 : 1}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 60, display: 'flex', justifyContent: 'center'}}><Mask src={r.logo} size={120}/></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 60, display: 'flex', justifyContent: 'center'}}><Mask src={r.logo} size={r.lh ?? 120} w={r.lw ?? 120}/></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 200, textAlign: 'center', font: `800 26px ${MONO}`, color: 'rgba(255,255,255,.8)', letterSpacing: 2}}>{r.name.toUpperCase()}</div>
       <div style={{position: 'absolute', left: 24, right: 24, bottom: 34, font: `900 52px/1.02 ${SANS}`, color: 'white', letterSpacing: -2, minHeight: 110}}>{line}
         {t >= said - 0.05 && t < said + 0.7 && <span style={{opacity: Math.floor(t * 4) % 2 ? 0 : 1}}>|</span>}</div>
@@ -588,7 +588,7 @@ const Scoreboard = ({t}) => {
           return (
             <div key={i} style={{marginTop: 24, opacity: t >= at - 0.05 ? (calm ? 0.4 : 1) : 0.25}}>
               <div style={{display: 'flex', alignItems: 'center', gap: 16}}>
-                <Mask src={logo} size={50} w={66} color={col}/>
+                <Mask src={logo} size={logo.includes('jet2') ? 24 : 50} w={logo.includes('jet2') ? 140 : 66} color={col}/>
                 <div style={{font: `900 44px ${SANS}`, color: INK, letterSpacing: -1}}>{lab}</div>
                 {t >= at + 0.45 && <div style={{marginLeft: 'auto', transform: `scale(${spr(t, at + 0.45, BOUNCY)})`}}><Cross size={48}/></div>}
               </div>
@@ -844,9 +844,9 @@ const DiasEditor = ({t}) => {
 
 // ---------- the test matrix: 3 creatives × 3 messages = 9 ads, the data picks the winner ----------
 const MX = {
-  tourist: {title: 'EMPTY NESTERS', chip: GOLD, creatives: [['Sunset in Zadar', IMG.zadar, '50% 60%'], ['Lunch in Bologna', PH('bologna-lunch.jpg'), '50% 50%'], ['A boat off Chania', PH('chania-boat.jpg'), '50% 55%']],
+  tourist: {title: 'EMPTY NESTERS', chip: GOLD, creatives: [['Sunset in Zadar', IMG.zadar, '50% 80%'], ['Lunch in Bologna', PH('bologna-lunch.jpg'), '50% 50%'], ['A boat off Chania', PH('chania-boat.jpg'), '50% 55%']],
     messages: ['“You’ve done Paris. Now try Porto.”', '“Somewhere new, by lunchtime.”', '“The Europe the stag dos haven’t found.”']},
-  home: {title: 'YOUNG FAMILIES', chip: 'white', creatives: [['A beach in Málaga', IMG.malaga, '50% 60%'], ['A pool in Mallorca', PH('mallorca-pool.jpg'), '50% 55%'], ['Gelato in Pisa', PH('gelato.jpg'), '50% 50%']],
+  home: {title: 'YOUNG FAMILIES', chip: 'white', creatives: [['A beach in Málaga', IMG.malaga, '50% 60%'], ['A pool in Mallorca', PH('mallorca-pool.jpg'), '50% 55%'], ['Gelato in Pisa', PH('gelato.jpg'), '40% 90%']],
     messages: ['“Over before the snacks run out.”', '“Shorter flight. Longer holiday.”', '“Beach by lunchtime.”']},
 };
 const CELL_W = 236, CELL_H = 295, COL0 = 214, ROW0 = 300;

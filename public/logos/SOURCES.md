@@ -16,3 +16,4 @@
 | Apple | apple.svg | https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/apple.svg (Simple Icons 16.38.0, CC0; shown for "iPhones") | 2026-11-20 |
 | easyJet | easyjet.svg | https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/easyjet.svg (Simple Icons 16.38.0, CC0) | 2026-11-20 |
 | British Airways | britishairways.svg | https://cdn.jsdelivr.net/npm/simple-icons@16.38.0/icons/britishairways.svg (Simple Icons 16.38.0, CC0) | 2026-11-20 |
+| Jet2 | jet2.svg | https://commons.wikimedia.org/wiki/File:Jet2Logo.svg (Wikimedia Commons, public domain: text logo below the threshold of originality; red #E2231A) | 2026-11-20 |

@@ -44,7 +44,7 @@ export const AdMock = ({w = 1080, h = 1350, scale = 1, headP = 1, img, imgPos = 
 export const MATRIX = {
   tourist: {
     creatives: [
-      {id: 'N1', name: 'Sunset in Zadar', place: 'Zadar', img: PH('zadar.jpg'), pos: '50% 60%', sub: 'Zadar, Croatia · sunset at the Sea Organ'},
+      {id: 'N1', name: 'Sunset in Zadar', place: 'Zadar', img: PH('zadar.jpg'), pos: '50% 80%', sub: 'Zadar, Croatia · sunset at the Sea Organ'},
       {id: 'N2', name: 'Lunch in Bologna', place: 'Bologna', img: PH('bologna-lunch.jpg'), pos: '50% 50%', sub: 'Bologna, Italy · a long lunch'},
       {id: 'N3', name: 'A boat off Chania', place: 'Chania', img: PH('chania-boat.jpg'), pos: '50% 55%', sub: 'Chania, Crete · the old harbour'},
     ],
@@ -59,7 +59,7 @@ export const MATRIX = {
     creatives: [
       {id: 'F1', name: 'A beach in Málaga', img: PH('malaga-beach.jpg'), pos: '50% 60%', sub: 'Málaga, Spain · La Malagueta'},
       {id: 'F2', name: 'A pool in Mallorca', img: PH('mallorca-pool.jpg'), pos: '50% 55%', sub: 'Mallorca, Spain'},
-      {id: 'F3', name: 'Gelato in Pisa', img: PH('gelato.jpg'), pos: '50% 50%', sub: 'Pisa, Italy · gelato o’clock'},
+      {id: 'F3', name: 'Gelato in Pisa', img: PH('gelato.jpg'), pos: '40% 90%', sub: 'Pisa, Italy · gelato o’clock'},
     ],
     messages: [
       {id: 'A', head: () => ['Over before the', 'snacks run out.'], em: 1},
