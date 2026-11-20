@@ -1,0 +1,2 @@
+| File:Drummers of kiganda dance 17.jpg | Denis kasozi | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Drummers_of_kiganda_dance_17.jpg | drummers-of-kiganda-dance-17-jpg.jpg |
+| File:Motorcycle Transportation in a busy Kampala Street.jpg | ObbyK | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Motorcycle_Transportation_in_a_busy_Kampala_Street.jpg | motorcycle-transportation-in-a-busy-kampala-street-jpg.jpg |
