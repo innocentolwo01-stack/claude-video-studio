@@ -385,6 +385,15 @@ const Bridge = ({t}) => {
   return (
     <div style={{position: 'absolute', inset: 0, opacity: 1 - out, transform: `translateY(${-out * 140}px)`}}>
       <Pill t={t} at={T.lot - 0.1} y={470} size={46} until={T.needR - 0.2}>18 years of <span style={{font: `italic 400 58px ${SERIF}`, background: GOLD, padding: '0 10px', borderRadius: 8}}>change</span></Pill>
+      {t >= T.lot - 0.1 && t < T.iphones && (() => {
+        const s = spr(t, T.lot - 0.1, BOUNCY), o = prog(t, T.iphones - 0.25, 0.25);
+        const yr = Math.round(lerp(2001, 2019, prog(t, T.lot + 0.1, T.iphones - 0.45 - T.lot, Easing.inOut(Easing.cubic))));
+        return <div style={{position: 'absolute', left: 190, top: 600, width: 700, height: 420, borderRadius: 44, background: 'white', border: `6px solid ${INK}`, boxShadow: '0 40px 90px rgba(19,23,24,.18)',
+          transform: `scale(${lerp(0.7, 1, s) * (1 - o * 0.3)})`, opacity: clamp(s * 2) * (1 - o), display: 'grid', placeItems: 'center'}}>
+          <div style={{textAlign: 'center'}}><div style={{font: `800 24px ${MONO}`, color: '#7A8292', letterSpacing: 4}}>MEANWHILE…</div>
+            <div style={{font: `900 230px/1 ${SANS}`, color: yr === 2019 ? RED : INK, letterSpacing: -10, fontVariantNumeric: 'tabular-nums'}}>{yr}</div></div>
+        </div>;
+      })()}
       <div style={{position: 'absolute', inset: 0, opacity: 1 - gridOut, transform: `translateY(${-gridOut * 200}px) scale(${1 - gridOut * 0.1})`}}>
         <ChangeTile t={t} at={T.iphones - 0.1} i={0} label="iPhones">
           <PhoneFrame x={92} y={34} w={116}>
@@ -1047,7 +1056,7 @@ const Passes = ({t}) => {
 // ---------- step pill ----------
 const STEPS = [
   ['A quick history', SH.hist + 0.1, SH.bridge + 0.1],
-  ['Why a promise', SH.bridge + 0.3, SH.promise],
+  ['What changed', SH.bridge + 0.3, SH.promise],
   ['Find the promise', SH.promise + 0.1, SH.ads - 0.3],
   ['Spot the problem', SH.ads, SH.punch - 0.2],
   ['Test the creative', SH.aud + 0.2, SH.rt - 0.3],
@@ -1141,7 +1150,7 @@ const CUES = [
   c('pop_3', T.came - 0.05, 0.6), c('success', T.came + 0.1, 0.5), c('pop_2', T.eighteen - 0.05, 0.6), c('strike', T.away + 0.1),
   // tickets → an idea → rivals in their cabins
   // bridge: 18 years of change → departures board → the customer's question
-  c('whoosh', SH.bridge, 0.6), c('pop_2', T.lot - 0.1, 0.5), c('pop_3', T.iphones - 0.1, 0.6), c('pop_3', T.social - 0.1, 0.6), ...ticks(T.social, T.social + 1.6, 10, 'in', 'tick_a', 0.3), c('pop_3', T.aiW - 0.1, 0.6), ...typing(T.aiW, 'Cheapest flight to Entebbe?', 27 / 1.1, 0.3),
+  c('whoosh', SH.bridge, 0.6), c('pop_2', T.lot - 0.1, 0.5), ...ticks(T.lot + 0.1, T.iphones - 0.45, 18, 'linear', 'tick_a', 0.35), c('pop_3', T.iphones - 0.1, 0.6), c('pop_3', T.social - 0.1, 0.6), ...ticks(T.social, T.social + 1.6, 10, 'in', 'tick_a', 0.3), c('pop_3', T.aiW - 0.1, 0.6), ...typing(T.aiW, 'Cheapest flight to Entebbe?', 27 / 1.1, 0.3),
   c('whoosh_soft', T.aviation - 0.15, 0.6), ...BOARD.map((_, k) => c('tick_b', T.aviation + k * 0.09, 0.35)), c('alert', T.crazy - 0.05, 0.5), c('whoosh', T.walk - 0.15, 0.6), c('success', T.walk + 0.1, 0.4), c('strike', T.ground - 0.05, 0.8),
   c('whoosh', T.needR - 0.25, 0.6), c('pop_2', T.needR - 0.15, 0.5), ...typing(T.needR - 0.1, 'Why should I choose you?', 24 / (T.choose + 0.45 - T.needR), 0.35), c('pop_3', T.strong - 0.15, 0.55), ...typing(T.strong - 0.1, 'A strong value proposition.', 27 / (T.vp + 0.65 - T.strong), 0.35), c('marker', T.vp + 0.45, 0.6),
   c('whoosh', T.hasOne - 0.15, 0.6), c('pop_3', T.hasOne - 0.1, 0.6), ...[0, 1, 2].map((i) => c('pop_1', T.hasOne - 0.1 + i * 0.09, 0.4)),

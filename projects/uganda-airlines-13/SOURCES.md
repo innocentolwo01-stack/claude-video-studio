@@ -1,6 +1,7 @@
 # Sources — uganda-airlines-13
 
 Script: the creator's own, cut to under 3 minutes with their approval, with the creative/message test matrix added (`SCRIPT-draft.txt`, approved).
+v02 adds the creator's bridge after the history lesson (18 years of change: iPhones, social media, AI, a crazy competitive industry → you need a strong value proposition), replacing the "selling tickets / selling an idea" line; breath pauses trimmed slightly to stay under 3 minutes.
 Voice: the creator's cloned voice (voices/me.wav, Chatterbox), one whole line per take as in v4 (energy 0.7, pace 0.3), each take checked with whisper. No time-stretch.
 Style: built on the v4-02 composition (`projects/uganda-airlines-04/index.jsx`), the creator's preferred look.
 
@@ -28,7 +29,8 @@ KLM World Business Class — GreenPanther1234, CC BY 3.0).
 - Map: Natural Earth 110m countries via `world-atlas` (public domain), drawn with d3-geo.
 
 ## Logos
-Real logos from `public/logos/` (sources in `public/logos/SOURCES.md`): Uganda Airlines, Emirates, Qatar Airways, KLM.
+Real logos from `public/logos/` (sources in `public/logos/SOURCES.md`): Uganda Airlines, Emirates, Qatar Airways, KLM, Apple ("iPhones"), Instagram and Facebook ("social media"), OpenAI ("AI").
+The departures board lists other carriers serving Entebbe (Turkish Airlines, Ethiopian, Kenya Airways, Brussels Airlines) by name only, with no logos drawn.
 Opener carousel cards also use the Ryanair and Monzo logos from earlier episodes (same folder).
 
 ## Facts
