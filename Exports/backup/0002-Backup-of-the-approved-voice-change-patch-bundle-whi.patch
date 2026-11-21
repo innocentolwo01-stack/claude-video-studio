@@ -1,0 +1,222 @@
+From b7d23dd71380b8f8b978f03db135cfd4536e1e4f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 21 Nov 2026 14:25:29 +0000
+Subject: [PATCH 2/3] Backup of the approved-voice change (patch + bundle)
+ while GitHub push is unavailable
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X3XXdEUS1Nhd3muLnCxiWT
+---
+ ...d-voice-Uganda-v06-Ryanair-v05-the-d.patch | 141 ++++++++++++++++++
+ Exports/backup/approved-voice-default.bundle  | Bin 0 -> 2479 bytes
+ 2 files changed, 141 insertions(+)
+ create mode 100644 Exports/backup/0001-Make-the-approved-voice-Uganda-v06-Ryanair-v05-the-d.patch
+ create mode 100644 Exports/backup/approved-voice-default.bundle
+
+diff --git a/Exports/backup/0001-Make-the-approved-voice-Uganda-v06-Ryanair-v05-the-d.patch b/Exports/backup/0001-Make-the-approved-voice-Uganda-v06-Ryanair-v05-the-d.patch
+new file mode 100644
+index 0000000..6798237
+--- /dev/null
++++ b/Exports/backup/0001-Make-the-approved-voice-Uganda-v06-Ryanair-v05-the-d.patch
+@@ -0,0 +1,141 @@
++From 802aed7df4bc0c76feb3b3432cb41f2b00dd883a Mon Sep 17 00:00:00 2001
++From: Claude <noreply@anthropic.com>
++Date: Sat, 21 Nov 2026 14:22:11 +0000
++Subject: [PATCH] Make the approved voice (Uganda v06 / Ryanair v05) the
++ default for every video
++
++voices/me.wav, energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51,7,19, whole sections per take, no stretch, no pause trimming.
++
++Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
++Claude-Session: https://claude.ai/code/session_01X3XXdEUS1Nhd3muLnCxiWT
++---
++ docs/ADS-SERIES-FORMAT.md       | 18 +++++++++++-------
++ docs/VOICE-AND-PERSONA.md       |  2 +-
++ scripts/ads_series/gen_lines.py |  4 ++--
++ scripts/ads_series/plan_vo.py   |  6 +++---
++ scripts/voice_clone.py          | 10 +++++-----
++ 5 files changed, 22 insertions(+), 18 deletions(-)
++
++diff --git a/docs/ADS-SERIES-FORMAT.md b/docs/ADS-SERIES-FORMAT.md
++index 0deb0be..144b30c 100644
++--- a/docs/ADS-SERIES-FORMAT.md
+++++ b/docs/ADS-SERIES-FORMAT.md
++@@ -32,22 +32,26 @@ Send the script as numbered lines with `[placeholders]` and wait for "Go". Total
++ Campaigns are **digital only** (feed, stories, reels, banners, retargeting). No OOH or print.
++ 
++ ## 2. Voice (natural, never robotic)
++-- The creator's cloned voice: Chatterbox in `.venv-tts`, reference `voices/me.wav`, `--energy 0.7 --pace 0.3` (the v4 settings).
++-- **One whole line (1–4 sentences) per take**, never phrase fragments. `projects/<name>/plan.json` = `[[text, pause_after], ...]`.
++-  Pauses: 0.5–0.6 s between lines, 0.9–1.1 s before a reveal word, 1.6 s after the hook ("…for…") while the carousel spins.
++-  Put a one-word reveal ("Uganda.") on its own line.
+++- **The approved voice** (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v06 for other videos"): Chatterbox in `.venv-tts`,
+++  reference `voices/me.wav` (cut from `RAW/real-voice/stop-wasting-your-marketing.mp3`), `--energy 0.55 --pace 0.2` (now the defaults),
+++  temperature 0.8, seeds 51 → 7 → 19. Read **whole sections (2–4 lines, up to ~45 words) per take**, not single lines: single-line takes
+++  restart the intonation every sentence and sound robotic. No pause trimming inside takes; 0.35–0.5 s between sections, 1.4 s hook spin.
+++- `projects/<name>/plan.json` = `[[section text, pause_after], ...]`, never phrase fragments. Put a one-word reveal ("Uganda.",
+++  "More of Europe.") in its own section with ~0.85 s before the next one. The slower voice reads ~2.3–2.5 words/s, so a 3:00 video
+++  holds about 400–410 words.
++ - **No time-stretch** (Rubber Band made v12 sound robotic). If the length is over budget, cut words or trim pauses.
++ - Write numbers and acronyms as spoken ("two thousand and one", "K L M"). Put digits that whisper prints in `numbers.json` next to the plan.
++ - Names the TTS misreads go in `say.json` next to the plan (spoken form only; captions keep the real spelling), e.g.
++   `{"Ryanair": "Ryan air", "Jet2": "Jet two", "Chania": "Hania", "Mallorca": "Mayorka"}`.
++ - Never give a brand name its own one-word take ("Ryanair." alone came out as "Why go there?"): start the next line with it
++   ("Ryanair. Yes. Europe's favourite airline…"). One-word reveals that are ordinary words ("Uganda.", "More of Europe.") are fine.
++-- Budget check after assembly: voice ≤ ~173.5 s. If over, first pick faster clean takes, then `--cap 0.3`, then shorten the
++-  between-line pauses (never the hook spin or the reveal), and only then ask the creator which words to cut.
+++- Budget check after assembly: voice ≤ ~174 s. If over, first pick faster clean takes, then shorten the between-section pauses
+++  (never below 0.34 s, never the hook spin or the reveal), then snip whole repeated sentences out of the takes at natural gaps
+++  (and say which), and only then ask the creator. Do not use `--cap` on the approved voice; the creator asked for pauses, not fewer.
++ - Every take is checked with whisper. Re-roll any misheard line (e.g. "and KLM", "aeroglane", "add your target") and pick by ear-proxy: the clean transcript with the most unhurried duration.
++ 
++ ```bash
++-.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W --energy 0.7 --pace 0.3 --seeds 7,101,19,51
+++.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W   # defaults = the approved voice (--energy 0.55 --pace 0.2, seeds 51,7,19)
++ .venv-tts/bin/python -I scripts/ads_series/gen_lines.py lines.json $W/rr 7,101,19        # re-roll / new lines, then copy the pick to $W/p{i}_{seed}.wav
++ .venv-tts/bin/python -I scripts/ads_series/assemble_vo.py projects/<name>/plan.json $W RAW/<name>-raw.wav --cap 0.35
++ cp projects/<name>/index.jsx /tmp/index.bak && python3 -I scripts/prep.py RAW/<name>-raw.wav <name> --no-cut --lang en && cp /tmp/index.bak projects/<name>/index.jsx
++diff --git a/docs/VOICE-AND-PERSONA.md b/docs/VOICE-AND-PERSONA.md
++index d5f9878..d97f85a 100644
++--- a/docs/VOICE-AND-PERSONA.md
+++++ b/docs/VOICE-AND-PERSONA.md
++@@ -28,7 +28,7 @@ Sharp, warm, a little cheeky. The friend who tells business owners the truth, ma
++ ## Voice engines (all free, local)
++ | Engine | Command | When |
++ |---|---|---|
++-| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. `--energy 0.7` default (lively); 0.55 calmer, 0.85 more comic. `--pace 0.3` default. |
+++| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. **The approved voice** (Uganda v06 / Ryanair v05, 21 Nov 2026): reference `voices/me.wav`, `--energy 0.55 --pace 0.2` (defaults), temperature 0.8, seed 51 first, whole sections per take, no time-stretch, no pause trimming. |
++ | British stock voices (Kokoro) | `.venv-tts/bin/python -I scripts/tts_local.py --script … --out … --voice bm_lewis --lang en-gb` | When the brand wants a British narrator. Voices: `bm_george`, `bm_lewis`, `bm_daniel`, `bm_fable`, `bf_emma`, `bf_isabella`. |
++ | Piper | `python3 -I scripts/voice.py …` | Last resort if the TTS venv is broken. |
++ | Higgsfield preset voice `f1373f24-3b96-433f-9a68-e595810ef608` | via the Higgsfield MCP (`seed_audio`) | Only if the user asks for it; costs credits. |
++diff --git a/scripts/ads_series/gen_lines.py b/scripts/ads_series/gen_lines.py
++index be53e96..72db412 100644
++--- a/scripts/ads_series/gen_lines.py
+++++ b/scripts/ads_series/gen_lines.py
++@@ -7,8 +7,8 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
++ from chatterbox.tts import ChatterboxTTS
++ lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)  # [--energy 0.55 --pace 0.2]
++ lines = json.load(open(lines_p))
++-EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.7
++-CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.3
+++EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
+++CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
++ _sp = os.path.join(os.path.dirname(os.path.abspath(lines_p)), 'say.json'); SAY = json.load(open(_sp)) if os.path.exists(_sp) else {}
++ def heard(p):
++     p16 = p[:-4] + '.16k.wav'
++diff --git a/scripts/ads_series/plan_vo.py b/scripts/ads_series/plan_vo.py
++index ce7cfb5..9390cca 100644
++--- a/scripts/ads_series/plan_vo.py
+++++ b/scripts/ads_series/plan_vo.py
++@@ -7,8 +7,8 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
++ from chatterbox.tts import ChatterboxTTS
++ 
++ plan_p, out_wav, work = sys.argv[1:4]
++-E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.6
++-C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.25
+++E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
+++C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
++ os.makedirs(work, exist_ok=True)
++ plan = json.load(open(plan_p))
++ NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}
++@@ -46,7 +46,7 @@ for i, item in enumerate(plan):
++     words = len(text.split())
++     lo, hi = 0.25 * words, 0.6 * words + 0.9
++     best = None
++-    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (7, 101, 19, 51)
+++    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (51, 7, 19)
++     for seed in SEEDS:
++         torch.manual_seed(seed)
++         wav = model.generate(say, audio_prompt_path='voices/me.wav', exaggeration=E, cfg_weight=C)
++diff --git a/scripts/voice_clone.py b/scripts/voice_clone.py
++index 70b6abc..551c130 100644
++--- a/scripts/voice_clone.py
+++++ b/scripts/voice_clone.py
++@@ -1,11 +1,11 @@
++ """Voice-over in a cloned voice, free and local (Chatterbox TTS, open source, CPU).
++ 
++ Usage (run with the TTS venv, created by scripts/setup.sh):
++-  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/me.wav] [--energy 0.7] [--pace 0.3]
+++  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/me.wav] [--energy 0.55] [--pace 0.2]
++ 
++ --ref     a 10–20 s clean recording of the target voice (you must own it or have consent).
++---energy  Chatterbox "exaggeration": 0.5 = neutral, 0.7 = lively/comedic (default), 0.9+ = over the top.
++---pace    Chatterbox "cfg_weight": lower = slower, more deliberate delivery and better comic timing (0.3 default).
+++--energy  Chatterbox "exaggeration": 0.55 = the creator's approved voice (default, Uganda v06 / Ryanair v05), 0.7 = livelier, 0.9+ = over the top.
+++--pace    Chatterbox "cfg_weight": lower = slower, more deliberate delivery and better comic timing (0.2 default = the approved, slower delivery).
++ 
++ The script is split into sentences and voiced one by one (more stable than one long take),
++ joined with short gaps; prep.py cuts dead air afterwards anyway.
++@@ -19,8 +19,8 @@ ap = argparse.ArgumentParser()
++ ap.add_argument('script')
++ ap.add_argument('out')
++ ap.add_argument('--ref', default='voices/me.wav')
++-ap.add_argument('--energy', type=float, default=0.7)
++-ap.add_argument('--pace', type=float, default=0.3)
+++ap.add_argument('--energy', type=float, default=0.55)
+++ap.add_argument('--pace', type=float, default=0.2)
++ ap.add_argument('--seed', type=int, default=7)
++ ap.add_argument('--gap', type=float, default=0.18, help='seconds of silence between sentences (longer = slower, calmer pace)')
++ a = ap.parse_args()
++-- 
++2.43.0
++
+diff --git a/Exports/backup/approved-voice-default.bundle b/Exports/backup/approved-voice-default.bundle
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f2900721237e64a5c3116896dc00185953d0bbb
+GIT binary patch
+literal 2479
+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
+
+literal 0
+HcmV?d00001
+
+-- 
+2.43.0
+
