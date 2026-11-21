@@ -1,0 +1,141 @@
+From 802aed7df4bc0c76feb3b3432cb41f2b00dd883a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 21 Nov 2026 14:22:11 +0000
+Subject: [PATCH] Make the approved voice (Uganda v06 / Ryanair v05) the
+ default for every video
+
+voices/me.wav, energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51,7,19, whole sections per take, no stretch, no pause trimming.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X3XXdEUS1Nhd3muLnCxiWT
+---
+ docs/ADS-SERIES-FORMAT.md       | 18 +++++++++++-------
+ docs/VOICE-AND-PERSONA.md       |  2 +-
+ scripts/ads_series/gen_lines.py |  4 ++--
+ scripts/ads_series/plan_vo.py   |  6 +++---
+ scripts/voice_clone.py          | 10 +++++-----
+ 5 files changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/docs/ADS-SERIES-FORMAT.md b/docs/ADS-SERIES-FORMAT.md
+index 0deb0be..144b30c 100644
+--- a/docs/ADS-SERIES-FORMAT.md
++++ b/docs/ADS-SERIES-FORMAT.md
+@@ -32,22 +32,26 @@ Send the script as numbered lines with `[placeholders]` and wait for "Go". Total
+ Campaigns are **digital only** (feed, stories, reels, banners, retargeting). No OOH or print.
+ 
+ ## 2. Voice (natural, never robotic)
+-- The creator's cloned voice: Chatterbox in `.venv-tts`, reference `voices/me.wav`, `--energy 0.7 --pace 0.3` (the v4 settings).
+-- **One whole line (1–4 sentences) per take**, never phrase fragments. `projects/<name>/plan.json` = `[[text, pause_after], ...]`.
+-  Pauses: 0.5–0.6 s between lines, 0.9–1.1 s before a reveal word, 1.6 s after the hook ("…for…") while the carousel spins.
+-  Put a one-word reveal ("Uganda.") on its own line.
++- **The approved voice** (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v06 for other videos"): Chatterbox in `.venv-tts`,
++  reference `voices/me.wav` (cut from `RAW/real-voice/stop-wasting-your-marketing.mp3`), `--energy 0.55 --pace 0.2` (now the defaults),
++  temperature 0.8, seeds 51 → 7 → 19. Read **whole sections (2–4 lines, up to ~45 words) per take**, not single lines: single-line takes
++  restart the intonation every sentence and sound robotic. No pause trimming inside takes; 0.35–0.5 s between sections, 1.4 s hook spin.
++- `projects/<name>/plan.json` = `[[section text, pause_after], ...]`, never phrase fragments. Put a one-word reveal ("Uganda.",
++  "More of Europe.") in its own section with ~0.85 s before the next one. The slower voice reads ~2.3–2.5 words/s, so a 3:00 video
++  holds about 400–410 words.
+ - **No time-stretch** (Rubber Band made v12 sound robotic). If the length is over budget, cut words or trim pauses.
+ - Write numbers and acronyms as spoken ("two thousand and one", "K L M"). Put digits that whisper prints in `numbers.json` next to the plan.
+ - Names the TTS misreads go in `say.json` next to the plan (spoken form only; captions keep the real spelling), e.g.
+   `{"Ryanair": "Ryan air", "Jet2": "Jet two", "Chania": "Hania", "Mallorca": "Mayorka"}`.
+ - Never give a brand name its own one-word take ("Ryanair." alone came out as "Why go there?"): start the next line with it
+   ("Ryanair. Yes. Europe's favourite airline…"). One-word reveals that are ordinary words ("Uganda.", "More of Europe.") are fine.
+-- Budget check after assembly: voice ≤ ~173.5 s. If over, first pick faster clean takes, then `--cap 0.3`, then shorten the
+-  between-line pauses (never the hook spin or the reveal), and only then ask the creator which words to cut.
++- Budget check after assembly: voice ≤ ~174 s. If over, first pick faster clean takes, then shorten the between-section pauses
++  (never below 0.34 s, never the hook spin or the reveal), then snip whole repeated sentences out of the takes at natural gaps
++  (and say which), and only then ask the creator. Do not use `--cap` on the approved voice; the creator asked for pauses, not fewer.
+ - Every take is checked with whisper. Re-roll any misheard line (e.g. "and KLM", "aeroglane", "add your target") and pick by ear-proxy: the clean transcript with the most unhurried duration.
+ 
+ ```bash
+-.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W --energy 0.7 --pace 0.3 --seeds 7,101,19,51
++.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W   # defaults = the approved voice (--energy 0.55 --pace 0.2, seeds 51,7,19)
+ .venv-tts/bin/python -I scripts/ads_series/gen_lines.py lines.json $W/rr 7,101,19        # re-roll / new lines, then copy the pick to $W/p{i}_{seed}.wav
+ .venv-tts/bin/python -I scripts/ads_series/assemble_vo.py projects/<name>/plan.json $W RAW/<name>-raw.wav --cap 0.35
+ cp projects/<name>/index.jsx /tmp/index.bak && python3 -I scripts/prep.py RAW/<name>-raw.wav <name> --no-cut --lang en && cp /tmp/index.bak projects/<name>/index.jsx
+diff --git a/docs/VOICE-AND-PERSONA.md b/docs/VOICE-AND-PERSONA.md
+index d5f9878..d97f85a 100644
+--- a/docs/VOICE-AND-PERSONA.md
++++ b/docs/VOICE-AND-PERSONA.md
+@@ -28,7 +28,7 @@ Sharp, warm, a little cheeky. The friend who tells business owners the truth, ma
+ ## Voice engines (all free, local)
+ | Engine | Command | When |
+ |---|---|---|
+-| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. `--energy 0.7` default (lively); 0.55 calmer, 0.85 more comic. `--pace 0.3` default. |
++| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. **The approved voice** (Uganda v06 / Ryanair v05, 21 Nov 2026): reference `voices/me.wav`, `--energy 0.55 --pace 0.2` (defaults), temperature 0.8, seed 51 first, whole sections per take, no time-stretch, no pause trimming. |
+ | British stock voices (Kokoro) | `.venv-tts/bin/python -I scripts/tts_local.py --script … --out … --voice bm_lewis --lang en-gb` | When the brand wants a British narrator. Voices: `bm_george`, `bm_lewis`, `bm_daniel`, `bm_fable`, `bf_emma`, `bf_isabella`. |
+ | Piper | `python3 -I scripts/voice.py …` | Last resort if the TTS venv is broken. |
+ | Higgsfield preset voice `f1373f24-3b96-433f-9a68-e595810ef608` | via the Higgsfield MCP (`seed_audio`) | Only if the user asks for it; costs credits. |
+diff --git a/scripts/ads_series/gen_lines.py b/scripts/ads_series/gen_lines.py
+index be53e96..72db412 100644
+--- a/scripts/ads_series/gen_lines.py
++++ b/scripts/ads_series/gen_lines.py
+@@ -7,8 +7,8 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
+ from chatterbox.tts import ChatterboxTTS
+ lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)  # [--energy 0.55 --pace 0.2]
+ lines = json.load(open(lines_p))
+-EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.7
+-CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.3
++EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
++CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
+ _sp = os.path.join(os.path.dirname(os.path.abspath(lines_p)), 'say.json'); SAY = json.load(open(_sp)) if os.path.exists(_sp) else {}
+ def heard(p):
+     p16 = p[:-4] + '.16k.wav'
+diff --git a/scripts/ads_series/plan_vo.py b/scripts/ads_series/plan_vo.py
+index ce7cfb5..9390cca 100644
+--- a/scripts/ads_series/plan_vo.py
++++ b/scripts/ads_series/plan_vo.py
+@@ -7,8 +7,8 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
+ from chatterbox.tts import ChatterboxTTS
+ 
+ plan_p, out_wav, work = sys.argv[1:4]
+-E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.6
+-C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.25
++E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
++C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
+ os.makedirs(work, exist_ok=True)
+ plan = json.load(open(plan_p))
+ NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}
+@@ -46,7 +46,7 @@ for i, item in enumerate(plan):
+     words = len(text.split())
+     lo, hi = 0.25 * words, 0.6 * words + 0.9
+     best = None
+-    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (7, 101, 19, 51)
++    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (51, 7, 19)
+     for seed in SEEDS:
+         torch.manual_seed(seed)
+         wav = model.generate(say, audio_prompt_path='voices/me.wav', exaggeration=E, cfg_weight=C)
+diff --git a/scripts/voice_clone.py b/scripts/voice_clone.py
+index 70b6abc..551c130 100644
+--- a/scripts/voice_clone.py
++++ b/scripts/voice_clone.py
+@@ -1,11 +1,11 @@
+ """Voice-over in a cloned voice, free and local (Chatterbox TTS, open source, CPU).
+ 
+ Usage (run with the TTS venv, created by scripts/setup.sh):
+-  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/me.wav] [--energy 0.7] [--pace 0.3]
++  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/me.wav] [--energy 0.55] [--pace 0.2]
+ 
+ --ref     a 10–20 s clean recording of the target voice (you must own it or have consent).
+---energy  Chatterbox "exaggeration": 0.5 = neutral, 0.7 = lively/comedic (default), 0.9+ = over the top.
+---pace    Chatterbox "cfg_weight": lower = slower, more deliberate delivery and better comic timing (0.3 default).
++--energy  Chatterbox "exaggeration": 0.55 = the creator's approved voice (default, Uganda v06 / Ryanair v05), 0.7 = livelier, 0.9+ = over the top.
++--pace    Chatterbox "cfg_weight": lower = slower, more deliberate delivery and better comic timing (0.2 default = the approved, slower delivery).
+ 
+ The script is split into sentences and voiced one by one (more stable than one long take),
+ joined with short gaps; prep.py cuts dead air afterwards anyway.
+@@ -19,8 +19,8 @@ ap = argparse.ArgumentParser()
+ ap.add_argument('script')
+ ap.add_argument('out')
+ ap.add_argument('--ref', default='voices/me.wav')
+-ap.add_argument('--energy', type=float, default=0.7)
+-ap.add_argument('--pace', type=float, default=0.3)
++ap.add_argument('--energy', type=float, default=0.55)
++ap.add_argument('--pace', type=float, default=0.2)
+ ap.add_argument('--seed', type=int, default=7)
+ ap.add_argument('--gap', type=float, default=0.18, help='seconds of silence between sentences (longer = slower, calmer pace)')
+ a = ap.parse_args()
+-- 
+2.43.0
+
