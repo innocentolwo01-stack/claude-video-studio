@@ -7,8 +7,8 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 from chatterbox.tts import ChatterboxTTS
 
 plan_p, out_wav, work = sys.argv[1:4]
-E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.6
-C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.25
+E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
+C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
 os.makedirs(work, exist_ok=True)
 plan = json.load(open(plan_p))
 NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}
@@ -46,7 +46,7 @@ for i, item in enumerate(plan):
     words = len(text.split())
     lo, hi = 0.25 * words, 0.6 * words + 0.9
     best = None
-    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (7, 101, 19, 51)
+    SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (51, 7, 19)
     for seed in SEEDS:
         torch.manual_seed(seed)
         wav = model.generate(say, audio_prompt_path='voices/me.wav', exaggeration=E, cfg_weight=C)

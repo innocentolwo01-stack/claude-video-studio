@@ -32,22 +32,26 @@ Send the script as numbered lines with `[placeholders]` and wait for "Go". Total
 Campaigns are **digital only** (feed, stories, reels, banners, retargeting). No OOH or print.
 
 ## 2. Voice (natural, never robotic)
-- The creator's cloned voice: Chatterbox in `.venv-tts`, reference `voices/me.wav`, `--energy 0.7 --pace 0.3` (the v4 settings).
-- **One whole line (1–4 sentences) per take**, never phrase fragments. `projects/<name>/plan.json` = `[[text, pause_after], ...]`.
-  Pauses: 0.5–0.6 s between lines, 0.9–1.1 s before a reveal word, 1.6 s after the hook ("…for…") while the carousel spins.
-  Put a one-word reveal ("Uganda.") on its own line.
+- **The approved voice** (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v06 for other videos"): Chatterbox in `.venv-tts`,
+  reference `voices/me.wav` (cut from `RAW/real-voice/stop-wasting-your-marketing.mp3`), `--energy 0.55 --pace 0.2` (now the defaults),
+  temperature 0.8, seeds 51 → 7 → 19. Read **whole sections (2–4 lines, up to ~45 words) per take**, not single lines: single-line takes
+  restart the intonation every sentence and sound robotic. No pause trimming inside takes; 0.35–0.5 s between sections, 1.4 s hook spin.
+- `projects/<name>/plan.json` = `[[section text, pause_after], ...]`, never phrase fragments. Put a one-word reveal ("Uganda.",
+  "More of Europe.") in its own section with ~0.85 s before the next one. The slower voice reads ~2.3–2.5 words/s, so a 3:00 video
+  holds about 400–410 words.
 - **No time-stretch** (Rubber Band made v12 sound robotic). If the length is over budget, cut words or trim pauses.
 - Write numbers and acronyms as spoken ("two thousand and one", "K L M"). Put digits that whisper prints in `numbers.json` next to the plan.
 - Names the TTS misreads go in `say.json` next to the plan (spoken form only; captions keep the real spelling), e.g.
   `{"Ryanair": "Ryan air", "Jet2": "Jet two", "Chania": "Hania", "Mallorca": "Mayorka"}`.
 - Never give a brand name its own one-word take ("Ryanair." alone came out as "Why go there?"): start the next line with it
   ("Ryanair. Yes. Europe's favourite airline…"). One-word reveals that are ordinary words ("Uganda.", "More of Europe.") are fine.
-- Budget check after assembly: voice ≤ ~173.5 s. If over, first pick faster clean takes, then `--cap 0.3`, then shorten the
-  between-line pauses (never the hook spin or the reveal), and only then ask the creator which words to cut.
+- Budget check after assembly: voice ≤ ~174 s. If over, first pick faster clean takes, then shorten the between-section pauses
+  (never below 0.34 s, never the hook spin or the reveal), then snip whole repeated sentences out of the takes at natural gaps
+  (and say which), and only then ask the creator. Do not use `--cap` on the approved voice; the creator asked for pauses, not fewer.
 - Every take is checked with whisper. Re-roll any misheard line (e.g. "and KLM", "aeroglane", "add your target") and pick by ear-proxy: the clean transcript with the most unhurried duration.
 
 ```bash
-.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W --energy 0.7 --pace 0.3 --seeds 7,101,19,51
+.venv-tts/bin/python -I scripts/ads_series/plan_vo.py projects/<name>/plan.json RAW/<name>-raw.wav $W   # defaults = the approved voice (--energy 0.55 --pace 0.2, seeds 51,7,19)
 .venv-tts/bin/python -I scripts/ads_series/gen_lines.py lines.json $W/rr 7,101,19        # re-roll / new lines, then copy the pick to $W/p{i}_{seed}.wav
 .venv-tts/bin/python -I scripts/ads_series/assemble_vo.py projects/<name>/plan.json $W RAW/<name>-raw.wav --cap 0.35
 cp projects/<name>/index.jsx /tmp/index.bak && python3 -I scripts/prep.py RAW/<name>-raw.wav <name> --no-cut --lang en && cp /tmp/index.bak projects/<name>/index.jsx

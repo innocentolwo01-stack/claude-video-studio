@@ -28,7 +28,7 @@ Sharp, warm, a little cheeky. The friend who tells business owners the truth, ma
 ## Voice engines (all free, local)
 | Engine | Command | When |
 |---|---|---|
-| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. `--energy 0.7` default (lively); 0.55 calmer, 0.85 more comic. `--pace 0.3` default. |
+| **Your cloned voice** (Chatterbox) — default | `.venv-tts/bin/python -I scripts/voice_clone.py projects/<name>/script.txt RAW/<name>.wav` | Every reel unless told otherwise. **The approved voice** (Uganda v06 / Ryanair v05, 21 Nov 2026): reference `voices/me.wav`, `--energy 0.55 --pace 0.2` (defaults), temperature 0.8, seed 51 first, whole sections per take, no time-stretch, no pause trimming. |
 | British stock voices (Kokoro) | `.venv-tts/bin/python -I scripts/tts_local.py --script … --out … --voice bm_lewis --lang en-gb` | When the brand wants a British narrator. Voices: `bm_george`, `bm_lewis`, `bm_daniel`, `bm_fable`, `bf_emma`, `bf_isabella`. |
 | Piper | `python3 -I scripts/voice.py …` | Last resort if the TTS venv is broken. |
 | Higgsfield preset voice `f1373f24-3b96-433f-9a68-e595810ef608` | via the Higgsfield MCP (`seed_audio`) | Only if the user asks for it; costs credits. |
