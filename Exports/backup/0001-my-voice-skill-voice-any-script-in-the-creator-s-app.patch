@@ -1,0 +1,126 @@
+From 747eb218e0bc9671e327f2d1456acd079e3c5afd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 21 Nov 2026 14:46:11 +0000
+Subject: [PATCH] my-voice skill: voice any script in the creator's approved
+ voice with one command
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01X3XXdEUS1Nhd3muLnCxiWT
+---
+ .claude/skills/my-voice/SKILL.md | 37 +++++++++++++++++++++++++
+ CLAUDE.md                        |  1 +
+ scripts/my_voice.py              | 46 ++++++++++++++++++++++++++++++++
+ 3 files changed, 84 insertions(+)
+ create mode 100644 .claude/skills/my-voice/SKILL.md
+ create mode 100644 scripts/my_voice.py
+
+diff --git a/.claude/skills/my-voice/SKILL.md b/.claude/skills/my-voice/SKILL.md
+new file mode 100644
+index 0000000..c6a567a
+--- /dev/null
++++ b/.claude/skills/my-voice/SKILL.md
+@@ -0,0 +1,37 @@
++---
++name: my-voice
++description: Voice any script in the creator's own approved cloned voice (the voice from uganda-airlines-13 v06 / ryanair-campaigns-01 v05) — free, local, nothing uploaded. Use whenever a video, reel, ad or project needs a voice-over, when the user says "use my voice", "voice this script", "make the voice-over", or when another project is stuck waiting on a voice (Voicebox, ElevenLabs, Higgsfield, recording). Not for other people's voices.
++---
++
++# My voice: the creator's approved voice-over
++
++The approved voice (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v06 for other videos" and
++"save that voice as the default for all the projects"):
++- Chatterbox clone of `voices/me.wav` — the creator's own recording (`RAW/real-voice/stop-wasting-your-marketing.mp3`).
++- energy (exaggeration) 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51 → 7 → 19.
++- Read in **whole sections** (2–4 sentences, ≤ ~45 words) per take — single-sentence takes sound robotic.
++- No time-stretch, no pause trimming; 0.35–0.5 s between sections. ~2.3–2.5 words/s, so 60 s ≈ 145 words, 3:00 ≈ 405 words.
++
++## Steps
++1. If `.venv-tts` or `voices/me.wav` is missing, run `bash scripts/setup.sh`; `voices/me.wav` is
++   `ffmpeg -i RAW/real-voice/stop-wasting-your-marketing.mp3 -ac 1 -ar 24000 voices/me.wav`.
++2. Put the script in a text file (blank lines force section breaks; write numbers as spoken).
++   Names the TTS may misread go in `projects/<name>/say.json` (spoken form; captions keep the real spelling),
++   e.g. `{"Ryanair": "Ryan air", "Jet2": "Jet two", "Chania": "Hania"}`. Never give a brand name a one-word section.
++3. Run (≈1 min of CPU per section, so run it in the background):
++   ```bash
++   .venv-tts/bin/python -I scripts/my_voice.py projects/<name>/script.txt <name>
++   ```
++   → `RAW/<name>-voice.wav` (for a Remotion reel: `python3 -I scripts/prep.py RAW/<name>-voice.wav <name> --no-cut --lang en`)
++   and `Exports/<name>-voice.mp3` (to send to the creator or to a project elsewhere).
++4. Read the printed check: any section under 0.96 is flagged. Whisper mishears place names (e.g. "Jinja" → "ginger");
++   re-roll a genuinely wrong section with `scripts/ads_series/gen_lines.py` (defaults are the approved voice) and
++   rebuild with `scripts/ads_series/assemble_vo.py`.
++5. Keep reels under 3:00: trim pauses (not below 0.34 s), then whole repeated sentences, then ask the creator.
++   Never time-stretch.
++
++## Rules
++- Only ever clone a voice the creator owns (their own recordings). Never another creator's, a celebrity's or an assistant voice.
++- Don't upload the creator's recordings to outside services (Hugging Face Spaces, etc.) without their explicit OK — this runs locally.
++- Send the creator the MP3 so they can judge by ear; the speaker-similarity numbers track tone, not accent.
++- A project on the creator's own computer (another session) can't read this machine: send the MP3 and ask them to hand it over.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 5bfec3e..9cfe082 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -2,6 +2,7 @@
+ 
+ Remotion 4 project that turns a voice-over into a 1080×1920, 30 fps Instagram Reel in the MR Motion style.
+ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skills/mr-motion-reels/`); follow it for every video.
++**Voice-overs:** use the `my-voice` skill (`.claude/skills/my-voice/`, `scripts/my_voice.py`) for any script that needs the creator's voice.
+ **This repo root is the studio.** For a topic-only prompt ("make a reel about X"), follow `AUTOPILOT.md`: it writes the script, makes the voice-over and runs the whole skill hands-off.
+ 
+ ## First thing in a new session
+diff --git a/scripts/my_voice.py b/scripts/my_voice.py
+new file mode 100644
+index 0000000..87f446b
+--- /dev/null
++++ b/scripts/my_voice.py
+@@ -0,0 +1,46 @@
++"""Voice any script in the creator's approved voice (Uganda v06 / Ryanair v05) with one command.
++
++usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--max-words 45] [--gap 0.5]
++  script.txt : plain text. Blank lines force a section break; otherwise sentences are grouped into
++               flowing sections of up to --max-words words (whole sections read as one take = natural, not robotic).
++  name       : output name → RAW/<name>-voice.wav (+ Exports/<name>-voice.mp3), plan in projects/<name>/plan.json.
++Optional files next to the plan (projects/<name>/): say.json (spoken forms, e.g. {"Jinja": "Jin-ja"}), numbers.json.
++
++Voice = voices/me.wav (the creator's own recording), energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51 → 7 → 19.
++Every take is whisper-checked against the text; a bad take is re-rolled automatically (scripts/ads_series/plan_vo.py).
++No time-stretch, no pause trimming. Only ever clone a voice the creator owns (docs/VOICE-AND-PERSONA.md)."""
++import json, os, re, subprocess, sys
++
++args = [a for a in sys.argv[1:] if not a.startswith('--')]
++opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
++MAXW, GAP = opt('--max-words', 45), opt('--gap', 0.5)
++script_p, name = args[0], args[1]
++for k in ('--max-words', '--gap'):
++    if k in sys.argv: args.remove(sys.argv[sys.argv.index(k) + 1])
++
++text = open(script_p, encoding='utf-8').read().strip()
++sections = []
++for block in re.split(r'\n\s*\n', text):
++    sents = re.findall(r'[^.!?…]+[.!?…]+["”’)]*|\S[^.!?…]*$', ' '.join(block.split()))
++    cur = []
++    for s in (x.strip() for x in sents if x.strip()):
++        if cur and len(' '.join(cur + [s]).split()) > MAXW:
++            sections.append(' '.join(cur)); cur = []
++        cur.append(s)
++    if cur: sections.append(' '.join(cur))
++plan = [[s, GAP] for s in sections]; plan[-1][1] = 0.0
++os.makedirs(f'projects/{name}', exist_ok=True)
++json.dump(plan, open(f'projects/{name}/plan.json', 'w'), indent=1, ensure_ascii=False)
++print(f'{len(plan)} sections, {sum(len(s.split()) for s in sections)} words')
++
++work = f'/tmp/my_voice_{name}'
++raw = f'RAW/{name}-voice.wav'
++subprocess.run([sys.executable, '-I', 'scripts/ads_series/plan_vo.py', f'projects/{name}/plan.json', raw, work], check=True)
++os.makedirs('Exports', exist_ok=True)
++subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '192k',
++                f'Exports/{name}-voice.mp3'], check=True)
++log = json.load(open(f'{work}/log.json'))
++for d in log:
++    flag = '' if d['score'] >= 0.96 else '   <-- check by ear'
++    print(f"[{d['i']}] {d['score']:.3f} {d['dur']:5.1f}s  heard: {d['heard'][:100]}{flag}")
++print('->', raw, '| Exports/' + name + '-voice.mp3')
+-- 
+2.43.0
+
