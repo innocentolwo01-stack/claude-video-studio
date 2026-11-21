@@ -7,6 +7,12 @@ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skil
 ## First thing in a new session
 If `whisper/whisper-cli` or `whisper/models/ggml-small.bin` or `voices/` is missing, run `bash scripts/setup.sh` (idempotent, ~1 min). On macOS, `brew install node ffmpeg python cmake` first if missing. Use `python3` for the scripts.
 
+## Default voice (every project)
+Every video uses the creator's approved voice (Uganda v06 / Ryanair v05): Chatterbox clone of `voices/me.wav`
+(from `RAW/real-voice/stop-wasting-your-marketing.mp3`), energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51 → 7 → 19,
+whole sections per take, no time-stretch, no pause trimming. These are the defaults in `scripts/voice_clone.py` and
+`scripts/ads_series/`; another voice only when the creator asks. Details: `docs/VOICE-AND-PERSONA.md`.
+
 ## Series default: "What I'd Do If I Ran Their Ads"
 Every episode of the series starts from `docs/ADS-SERIES-FORMAT.md`, the creator-approved default: script structure, natural whole-line
 cloned voice (no time-stretch), the v4-02 look, 3 × 3 creative/message test matrices, under 3:00. It is a guide, not a template:
