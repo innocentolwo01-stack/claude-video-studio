@@ -9,6 +9,7 @@ from chatterbox.tts import ChatterboxTTS
 plan_p, out_wav, work = sys.argv[1:4]
 E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
 C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
+REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/me.wav'   # voice reference clip
 os.makedirs(work, exist_ok=True)
 plan = json.load(open(plan_p))
 NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}
@@ -49,7 +50,7 @@ for i, item in enumerate(plan):
     SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (51, 7, 19)
     for seed in SEEDS:
         torch.manual_seed(seed)
-        wav = model.generate(say, audio_prompt_path='voices/me.wav', exaggeration=E, cfg_weight=C)
+        wav = model.generate(say, audio_prompt_path=REF, exaggeration=E, cfg_weight=C)
         p = f'{work}/p{i:02d}_{seed}.wav'; ta.save(p, wav, sr)
         y = wav.squeeze().numpy(); yt, _ = librosa.effects.trim(y, top_db=40); dur = len(yt) / sr
         h = heard(p)

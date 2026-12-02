@@ -1,6 +1,6 @@
 """Voice any script in the creator's approved voice (Uganda v06 / Ryanair v05) with one command.
 
-usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--max-words 45] [--gap 0.5]
+usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice me|mascot-5.3|mascot-5.7] [--max-words 45] [--gap 0.5]
   script.txt : plain text. Blank lines force a section break; otherwise sentences are grouped into
                flowing sections of up to --max-words words (whole sections read as one take = natural, not robotic).
   name       : output name → RAW/<name>-voice.wav (+ Exports/<name>-voice.mp3), plan in projects/<name>/plan.json.
@@ -14,8 +14,11 @@ import json, os, re, subprocess, sys
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 MAXW, GAP = opt('--max-words', 45), opt('--gap', 0.5)
+# voices: the creator's own (default) and the character/mascot voices (ElevenLabs Voice Design samples the creator made: RAW/mascot-voice/)
+VOICES = {'me': ('voices/me.wav', 0.55, 0.2), 'mascot-5.3': ('voices/mascot-voice-5.3.wav', 0.6, 0.4), 'mascot-5.7': ('voices/mascot-voice-5.7.wav', 0.6, 0.4)}
+VOICE = opt('--voice', 'me'); REF, EN, PACE = VOICES[VOICE]
 script_p, name = args[0], args[1]
-for k in ('--max-words', '--gap'):
+for k in ('--max-words', '--gap', '--voice'):
     if k in sys.argv: args.remove(sys.argv[sys.argv.index(k) + 1])
 
 text = open(script_p, encoding='utf-8').read().strip()
@@ -35,7 +38,7 @@ print(f'{len(plan)} sections, {sum(len(s.split()) for s in sections)} words')
 
 work = f'/tmp/my_voice_{name}'
 raw = f'RAW/{name}-voice.wav'
-subprocess.run([sys.executable, '-I', 'scripts/ads_series/plan_vo.py', f'projects/{name}/plan.json', raw, work], check=True)
+subprocess.run([sys.executable, '-I', 'scripts/ads_series/plan_vo.py', f'projects/{name}/plan.json', raw, work, '--ref', REF, '--energy', str(EN), '--pace', str(PACE)], check=True)
 os.makedirs('Exports', exist_ok=True)
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '192k',
                 f'Exports/{name}-voice.mp3'], check=True)

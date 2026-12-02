@@ -9,6 +9,7 @@ lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)  # [--ene
 lines = json.load(open(lines_p))
 EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
 CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
+REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/me.wav'
 _sp = os.path.join(os.path.dirname(os.path.abspath(lines_p)), 'say.json'); SAY = json.load(open(_sp)) if os.path.exists(_sp) else {}
 def heard(p):
     p16 = p[:-4] + '.16k.wav'
@@ -22,7 +23,7 @@ for i, (text, _) in enumerate(lines):
         torch.manual_seed(seed)
         say = text
         for k_, v_ in SAY.items(): say = say.replace(k_, v_)
-        wav = model.generate(say, audio_prompt_path='voices/me.wav', exaggeration=EX, cfg_weight=CFG)
+        wav = model.generate(say, audio_prompt_path=REF, exaggeration=EX, cfg_weight=CFG)
         p = f'{work}/b{i}_{seed}.wav'; ta.save(p, wav, model.sr)
         yt, _ = librosa.effects.trim(wav.squeeze().numpy(), top_db=40)
         print(json.dumps({'i': i, 'seed': seed, 'dur': round(len(yt) / model.sr, 2), 'heard': heard(p)}), flush=True)
