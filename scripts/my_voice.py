@@ -15,7 +15,7 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 MAXW, GAP = opt('--max-words', 45), opt('--gap', 0.5)
 # voices: the creator's own (default) and the character/mascot voices (ElevenLabs Voice Design samples the creator made: RAW/mascot-voice/)
-VOICES = {'me': ('voices/me.wav', 0.55, 0.2), 'mascot-5.3': ('voices/mascot-voice-5.3.wav', 0.6, 0.4), 'mascot-5.7': ('voices/mascot-voice-5.7.wav', 0.6, 0.4)}
+VOICES = {'me': ('voices/me.wav', 0.55, 0.2), 'mascot-5.3': ('voices/mascot-voice-5.3.wav', 0.5, 0.5), 'mascot-5.7': ('voices/mascot-voice-5.7.wav', 0.6, 0.4)}
 VOICE = opt('--voice', 'me'); REF, EN, PACE = VOICES[VOICE]
 script_p, name = args[0], args[1]
 for k in ('--max-words', '--gap', '--voice'):
