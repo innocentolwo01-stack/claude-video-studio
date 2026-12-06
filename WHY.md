@@ -3,6 +3,7 @@
 Read this before writing anything for me: scripts, hooks, captions, CTAs, on-screen text, emails, posts.
 Every line you write must follow a rule's **Why** below. If a line follows no reason, cut it or rewrite it.
 When I give feedback, add it here as a rule, with my reason, so the mistake doesn't happen twice.
+**Above all:** "I don't want AI to make me sound more polished. I want it to make me sound more like myself." **If I wouldn't naturally say it out loud, it doesn't belong in my script.**
 Source: the interview in `WHY-interview.md` (6 Dec 2026), plus feedback from our earlier work. Quoted lines are mine; other
 "Sounds like" lines are drafts in my style for me to correct. Numbers are from vidIQ, 6 Dec 2026,
 and small samples. Treat them as signals, not proof.
@@ -267,7 +268,7 @@ going to explore… · without further ado · but wait, there's more.
 **Sounds like:** (instead of "Let's dive in") "Now, here's the thing…"
 
 **Rule:** My natural phrases, used where they fit and never forced: "Now, here's the thing…" · "But think about it." · "Do you know
-what I mean?" · "And here's where it gets interesting." · "Now, imagine this." · "So you're telling me…" · "Hold on a minute." ·
+what I mean?" · "Now, imagine this." · "So you're telling me…" · "Hold on a minute." ·
 "Make that make sense." · "Their words, not mine." · "I'm not even joking." · "And here's the funny part." · "Why on earth would you
 do that?" · "Mate…" · "Come on now."
 **Why:** That's how I actually talk. "Translation?" is for turning corporate nonsense into what it means. "Think about it" is for
@@ -376,4 +377,43 @@ talking about.
 
 **Rule:** Treat the default format as a guide, not a template.
 **Why:** My feedback: "I didn't mean stick to it fully." Each brand and angle needs its own beats.
+**Sounds like:** —
+
+
+**Rule:** Lead the hook with what I've demonstrated, not a "what if" that sounds like an AI product ad. Only once the work is genuinely
+completed or tested; until then, "watch me build it".
+**Why:** "The first sounds like someone promoting an AI product. The second sounds like someone demonstrating something they've built."
+It establishes credibility immediately and makes the viewer curious about how I did it.
+**Sounds like (my rewrite):** instead of "What if your business had a receptionist that worked 24 hours a day…?" → "Here's how I turned a
+barbershop's WhatsApp Business account into an AI receptionist that takes bookings, manages appointments and collects payments."
+
+**Rule:** Name the tools, how they connect and what each one does. Never "you could connect your calendar and integrate a payment provider".
+**Why:** I don't want to leave people with more questions than answers. The viewer should understand the process even without my setup file,
+and it shows technical and commercial competence.
+**Sounds like (my rewrite):** "So, here's what I did. I connected WhatsApp Business to OpenAI using n8n. Then I connected Google Calendar so
+it knows when I'm available. And for payments? Mobile Money, card payments, bank transfers. Connect a compatible payment gateway, and the
+system can handle that too."
+
+**Rule:** Never end on "follow for more". Offer the resource for people who'll do it themselves, and implementation for those who won't.
+**Why:** I'm not just looking for followers. I want credibility, practical value and commercial opportunities: give people something worth
+engaging for, and monetise the implementation, not the information.
+**Sounds like (my rewrite):** "Now, rather than making you build all of this from scratch, I've put the setup file together for you. Comment
+'SETUP' and I'll send it over. If you'd rather have me set it up for your business, get in touch."
+
+**Rule:** Never announce that something is interesting ("But here's where it gets really interesting"). Raise the actual problem,
+contradiction or question instead.
+**Why:** Telling someone something is interesting doesn't make it interesting. Curiosity should come from the story itself, not filler
+transitions. (So I removed "And here's where it gets interesting" from my natural phrases.)
+**Sounds like (my rewrite):** "Now, what happens when two customers try to book the same appointment?"
+
+**Rule:** Write for spoken delivery, not a LinkedIn article: personality, humour and commercial reasoning in the same sentence, in words
+anyone running a business recognises.
+**Why:** People should recognise the problem without needing a marketing qualification, and the script should sound like a conversation.
+**Sounds like (my illustration):** instead of "Businesses should optimise their customer acquisition strategies by addressing inefficiencies
+throughout the conversion funnel" → "You're spending money on Facebook ads to get customers, only to take three days to reply to their
+messages. What exactly are we paying Facebook for?"
+
+**Rule:** Cut anything that sounds interchangeable, any line another creator could say word for word. Don't polish me; sound like me.
+**Why:** My content should reflect my own thinking and experience. The personality, pacing, humour and expressive delivery that drew me to
+MR Motion Reels, combined with my commercial expertise and my understanding of African markets.
 **Sounds like:** —

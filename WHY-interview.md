@@ -301,3 +301,28 @@ processing may cost money even when the workflow is free. (Approach to test; no 
 - Why: greater professional independence. Not depending on job applications, cold emails or proving myself from scratch. "I want my work to
   speak for me before I enter the room." "Not necessarily becoming famous, but becoming known by the people who matter commercially."
   "I'd rather build a reputation that generates opportunities than an audience that simply generates views."
+
+## Q12 What I always rewrite (examples 1–4 from our barbershop script revisions; 5 is illustrative)
+1. Generic hook. AI: "What if your business had a receptionist that worked 24 hours a day, never missed a customer and lived inside
+   WhatsApp?" Me: "Here's how I turned a barbershop's WhatsApp Business account into an AI receptionist that takes bookings, manages
+   appointments and collects payments." Why: the first sounds like promoting an AI product; the second like demonstrating something I've
+   built. Credibility immediately + curiosity about how. Only once the work is completed or tested.
+2. Benefits without mechanics. AI: "You could build a similar system for your business by connecting your calendar and integrating a payment
+   provider." Me: "So, here's what I did. I connected WhatsApp Business to OpenAI using n8n. Then I connected Google Calendar so it knows when
+   I'm available. And for payments? Mobile Money, card payments, bank transfers. Connect a compatible payment gateway, and the system can
+   handle that too." Why: don't leave more questions than answers; tools, how they connect, what each does; understandable without the file.
+3. Generic CTA. AI: "Follow Beyond the Clicks for more business growth strategies." Me: "Now, rather than making you build all of this from
+   scratch, I've put the setup file together for you. Comment 'SETUP' and I'll send it over. If you'd rather have me set it up for your
+   business, get in touch." Why: credibility, practical value, commercial opportunities; DIY gets the resource, others pay for implementation.
+4. Forced curiosity. AI: "But here's where it gets really interesting." Me: "Now, what happens when two customers try to book the same
+   appointment?" Why: telling someone it's interesting doesn't make it interesting; use a real problem, contradiction or question.
+5. LinkedIn voice. AI: "Businesses should optimise their customer acquisition strategies by addressing inefficiencies throughout the
+   conversion funnel." Me: "You're spending money on Facebook ads to get customers, only to take three days to reply to their messages. What
+   exactly are we paying Facebook for?" Why: personality, humour and commercial reasoning in one sentence; recognisable without a marketing
+   qualification.
+- Creator's rule table: lead with demonstrated experience; consequence not subject; actual mechanics; no manufactured curiosity; write for
+  spoken delivery; humour exposes contradictions; give something actionable; monetise implementation not information; never invent
+  achievements; cut anything interchangeable.
+- "I don't want AI to make me sound more polished. I want it to make me sound more like myself." Personality, pacing, humour and expressive
+  delivery (what drew me to MR Motion Reels) + my commercial expertise, observations and understanding of African markets.
+- "If I wouldn't naturally say it out loud, it probably doesn't belong in my script."
