@@ -45,3 +45,22 @@ For African owners: a barber who takes two hours to reply may have lost the book
 repeat visits. You can spend more acquiring customers without fixing those. "Before I ask a business to spend more money attracting
 customers, I want to understand what it's doing with the customers it already attracts." AI/automation from a commercial angle:
 which problems it solves, which inefficiencies it removes, how it contributes to revenue.
+
+## Q3 My real numbers (vidIQ, 6 Dec 2026; 28 IG Reels + 33 TikToks, last 30 days; small samples)
+TikTok top: "Your ad has 3 seconds to stop the scroll" 843 views/16 likes; "How Google ranks businesses near you" 531/12;
+"Absa — Your Story Matters" 518/9; "Your next customer is searching for you" 503/4; "Africa isn't one market" 493/13 (+2 shares).
+IG holds: East Africa isn't one market 199 views, 8.17s, 27.23% (30-s video) · ChatGPT recommendations 18, 14.29s, 25.99% ·
+African cross-border trade 144, 9.92s, 24.80% · Nairobi café growth 42, 8.44s, 22.80% · Africa's 54 opportunities 208, 9.77s,
+16.85% (5 likes, 1 comment) · Branded search 135, 5.86s, 15.43% but 4 saves (useful ≠ watched).
+Flops: Accra furniture business 19 views, 1.81s, 4.30%, skip 94.1% · Duplicate GA4 purchases 9, 1.75s of 39s, 4.49%, skip 88.9% ·
+Google Business Profile 14, 5.25%, 92.3% · M-KOPA business model 22, 6.17%, 86.4% · Freelance photography 9, 6.59%, 100%.
+His read: winners challenge something people already believe or bring a perspective they hadn't considered. "Having valuable
+information is not enough. Nobody owes me their attention simply because I know something they don't." Some videos sound too
+much like marketing lessons — informative, but no curiosity or reason to keep watching. Moving to storytelling, practical
+demonstrations, unexpected revelations, real business scenarios (show AI becoming the receptionist, managing appointments,
+collecting payments). Replace generic "follow me" with something worth engaging for: workflow, template, strategy, download.
+"I want them to watch because they're genuinely curious about what I'm going to say next."
+Not yet known: whether hook/topic/editing/delivery caused differences; which videos drove DMs/enquiries; TikTok watch time;
+whether downloadable resources lift engagement (untested).
+Note: the pasted answer included an assistant-drafted interpretation and the line "Never confuse valuable information with valuable
+content" — confirm it's his before it becomes a rule.
