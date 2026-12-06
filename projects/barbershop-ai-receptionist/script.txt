@@ -1,0 +1,21 @@
+Here's how I turned a barbershop's WhatsApp Business account into a fully functioning AI receptionist.
+
+So, imagine running a barbershop and constantly having to reply to customers, book appointments and sort out payments. Mate, you've got hair to cut!
+
+So here's what I did. I connected WhatsApp Business to OpenAI using n8n. I then connected Google Calendar, integrated a payment gateway and gave the AI everything it needed to know about the business.
+
+Prices, services, opening hours, appointment durations. Everything. Now, the AI deals with pretty much everything.
+
+Customer enquiries? It replies to them. Appointments? It schedules them. Cancellations? It handles them.
+
+And because it's connected to your calendar, it checks availability and reserves appointments so you don't end up with two customers booked for the same time.
+
+And here's the best part. It even handles payments.
+
+Mobile Money, card payments, bank transfers. The customer chooses how they want to pay, and once the payment is verified, their appointment is automatically confirmed.
+
+And all of this happens through a conversation on WhatsApp. Now, imagine what you could do with this if you're running a business in Uganda.
+
+A salon, a dental practice, a car wash, a beauty studio. You get the idea.
+
+I've put the entire setup file together for you. Comment SETUP and I'll send it over for free. And if you'd rather have me build it for your business, get in touch.
