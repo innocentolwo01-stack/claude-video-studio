@@ -160,3 +160,23 @@ Not against discounts (Black Friday, seasonal, acquisition incentives, stock cle
 "Diagnose the problem before prescribing the solution." Carries into content: don't tell owners what to do without explaining why.
 Accuracy: Beanies pricing is real; not yet tested that shipping caused specific abandonments or that bundling beat discounting —
 it's the reasoning, not a success story.
+
+## Q6 How a video ends
+Ending = natural continuation, not a desperate grab for engagement. After 40 s showing WhatsApp → AI receptionist, the viewer's
+question is "How do I set this up myself?" → "And rather than making you build all of this from scratch, I've put the entire
+workflow together for you. Comment 'SETUP' and I'll send it over."
+Keyword comment over DM/call: least effort (no leaving the video, no profile visit, no form); commercially a comment on a specific
+problem is a meaningful signal vs a like/follow; opens an automated DM → deliver resource → possible business relationship.
+CTA varies by video: practical automation → keyword for the workflow; marketing strategy → template/playbook; business opportunity →
+a question for genuine discussion; brand breakdown → an unexpected conclusion; consultancy → invite them to discuss their problem
+when appropriate. Never give away rubbish: promised workflows must be real, tested, with instructions — not a 2-page PDF repeating the
+video. The video must deliver value without the giveaway; the resource helps implement. "I want to earn the engagement, not beg for it."
+Journey: Attention → Curiosity → Understanding → Action → Trust → Commercial opportunity. Build a community that associates the content
+with practical knowledge, useful solutions, commercial expertise. Two outcomes: educate DIY people; generate enquiries from people who'd
+rather pay. Free: workflow/template/instructions; paid: time, expertise, implementation, ongoing support.
+Example ending: "Now, I've put the entire setup together for you. Comment 'SETUP' and I'll send you the file for free. And if you'd
+rather have me set it up for your business, get in touch."
+Not "a sales channel disguised as educational content" — expertise shown so convincingly that selling is a natural consequence; first
+consultation shouldn't be spent proving competence. "The information is free. My expertise and implementation are not."
+His rule: Give away the knowledge, but monetise the implementation. Be transparent that third-party software, API usage and payment
+processing may cost money even when the workflow is free. (Approach to test; no comment-to-DM conversion data yet.)
