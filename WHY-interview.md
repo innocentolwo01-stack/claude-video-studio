@@ -146,3 +146,17 @@ why something works · build practical solutions over theories · notice the det
 "I don't just want to make things look better. I want to make them work better."
 Caveats (from the pasted answer): abandoned-checkout revenue impact not established; Beanies transformation still in progress; the
 WhatsApp barbershop automation is not a completed case study (so no first-person "here's how I did it" about it until it is).
+
+## Q5 why → why discount-first bothers me
+A discount is the easiest thing to implement without understanding the problem. Beanies: £3.25 jar, £3.95 delivery → abandon →
+10% code = 33p off. "The customer is still paying more for delivery than the product itself. What problem have you actually solved?"
+Better: make the purchase more commercially attractive — curated flavour bundles, discover other flavours, raise basket value to
+qualify for free delivery → better experience, higher AOV, protected margin.
+Long term: if abandoning gets a code, "we're rewarding the behaviour we're trying to prevent."
+Brand: instant coffee as an affordable everyday luxury; "You cannot spend all your time trying to build perceived value and then
+constantly undermine it through price-led promotions."
+Not against discounts (Black Friday, seasonal, acquisition incentives, stock clearance) — but there needs to be a reason.
+"My first question isn't how much discount we should give the customer. It's why they didn't buy in the first place."
+"Diagnose the problem before prescribing the solution." Carries into content: don't tell owners what to do without explaining why.
+Accuracy: Beanies pricing is real; not yet tested that shipping caused specific abandonments or that bundling beat discounting —
+it's the reasoning, not a success story.
