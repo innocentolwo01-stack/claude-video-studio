@@ -108,3 +108,18 @@ Perception: knows his stuff, doesn't take himself too seriously; knowledgeable n
 entertaining not a comedian; educational not a teacher. "Entertained and accidentally learning something." "The personality
 carries the information, rather than the information carrying the personality."
 (Pasted note suggested separating phrases he has actually used from proposed ones — the NATURAL list is his own list here.)
+
+## Q4 why → why personality must carry the information
+So the audience feels they're learning from someone who has actually done it, not someone giving business advice.
+"Here are five ways AI can improve customer service for small businesses." vs "Here's how I turned a barbershop's WhatsApp Business
+account into a receptionist that manages appointments, speaks to customers and collects payments." — the second establishes
+credibility, creates curiosity, gives a reason to keep watching (they want to know how).
+Personality = taking people through the process like a conversation: what I did, why, what problems I hit, how I solved them, with
+humour and unexpected observations. For the Kampala barber: not "AI is complicated tech only European businesses can afford" but
+"Hang on, I've already got WhatsApp Business. What's stopping me from doing this?" Explain the actual setup: name the tools, show the
+connections, show what happens when a customer messages, adapt payments to Mobile Money — then offer the setup file.
+No manufactured excitement or exaggerated claims; the solution should be interesting enough, delivery brings it to life.
+"I don't want to sound like someone teaching a subject. I want to sound like someone sharing something interesting they've done and
+showing others how they can do it too."
+First-person claims ("Here's how I did it") only when genuinely implemented, tested or demonstrated — credibility without becoming
+another creator selling theories.
