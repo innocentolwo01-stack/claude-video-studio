@@ -33,3 +33,15 @@ problem. His way: barbershop → exactly how WhatsApp Business connects to AI, m
 Money — then the setup file. African businesses don't need watered-down versions of international strategies; they need
 sophisticated solutions adapted to their commercial environment. Show how it works, why it works, how to do it yourself. That's the
 difference between content that gets views and content that genuinely helps someone build a better business.
+
+## Q2 why → where "stop losing the customers you have" comes from
+UK digital marketing, especially e-commerce: learned to look beyond ad performance at the whole customer journey.
+- One business: 1,374 checkout journeys started, 820 not completed = 59.68% abandonment. "Why would my first instinct be to increase
+  the ad budget when we're already struggling to convert the traffic we're generating?"
+- Beanies Coffee: a jar costs £3.25, delivery £3.95. "I could drive thousands of people to that product page, but I cannot ignore
+  that delivery costs more than the product itself. That's not an advertising problem. It's a commercial problem."
+Paid ads, retention, website performance, pricing and operations are not separate things — they're all connected.
+For African owners: a barber who takes two hours to reply may have lost the booking; a restaurant with no customer database misses
+repeat visits. You can spend more acquiring customers without fixing those. "Before I ask a business to spend more money attracting
+customers, I want to understand what it's doing with the customers it already attracts." AI/automation from a commercial angle:
+which problems it solves, which inefficiencies it removes, how it contributes to revenue.
