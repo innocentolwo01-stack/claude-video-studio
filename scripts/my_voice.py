@@ -1,6 +1,6 @@
 """Voice any script in the creator's approved voice (Uganda v06 / Ryanair v05) with one command.
 
-usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice me|mascot-5.3|mascot-5.7] [--max-words 45] [--gap 0.5]
+usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice me|reel|mascot-5.3|mascot-5.7] [--max-words 45] [--gap 0.5]
   script.txt : plain text. Blank lines force a section break; otherwise sentences are grouped into
                flowing sections of up to --max-words words (whole sections read as one take = natural, not robotic).
   name       : output name → RAW/<name>-voice.wav (+ Exports/<name>-voice.mp3), plan in projects/<name>/plan.json.
@@ -15,7 +15,8 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 MAXW, GAP = opt('--max-words', 45), opt('--gap', 0.5)
 # voices: the creator's own (default) and the character/mascot voices (ElevenLabs Voice Design samples the creator made: RAW/mascot-voice/)
-VOICES = {'me': ('voices/me.wav', 0.55, 0.2), 'mascot-5.3': ('voices/mascot-voice-5.3.wav', 0.5, 0.5), 'mascot-5.7': ('voices/mascot-voice-5.7.wav', 0.6, 0.4)}
+VOICES = {'me': ('voices/me.wav', 0.55, 0.2), 'mascot-5.3': ('voices/mascot-voice-5.3.wav', 0.5, 0.5), 'mascot-5.7': ('voices/mascot-voice-5.7.wav', 0.6, 0.4),
+          'reel': ('voices/reel-voice.wav', 0.65, 0.45)}  # the creator's own reel voice (RAW/voice-reference/voice-reference-30s.mp3), 6 Dec 2026
 VOICE = opt('--voice', 'me'); REF, EN, PACE = VOICES[VOICE]
 script_p, name = args[0], args[1]
 for k in ('--max-words', '--gap', '--voice'):

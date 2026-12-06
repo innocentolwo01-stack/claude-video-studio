@@ -36,5 +36,9 @@ Sharp, warm, a little cheeky. The friend who tells business owners the truth, ma
 The cloned voice's reference is `voices/me.wav` (the user's own recording, 14 s). Only ever clone a voice the user owns or has written
 consent for — never a celebrity, Siri, or another creator's voice.
 
+**Reel voice** (6 Dec 2026): `voices/reel-voice.wav`, cut from `RAW/voice-reference/voice-reference-30s.mp3`. The creator confirmed it is
+their own voice ("thats mine... Clone it.") and asked for it to be cloned; it is the bright, quick delivery reference in `WHY.md`.
+The source has a background bed under the voice, so a clean dry recording would make a better reference. Use: `scripts/my_voice.py … --voice reel`.
+
 After generating, transcribe-check (prep.py does this): if whisper's text differs from the script beyond spelling, regenerate that
 sentence with a different `--seed`.
