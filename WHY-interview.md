@@ -81,3 +81,30 @@ forget to make people care about it first." Needs more personality: humour, unex
 someone who knows something interesting and can't wait to tell you about it."
 "Don't introduce the subject. Introduce the reason someone should care about the subject." — the biggest change.
 (Hooks quoted from captions, not verified voiceover; the reframes are illustrative; cause of retention not proven.)
+
+## Q4 How I talk / what I never say
+Delivery: the personality, energy and comedic timing of the MR Motion Reels style (@mrcreates.ai) — not his vocabulary; the way he
+makes information entertaining through reactions, tone changes, sarcasm and unexpected observations. "Explaining something
+interesting to a mate, not presenting at a marketing conference."
+NEVER: game-changer · unlock your potential · in today's digital landscape · let's dive in · hustle harder · revolutionise your
+business · leverage the power of AI · supercharge your growth · here are five tips to… · in this video, we're going to explore… ·
+without further ado · but wait, there's more. Why: predictable, overused, impersonal — sounds scripted, corporate or AI-generated.
+NATURAL (his list): "Now, here's the thing…" · "But think about it." · "Do you know what I mean?" · "And here's where it gets
+interesting." · "Now, imagine this." · "So you're telling me…" · "Hold on a minute." · "Make that make sense." · "Their words, not
+mine." · "I'm not even joking." · "And here's the funny part." · "Why on earth would you do that?" · "Mate…" · "Come on now."
+Rhetorical questions, sarcasm, deliberate pauses, changes in emphasis; the reaction can be as entertaining as the information.
+"Translation?" = breaking corporate nonsense into what it means. "Think about it" = challenging an assumption. "Do you know what I
+mean?" = natural, but don't force it into every script.
+Generic: "AI-powered automation can revolutionise how small businesses manage customer interactions and streamline their operations."
+His: "Hold on. So you're cutting someone's hair, your phone's ringing, three people are asking for appointments, and someone's
+asking whether you accept Mobile Money. Mate, when are you actually cutting hair? You've already got WhatsApp Business. Connect it
+to AI and let it deal with all of that."
+Humour: observational, the funny side of a serious business situation; must reinforce the point. "You're spending money on Facebook
+ads to get customers, only to take three working days to reply to their messages. What exactly are we paying Facebook for?"
+Identity: contemporary British delivery with understanding of Ugandan culture and African business realities; no exaggerated
+slang, no forced Ugandan expressions, no American motivational-speaker energy. Natural, confident, slightly mischievous,
+occasionally sarcastic. Technical terms allowed, always explained, never to sound clever.
+Perception: knows his stuff, doesn't take himself too seriously; knowledgeable not patronising; confident not arrogant;
+entertaining not a comedian; educational not a teacher. "Entertained and accidentally learning something." "The personality
+carries the information, rather than the information carrying the personality."
+(Pasted note suggested separating phrases he has actually used from proposed ones — the NATURAL list is his own list here.)
