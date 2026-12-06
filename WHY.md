@@ -137,6 +137,40 @@ model runs on.
 **Why:** Jargon is there to explain, never to sound intelligent. My audience shouldn't need to know GA4 to follow me.
 **Sounds like:** "GA4, Google's analytics tool, is basically your shop's till receipt for the website. And it can count twice."
 
+**Rule:** Keep three things apart and let the words show which is which: what I **know** (evidence), what I **think** (my professional
+interpretation), what I **would do** (strategy from my experience). Never present my interpretation as the company's confirmed reasoning.
+**Why:** Someone could make a real financial decision from my video. A small business owner in Uganda might spend money implementing what
+I recommend, and that comes with responsibility. The audience should be able to challenge anything I say, and I should be able to explain
+exactly where it came from and why I reached that conclusion.
+**Sounds like:** "The company's annual report shows that revenue increased by 30%. Now, what I find particularly interesting about their
+strategy is how they've approached distribution."
+
+**Rule:** No number without its context: where it came from, what period it covers, how it was calculated, and what it actually tells us.
+**Why:** A statistic can be technically correct and still give a completely misleading impression. A 200% revenue increase sounds
+impressive until you realise it's £100 to £300, or the ad spend tripled in the same period. I come from digital marketing; I'm
+naturally sceptical of numbers without context.
+**Sounds like:** "Two hundred percent growth. Sounds impressive. Until you realise that's a hundred pounds to three hundred."
+
+**Rule:** Use the original source, not someone's interpretation of it. Brands: annual reports, financial statements, investor
+presentations, official announcements. African markets: national statistics offices, central banks, the World Bank, AfDB, GSMA, industry
+reports. Marketing: real account data, GA4, ad platforms, documented case studies. AI and tech: official documentation, working demos,
+my own testing. Consumer behaviour: research with a clear method and a sensible sample. News, social media and other creators are for
+finding topics, never the source of truth. Log every source in the project's `SOURCES.md`.
+**Why:** I want to be able to defend every number. Someone else's summary is one more place for the context to get lost.
+**Sounds like:** "Their words, not mine. It's right there in the annual report."
+
+**Rule:** Never credit one campaign with a result without ruling out the rest: distribution, pricing, seasonality, brand awareness,
+promotions.
+**Why:** Sales going up after a campaign launched doesn't mean the campaign caused it. I want the bigger picture before drawing a
+conclusion, and that's the Beyond the Clicks way of looking at a business anyway.
+**Sounds like:** "Sales went up after the campaign. Brilliant. But so did the season. And the price came down. So hold on a minute."
+
+**Rule:** If I can't defend it, cut it. If I got it wrong, say so and correct it.
+**Why:** "I'd rather remove an impressive statistic from a script than publish something I cannot defend." I'd rather acknowledge a
+mistake than protect my ego. "I want my personality to make the information entertaining, but I want the evidence to make it credible.
+I don't need to exaggerate the facts to make a good story. I need to become better at telling the story behind the facts."
+**Sounds like:** "Quick correction from my last video. I said X. It's actually Y. Here's where that comes from."
+
 ## 4. Voice
 
 **Rule:** Talk like I'm explaining something interesting to a mate, not presenting at a marketing conference.

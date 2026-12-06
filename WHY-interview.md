@@ -216,3 +216,22 @@ processing may cost money even when the workflow is free. (Approach to test; no 
 - "Every video needs a reason to come from me. If someone with no practical marketing or business experience could produce exactly the
   same video as me, then I probably haven't brought enough of myself into it."
 - "I want to build authority, not just accumulate attention."
+
+## Q8 How I know a claim is solid enough (the why was in the answer)
+- Sceptical of numbers without context: a stat can be technically correct and still misleading. "200% increase in revenue" = £100 → £300,
+  or ad spend tripled in the same period. Before using a number: where it came from, what period, how it was calculated, what it tells us.
+- Go to the original source, not someone's interpretation. Brands: annual reports, financial statements, investor presentations, official
+  announcements. African markets: national statistics offices, central banks, World Bank, AfDB, GSMA, industry reports. Marketing: actual
+  account data, GA4, ad platforms, documented case studies. AI/tech: official docs, working demos, my own testing. Consumer behaviour:
+  research with a clear methodology and a relevant sample size. News, social and other creators = discovery, not the source of truth.
+- Distrust: stats without a source, bold revenue claims without the underlying numbers, success attributed to a single campaign. Sales
+  rising after a campaign ≠ the campaign caused it (distribution? pricing? seasonality? awareness? promotions?).
+- Three things kept apart: What I know (evidence) · What I think (my professional interpretation) · What I would do (strategy from my
+  experience). E.g. "The company's annual report shows that revenue increased by 30%. Now, what I find particularly interesting about their
+  strategy is how they've approached distribution." Never present my interpretation as the company's confirmed reasoning.
+- My own work: explain what the barbershop receptionist does once tested; never "increased bookings by 40%" without booking data.
+- Why: building a professional reputation. A small business owner in Uganda might spend money implementing what I recommend: responsibility.
+  "I'd rather remove an impressive statistic from a script than publish something I cannot defend." If wrong, acknowledge and correct it.
+- "I want my personality to make the information entertaining, but I want the evidence to make it credible."
+- The audience should be able to challenge anything I say, and I should be able to explain where it came from and why I concluded it.
+- "I don't need to exaggerate the facts to make a good story. I need to become better at telling the story behind the facts."
