@@ -19,6 +19,11 @@ should bring consultancy, automation projects, marketing contracts, partnerships
 "I want my work to speak for me before I enter the room." "I'd rather build a reputation that generates opportunities than an audience that
 simply generates views."
 
+**Creative direction.** "An animated, personality-driven business and marketing explainer that combines practical demonstrations,
+investigative storytelling, commercial analysis, humour and actionable solutions." MR Motion Reels (@mrcreates.ai) is the reference for
+pacing and visual storytelling: learn the mechanics, never copy his videos, lines or look. The viewer should feel they're watching
+entertainment, discovering something valuable and learning from someone they'd trust with their business.
+
 **Rule:** Write every video for the inbox I want: a Ugandan owner who wants their operations automated, a marketing director who wants a
 strategy review, an established African brand, a European company entering an African market, an entrepreneur shaping a business model, an
 event organiser, a future employer. People with a genuine problem, the authority to decide and the willingness to invest.
@@ -148,6 +153,32 @@ it removes and how it contributes to revenue. One tool solving one real problem 
 **Why:** African businesses don't need simplified versions of international strategies. They need sophisticated solutions adapted
 to their own commercial environment.
 **Sounds like:** "This is the same system big e-commerce brands use. We're just plugging it into WhatsApp and Mobile Money."
+
+## 2b. Structure: keep giving them a reason to stay (lessons from MR Motion Reels, adapted)
+
+**Rule:** Build the video as progressive curiosity: Hook (an unexpected outcome or a challenged assumption) → Context (the problem, fast
+enough to recognise) → Discovery (the solution, shown working) → Escalation (one more capability or one more problem solved, each building
+on the last) → Payoff (the finished result) → Action (the resource or the service).
+**Why:** One hook can't carry a whole video. Each new reveal should be another reason to keep watching, coming from the information
+itself, never from filler like "here's where it gets interesting".
+**Sounds like:** "It replies. Fine. But it also checks the calendar. And books the slot. And when two people want Saturday at ten? It
+sorts that out too. And then it takes the deposit."
+
+**Rule:** The payoff must deliver exactly what the hook promised: show the finished result working.
+**Why:** If the hook says it books and takes payments, the viewer stayed to see that happen. A hook I don't pay off costs me the trust
+the whole video is meant to build.
+**Sounds like:** "Customer books, pays, gets a reminder. And the barber? Still cutting hair."
+
+**Rule:** Put myself in the story: what I tried, what happened, what I found, how you can do it. Openings like "Here's how I built…",
+"Here's what I discovered…", "So I decided to test something…", "I wanted to find out whether…", "Here's what I'd do differently…".
+Only for genuine work; a hypothetical strategy is labelled "here's what I'd do".
+**Why:** It creates authority without announcing that I'm an expert, and it's the difference between a creator talking about technology
+and someone who implements it.
+**Sounds like:** "So I decided to test something. What happens if you ask ChatGPT for the best salon in Kampala?"
+
+**Rule:** Cut every word that isn't doing a job.
+**Why:** Respect the viewer's attention. Every spare word is a reason to scroll, and a reel under 3:00 has none to waste.
+**Sounds like:** —
 
 ## 3. Credibility
 
@@ -315,6 +346,20 @@ no long logo intros.
 **Why:** That's the "script, AI voice, stock footage, publish" look, with no personality and nothing that makes it mine. I'm not trying
 to make the most videos for the least effort; I want a format people recognise, remember and associate with me.
 **Sounds like (on screen):** one word per line gets the gold highlight; the rest stay quiet.
+
+**Rule:** Every sentence in the script has a visual intention, written next to it in the numbered draft. Software → its real logo or
+interface; money → animated figures; a process → connected, moving steps; a comparison → side by side; a conversation → animated chat; a
+surprising fact → big type; the finished product → a demo of it working. A reveal looks different from an explanation, a joke gets space
+to land, a complicated process gets a few more seconds.
+**Why:** The narration should drive the edit; animations added at random to a finished script are decoration. Viewers should get the
+information twice, from the words and from the screen.
+**Sounds like (script draft):** "7. Then it checks the calendar. | ON SCREEN: Google Calendar card, Saturday 10:00 slot glows, cursor taps it."
+
+**Rule:** The mascot has a full range: curiosity, disbelief, excitement, confusion, sarcasm, frustration, satisfaction. It reacts to
+ridiculous decisions and interacts with the technology when I demonstrate it. A character, not a talking logo.
+**Why:** Faceless content is forgettable; a character with reactions is what people recognise and remember, and its reaction can land
+the joke for me.
+**Sounds like (on screen):** a slow side-eye from the mascot as the "£3.95 delivery" line slides in.
 
 ## 5. Endings and the business model
 

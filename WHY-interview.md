@@ -326,3 +326,28 @@ processing may cost money even when the workflow is free. (Approach to test; no 
 - "I don't want AI to make me sound more polished. I want it to make me sound more like myself." Personality, pacing, humour and expressive
   delivery (what drew me to MR Motion Reels) + my commercial expertise, observations and understanding of African markets.
 - "If I wouldn't naturally say it out loud, it probably doesn't belong in my script."
+
+## Follow-up: what to take from MR Motion Reels (@mrcreates.ai), the creator's own analysis (6 Dec 2026)
+(Creator's note: based on his published captions, transcripts and documented production system; not frame-by-frame or his private
+analytics. The "why it holds attention" parts are creative assessments, not verified causal findings.)
+- Combines education, entertainment, practical demonstration and commercial intent without feeling like a tutorial: problem → solution →
+  how he did it → access to the resources. Hooks use contrast, unexpected outcomes, money and personal demos; no self-introduction.
+- Makes himself part of the story (what he tried, what happened, what he found, how you reproduce it): authority without announcing expertise.
+  My openings: Here's how I built… / Here's what I discovered… / Here's how I solved… / So I decided to test something… / Here's what I'd do
+  differently… / I wanted to find out whether… Completed work must be genuine; hypothetical strategies labelled as such.
+- Progressive curiosity: Hook → Context → Discovery → Escalation → Payoff → Action. Barbershop: replies → checks calendar → books →
+  prevents clashes → collects payment → confirms.
+- Names the actual software and the sequence. "Don't hide the mechanics to make the giveaway more valuable. The mechanics are what establish
+  your credibility."
+- Delivery reference described: bright, slightly elevated, expressive pitch; fast but intelligible; constant variation; playful, curious,
+  confident; emphasis on surprising words; deliberate pauses before key moments; conversational humour; animated without shouting. "As
+  though the character is discovering something exciting and wants to share it." Not reading an article.
+- Visuals explain: software → real logo/interface; money → animated figures; process → connected moving steps; comparison → side by side;
+  conversation → animated chat; surprising fact → big type; finished product → demo of the result.
+- Mascot: give it curiosity, disbelief, excitement, confusion, sarcasm, frustration, satisfaction. A character, not a talking logo.
+- Narration drives the edit: every sentence has a visual intention; a reveal looks different from an explanation; a joke gets space; a
+  complicated process gets extra seconds.
+- CTA resources relate directly to what was demonstrated; two pathways: DIY resource or paid implementation.
+- Creative direction: "An animated, personality-driven business and marketing explainer that combines practical demonstrations, investigative
+  storytelling, commercial analysis, humour and actionable solutions." Don't copy his videos; understand the mechanics, build our own identity.
+- Objective: viewers feel they're watching entertainment, discovering something valuable and learning from someone they'd trust with their business.
