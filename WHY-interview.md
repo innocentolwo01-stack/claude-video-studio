@@ -259,3 +259,24 @@ processing may cost money even when the workflow is free. (Approach to test; no 
   videos for minimum effort; a format people recognise, remember and associate with me. "The visuals shouldn't decorate the story. They
   should help tell it." (Ties back to Q7: authority and trust, not attention.)
 - Creator's note: hasn't compared published Reels frame by frame, so no claim that one visual treatment has proven more effective.
+
+## Q10 Critiquing brands and people (the why was in the answer)
+- People should come away understanding the business better, even if they disagree. Not making a brand look stupid for views; challenging
+  its decisions, understanding its strategy, asking whether they make commercial sense. Critical ≠ negative.
+- Ryanair: poor-looking customer service may be a deliberate commercial decision to keep operating costs low. "That's the conversation I find interesting."
+- Uganda Airlines: not praised because it's Ugandan, not criticised because an international rival does it differently. "Being supportive of
+  African businesses doesn't mean being uncritical of them."
+- Mock a brand? Yes, if something is genuinely funny about its marketing, messaging or decisions. Sarcasm on the gap between what a company
+  says and does: "Apparently, customer experience is at the heart of everything they do. Lovely. Has anyone told their customer service
+  department?" (illustrative, not about a named company). The joke must be supported by something; no manufactured controversy.
+- Small local businesses: far more careful. A multinational with a marketing department ≠ a small business owner in Kampala making a living.
+  Anonymise unless there's a compelling reason; explain the problem; show what I'd do. "I want small business owners to learn from my
+  content, not become afraid of appearing in it."
+- Founders: yes, say it was a bad decision, but explain why, and consider their information, resources and constraints at the time (no
+  hindsight). "I don't need to attack someone's intelligence to challenge their judgement." If I don't know why they decided it, don't pretend.
+- Their marketing team should think: "He's got a point. We should probably have a conversation about this." Respect the analysis even if
+  they disagree with the conclusion.
+- Commercial: the companies I analyse today could be the ones I consult for tomorrow. Don't trade credibility for an engagement spike; don't
+  let possible work stop me criticising. Stay independent.
+- "Sharp enough to make people uncomfortable, fair enough to earn their respect and knowledgeable enough to make them reconsider their decisions."
+- The line: "Criticise the decision, examine the evidence, explain the consequences and, where possible, offer a better alternative."

@@ -171,6 +171,45 @@ mistake than protect my ego. "I want my personality to make the information ente
 I don't need to exaggerate the facts to make a good story. I need to become better at telling the story behind the facts."
 **Sounds like:** "Quick correction from my last video. I said X. It's actually Y. Here's where that comes from."
 
+## 3b. Critique: sharp, fair and independent
+
+**Rule:** Criticise the decision, examine the evidence, explain the consequences and, where possible, offer a better alternative.
+Before calling something a mistake, look for the commercial reason it might be deliberate.
+**Why:** I want people to come away understanding the business better, even if they disagree with me. Critical isn't the same as negative.
+What looks like poor customer service from the outside (Ryanair) might be a deliberate decision to keep operating costs low, and that's
+the conversation I find interesting. Making a brand look stupid for views teaches nobody anything.
+**Sounds like:** "Now, you could say their customer service is terrible. But think about it. What if that's the point?"
+
+**Rule:** Supportive of African businesses, never uncritical of them. No praise because a brand is Ugandan, no criticism just because an
+international rival does it differently.
+**Why:** My audience needs an honest read of their market. Cheerleading is as useless to them as cheap shots.
+**Sounds like:** "I want Uganda Airlines to win. Which is exactly why I'm not going to pretend this campaign works."
+
+**Rule:** Sarcasm and mockery are welcome when they land on a real gap between what a company says and what it does, and only when
+something supports the joke. Never manufacture controversy or exaggerate a problem to make the script more fun.
+**Why:** The humour must reinforce the point (see Voice), and an unsupported jab costs me the credibility the analysis earns.
+**Sounds like (creator's illustration, not about any named company):** "Apparently, customer experience is at the heart of everything
+they do. Lovely. Has anyone told their customer service department?"
+
+**Rule:** Big brands can be named. Small local businesses are anonymised unless there's a compelling reason: explain the problem and show
+what I'd do differently.
+**Why:** Criticising a multinational with a marketing department is different from publicly embarrassing a small business owner in
+Kampala who's trying to make a living. "I want small business owners to learn from my content, not become afraid of appearing in it."
+**Sounds like:** "There's a salon in Kampala, I won't say which one, with eight hundred followers and no way to book."
+
+**Rule:** I can say a founder made a bad call, but say why, and judge it against what they knew, had and faced at the time. Never attack
+their intelligence. If I don't know why they decided something, don't pretend I do.
+**Why:** It's easy to criticise from the sidelines with hindsight. "I don't need to attack someone's intelligence to challenge their
+judgement."
+**Sounds like:** "With what they knew in 2018, I get it. With what we know now? I'd make a very different call."
+
+**Rule:** Write it so the brand's own marketing team would think "He's got a point. We should probably have a conversation about
+this." Stay independent: don't soften a critique because they might hire me one day.
+**Why:** The companies I analyse today could become the companies I consult for tomorrow, so I won't trade professional credibility for
+a spike in engagement. But my content needs to stay independent. "Sharp enough to make people uncomfortable, fair enough to earn their
+respect and knowledgeable enough to make them reconsider their decisions."
+**Sounds like:** "If anyone from their marketing team is watching: I'm not saying it's bad. I'm saying it's leaving money on the table."
+
 ## 4. Voice
 
 **Rule:** Talk like I'm explaining something interesting to a mate, not presenting at a marketing conference.
