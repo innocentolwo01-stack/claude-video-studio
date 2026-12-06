@@ -235,3 +235,27 @@ processing may cost money even when the workflow is free. (Approach to test; no 
 - "I want my personality to make the information entertaining, but I want the evidence to make it credible."
 - The audience should be able to challenge anything I say, and I should be able to explain where it came from and why I concluded it.
 - "I don't need to exaggerate the facts to make a good story. I need to become better at telling the story behind the facts."
+
+## Q9 What the videos look like (the why was in the answer)
+- An animated business explainer with a personality of its own, not stock footage with an AI voice over it. MR Motion Reels is a strong
+  reference: animation, character, expressions, SFX and narration working together to tell a story.
+- Mascot = the recognisable face of Beyond the Clicks. Reacts to information, expresses disbelief, interacts with graphics, demonstrates
+  ideas, sometimes becomes part of the story. Barber answering WhatsApp while cutting hair: show the chaos; the mascot's reaction makes it
+  funnier. Goal: people recognise the content without the logo or account name.
+- Everything on screen has a purpose. WhatsApp → AI: physically show it: customer message, calendar checked, appointment booked, Mobile Money
+  payment confirmed. Not someone holding a phone while I explain automation.
+- Brand breakdowns: genuine brand assets, campaign footage, ads, product images, actual data. Visuals give evidence as well as entertainment.
+- Captions respond to the delivery: emphasis on important words, not every word bouncing.
+- Editing follows the story's rhythm: fast building excitement, slower for a reveal, a deliberate pause to let a joke or observation land.
+  SFX reinforce what's happening, never noise. Changing scene every 2 s isn't engaging by itself; something interesting must happen each change.
+- Cringe: stock footage of people pointing at laptops; robotic AI narration; a mascot that barely moves; random animations unrelated to the
+  narration; generic Canva-style graphics; excessive emojis/transitions/SFX; corporate slides disguised as Reels; AI-generated brand imagery
+  when genuine assets exist; long logo intros; visuals that just repeat what's said.
+- Dislike: content where you can tell someone generated a script, added an AI voice, threw stock footage together and published. No personality.
+- Feels like me: the WhatsApp receptionist direction (a creative direction, not yet produced): barbershop, the problem, the actual technology,
+  animation making the whole process entertaining. Understandable with the sound off.
+- Visuals reflect the market: Kampala environments, currency, payment methods, business settings, not a generic American commercial.
+- Why: a recognisable intellectual and visual identity; mascot, voice, humour, graphics, storytelling belong to the same creator. Not maximum
+  videos for minimum effort; a format people recognise, remember and associate with me. "The visuals shouldn't decorate the story. They
+  should help tell it." (Ties back to Q7: authority and trust, not attention.)
+- Creator's note: hasn't compared published Reels frame by frame, so no claim that one visual treatment has proven more effective.

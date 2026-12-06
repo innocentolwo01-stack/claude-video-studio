@@ -208,6 +208,47 @@ do that?" · "Mate…" · "Come on now."
 challenging an assumption. "Do you know what I mean?" is natural, but not in every script.
 **Sounds like:** "Emirates? Fly Better. Translation? Luxury."
 
+## 4b. Look and sound: the visuals help tell the story
+
+**Rule:** Every visual has a job. Show the thing happening, not a picture of someone talking about it, and never just repeat what's
+being said.
+**Why:** "The visuals shouldn't decorate the story. They should help tell it." Explaining automation over someone holding a phone
+adds nothing; showing the message arrive, the calendar checked, the booking made and the Mobile Money payment confirmed does. A viewer
+should understand most of it with the sound off.
+**Sounds like (on screen):** a customer's WhatsApp bubble → the calendar slot fills → "Booked · Sat 10:00" → "UGX 10,000 deposit received".
+
+**Rule:** The mascot is the recognisable face of Beyond the Clicks, and it acts: it reacts, shows disbelief, interacts with the
+graphics, demonstrates ideas and sometimes becomes part of the story. Never a mascot that barely moves.
+**Why:** I want people to recognise my content without seeing the logo or the account name. The mascot, voice, humour, graphics and
+storytelling should all feel like they belong to the same creator. A mascot that just stands there is decoration.
+**Sounds like (on screen):** the barber juggling clippers and three buzzing phones; the mascot's eyes widen at the 47th unread message.
+
+**Rule:** Genuine assets first: the brand's real logos, campaign footage, ads, product images and real data. Never AI-generated brand
+imagery when the real thing exists, and never stock footage of people pointing at laptops. Generated images only for scenes that have no
+real equivalent (an illustrated setting, a concept), never to stand in for a brand's real ads, products or people.
+**Why:** In a brand breakdown the visuals are evidence as well as entertainment. Fake brand imagery undercuts the credibility the
+facts earn.
+**Sounds like (on screen):** their actual billboard, taped to the card, with the stamp "THEIR WORDS, NOT MINE".
+
+**Rule:** Show the market I'm talking about. If it's Kampala: Ugandan settings, shillings (UGX), Mobile Money, real local businesses,
+never a generic American commercial.
+**Why:** My audience has to see their own world on screen, or the solution looks like it was made for someone else (see "Adapt to
+African realities").
+**Sounds like (on screen):** a boda boda outside the salon; the price tag reads UGX, not $.
+
+**Rule:** Edit to the rhythm of the story: fast while building, slower for a reveal, a deliberate pause to let a joke or a surprising
+observation land. Something interesting must happen at every cut.
+**Why:** Changing the scene every two seconds doesn't make a video engaging by itself. A pause is what lets the funny or surprising
+moment hit.
+**Sounds like:** "Eighteen years away." [hold 0.8 s, stamp] … then straight into the next beat.
+
+**Rule:** Captions emphasise the important words, following my delivery, and don't make every word bounce. SFX reinforce what's
+happening on screen; never extra noise. No emojis, no Canva-style templates, no flashy transitions, no corporate slides dressed as a Reel,
+no long logo intros.
+**Why:** That's the "script, AI voice, stock footage, publish" look, with no personality and nothing that makes it mine. I'm not trying
+to make the most videos for the least effort; I want a format people recognise, remember and associate with me.
+**Sounds like (on screen):** one word per line gets the gold highlight; the rest stay quiet.
+
 ## 5. Endings and the business model
 
 **Rule:** Give away the knowledge, but monetise the implementation.
