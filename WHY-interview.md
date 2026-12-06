@@ -201,3 +201,18 @@ processing may cost money even when the workflow is free. (Approach to test; no 
   other creators aren't offering? Can I demonstrate it rather than talk about it? What can someone actually do with this?
 - Not every video needs a resource; changing someone's understanding or challenging an assumption can be enough.
 - "I don't choose topics simply because they're interesting. I choose them because there's something interesting I can say about them."
+
+## Q7 why → why generic "five AI tools" videos cost me
+- It costs credibility, differentiation and possibly the right audience. "Five AI tools" might get thousands of views, but it only shows
+  I know five tools exist, not that I understand business or can use them to solve a commercial problem.
+- "I'm not trying to become an influencer for the sake of being an influencer. I want people to see me as someone they could trust with
+  their business."
+- Opportunity cost: the time spent on a generic video could go into building an automation, testing it and demonstrating it.
+- WhatsApp receptionist: naming OpenAI, n8n, Google Calendar and Pesapal separately vs connecting them into a working receptionist.
+  "One makes me a content creator talking about technology. The other positions me as someone capable of implementing technology."
+- Five-tools viewer saves it and forgets me; booking-and-payment demo viewer thinks "I need this. How much would he charge me to set it up?"
+- "I'd rather have 500 views from the right people than 50,000 views from people who have no interest in what I can actually offer."
+- Years of digital-marketing expertise: a professional reputation I don't want to dilute with superficial, trend-chasing content.
+- "Every video needs a reason to come from me. If someone with no practical marketing or business experience could produce exactly the
+  same video as me, then I probably haven't brought enough of myself into it."
+- "I want to build authority, not just accumulate attention."

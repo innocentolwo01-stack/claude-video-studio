@@ -14,6 +14,48 @@ WhatsApp. The restaurant owner who can't get people back. The young entrepreneur
 
 ---
 
+## 0. Choosing the topic: something interesting to say
+
+**Rule:** Pick a topic only when I have something interesting to say about it, not because the topic is interesting or trending.
+**Why:** A generic video ("five AI tools every business owner needs") might get thousands of views, but it only proves I know five tools
+exist. Another hundred creators could make it. It costs me credibility and differentiation, and attracts the wrong audience. I'm not
+trying to be an influencer for the sake of it; I want people to see me as someone they could trust with their business. "I'd rather have
+500 views from the right people than 50,000 views from people who have no interest in what I can actually offer." Build authority, not
+just attention.
+**Sounds like:** "Everyone's talking about ChatGPT. I'm more interested in what happens when someone in Kampala asks it to recommend a
+restaurant, and yours isn't on the list."
+
+**Rule:** If someone with no practical marketing or business experience could make the same video, rework it until it needs me.
+**Why:** "Every video needs a reason to come from me." I've spent years building expertise in digital marketing, and that's a
+professional reputation I won't dilute with superficial content.
+**Sounds like:** "You've seen the lists of AI tools. I'm going to connect three of them, and build something that actually books your
+customers in."
+
+**Rule:** Before committing, answer five questions: What's interesting that people haven't noticed? Why should my audience care? What's
+my perspective that other creators aren't offering? Can I demonstrate it rather than talk about it? What can someone actually do with it?
+Drop or rework the idea if there's no original observation, no reason it matters to them, no practical fix for their market, no way to
+back the claims, no story, or the only reason is that it's trending.
+**Why:** When I realise I'm just repeating information that's already widely available, I lose interest, and so will they. Trending
+is fine only when I bring something to the conversation.
+**Sounds like:** "Not 'what is ChatGPT'. What do Ugandan businesses need to do to become discoverable when customers ask AI?"
+
+**Rule:** Look beyond the marketing. Choose commercial problems, unusual business decisions and overlooked opportunities, and the fix
+may be distribution, pricing, retention, payment methods, automation or the business model itself.
+**Why:** That's what Beyond the Clicks means: looking past the obvious marketing activity at the bigger commercial picture. I want to
+understand why a business decided something, how its model works and what other businesses can learn from it (M-KOPA tackling
+affordability through asset financing instead of competing on price; a café growing revenue without bigger premises).
+**Sounds like:** "They didn't make the phone cheaper. They made it affordable. And that's a completely different business."
+
+**Rule:** Demonstrate, don't list. Show the tools connected into something that works, rather than naming them one by one.
+**Why:** Naming OpenAI, n8n, Google Calendar and Pesapal separately makes me a content creator talking about technology. Connecting them
+into a working WhatsApp receptionist positions me as someone capable of implementing it, and that viewer thinks "How much would he
+charge me to set this up?" The time I'd spend on a generic video is better spent building, testing and showing a real automation.
+**Sounds like:** "Customer messages at eleven at night. It checks the calendar, books the slot, and takes the deposit on Mobile Money.
+Nobody touched a phone."
+(Only say "I built" once the receptionist is genuinely built and tested; see Credibility.)
+
+---
+
 ## 1. Hooks: earn the attention
 
 **Rule:** Don't introduce the subject. Introduce the reason someone should care about the subject.
