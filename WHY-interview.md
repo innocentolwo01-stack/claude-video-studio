@@ -123,3 +123,26 @@ No manufactured excitement or exaggerated claims; the solution should be interes
 showing others how they can do it too."
 First-person claims ("Here's how I did it") only when genuinely implemented, tested or demonstrated — credibility without becoming
 another creator selling theories.
+
+## Q5 Three pieces I'm proud of
+1. Beanies Coffee — e-commerce and brand transformation. The opportunity was bigger than Google Ads, emails or a redesign. A jar
+   £3.25, delivery £3.95: "Why would I spend money advertising a single jar when the customer is paying more for delivery than the
+   product?" → bundling, customer journeys, average order value, repeat purchases, subscriptions, product presentation. Make instant
+   coffee feel premium without losing the brand's playful personality; every creative decision serves a commercial purpose.
+   Mine because: "I don't separate creativity from commercial strategy. I want something to look good, but I also want to understand
+   how it's going to make money."
+2. Beyond the Clicks — "Africa isn't one market". Tired of Africa talked about as one country/economy/consumer. Challenged it with
+   actual economic and consumer data, not "Africa has potential". TikTok 493 views/13 likes/2 shares; IG 208/5 likes/1 comment —
+   not massive, encouraging for a new account. Mine because: African-market understanding + UK digital-marketing experience. "I don't
+   just want to celebrate African businesses. I want to examine their commercial models, understand why they work and identify what
+   other businesses can learn from them."
+3. Beanies — abandoned checkout automation. Most do remind → remind → discount. He asked why they abandoned. Six-email recovery,
+   split baskets under £20 vs £20+ (delivery is a bigger barrier on a single jar). Address the barrier before giving away margin with
+   discounts. Creative must feel like Beanies: real product photography, brand typography, personalised messages, relevant
+   recommendations. Mine because: "I question the conventional approach before implementing it. I don't want to automate something
+   simply because it can be automated. I want to understand the customer behaviour behind it and build the automation around that."
+Pattern: question conventional thinking · look beyond the obvious problem · connect creativity with commercial outcomes · understand
+why something works · build practical solutions over theories · notice the details others overlook.
+"I don't just want to make things look better. I want to make them work better."
+Caveats (from the pasted answer): abandoned-checkout revenue impact not established; Beanies transformation still in progress; the
+WhatsApp barbershop automation is not a completed case study (so no first-person "here's how I did it" about it until it is).
