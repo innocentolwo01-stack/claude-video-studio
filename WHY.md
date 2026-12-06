@@ -402,7 +402,15 @@ just buying ad space.
 that you'd test this creative and this messaging." Hedging sounds like someone who hasn't done it.
 **Sounds like:** "I'd test three creatives against three messages. Nine ads. And I'd let the data pick the winner."
 
-**Rule:** No robotic voice: read in whole flowing sections with natural pauses, never stretched or chopped up. Slow, unhurried, with charm.
+**Rule:** Expressive delivery, for my voice and the mascot's: bright, slightly elevated pitch, fast but intelligible, constant
+variation in intonation, emphasis on the surprising words, deliberate pauses before the important moments, animated without shouting.
+Playful, curious, confident, as if discovering something exciting and wanting to share it. Never like someone reading an article.
+**Why:** The voice is part of the entertainment (the MR Motion Reels lesson), and education should feel like entertainment. My answer on
+6 Dec 2026, when asked whether this applies to the mascot only or to both voices: "Both voices." This replaces "slow, unhurried" below;
+the approved settings stay the default until I pick a brighter take by ear.
+**Sounds like:** —
+
+**Rule:** No robotic voice: read in whole flowing sections with natural pauses, never stretched or chopped up. (Earlier: "slow, unhurried, with charm"; superseded by the rule above.)
 **Why:** My feedback: the stretched and line-by-line voice sounded "super robotic" and messed up my accent. I'm Black British, and
 the delivery should be confident and charming, not a machine reading a list.
 **Sounds like:** (the approved voice: Uganda Airlines v06)
