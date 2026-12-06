@@ -64,3 +64,20 @@ Not yet known: whether hook/topic/editing/delivery caused differences; which vid
 whether downloadable resources lift engagement (untested).
 Note: the pasted answer included an assistant-drafted interpretation and the line "Never confuse valuable information with valuable
 content" — confirm it's his before it becomes a rule.
+
+## Q3 why → why winners held and flops died
+Winners made people curious; flops made people feel they were about to be taught something.
+Winners: "Africa isn't one market. It's 54 different opportunities." / "Your ad has three seconds to stop the scroll." — they make
+you question something; surprise; you want to know more.
+Flops: "If I ran an Accra furniture business, I wouldn't just sell sofas." / "Are you counting the same purchase twice in GA4?" —
+"I'm asking people to be interested in the subject before I've given them a reason to be interested." Unless you sell furniture or
+know GA4, you've decided it's not for you.
+Same subjects, reframed: "Google could be telling you that you've made £10,000 in sales when you've only made £5,000." (financial
+consequence) / "Two businesses could sell exactly the same sofa at exactly the same price, but one could consistently outsell the
+other. And it has nothing to do with advertising." (a mystery to resolve).
+"Too much like a digital marketer and not enough like a storyteller… so focused on delivering the information that I sometimes
+forget to make people care about it first." Needs more personality: humour, unexpected observations, "Wait, what?" moments.
+"I don't want my videos to sound like someone reading a LinkedIn article out loud. I want them to feel like a conversation with
+someone who knows something interesting and can't wait to tell you about it."
+"Don't introduce the subject. Introduce the reason someone should care about the subject." — the biggest change.
+(Hooks quoted from captions, not verified voiceover; the reframes are illustrative; cause of retention not proven.)
