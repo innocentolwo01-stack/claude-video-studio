@@ -180,3 +180,24 @@ Not "a sales channel disguised as educational content" — expertise shown so co
 consultation shouldn't be spent proving competence. "The information is free. My expertise and implementation are not."
 His rule: Give away the knowledge, but monetise the implementation. Be transparent that third-party software, API usage and payment
 processing may cost money even when the workflow is free. (Approach to test; no comment-to-DM conversion data yet.)
+
+## Q7 How I choose a topic (and what makes me drop one)
+- I pick a commercial problem, an interesting business decision, or an opportunity people are overlooking. Businesses that do something
+  differently: why they decided it, how the model works, what other businesses can learn.
+- Examples (the reasons per video were drafted with another assistant and marked "inferred, not confirmed recollections"; treat as the creator's
+  framing, not quotes): M-KOPA = affordability through asset financing / flexible payments, not competing on price. Absa "Your Story Matters" =
+  banking about people's lives, not products. Nairobi café = more revenue without more physical capacity. WhatsApp AI receptionist = everyday
+  problem, tool owners already know, and I can demonstrate it and hand over the tools.
+- Ugandan businesses: "what would I do differently if I were responsible for growing them?"
+- The opportunity isn't always marketing: distribution, pricing, retention, payment methods, automation, the business model.
+  "That's what Beyond the Clicks means to me."
+- Drop it when I'm just repeating widely available information. Not "five AI tools every entrepreneur should know", but "connect three of
+  them to solve a genuine business problem".
+- Drop or rework if: no original observation; can't say why it matters to my audience; solution not practical in the market; can't
+  substantiate the claims; informative but no story; only covering it because it's trending.
+- Trending is fine if I bring something: not "what is ChatGPT", but "what happens when Ugandan consumers ask AI to recommend local
+  businesses, and what those businesses need to do to be discoverable".
+- Five questions before committing: What's interesting that people haven't noticed? Why should my audience care? What's my perspective
+  other creators aren't offering? Can I demonstrate it rather than talk about it? What can someone actually do with this?
+- Not every video needs a resource; changing someone's understanding or challenging an assumption can be enough.
+- "I don't choose topics simply because they're interesting. I choose them because there's something interesting I can say about them."
