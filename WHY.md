@@ -24,6 +24,20 @@ investigative storytelling, commercial analysis, humour and actionable solutions
 pacing and visual storytelling: learn the mechanics, never copy his videos, lines or look. The viewer should feel they're watching
 entertainment, discovering something valuable and learning from someone they'd trust with their business.
 
+**The DNA, in every format, not just AI explainers.** Conversational, animated, intelligent, entertaining and commercially insightful,
+never a LinkedIn article read aloud. Every video, where it fits: a hook (an outcome, contradiction, unexpected observation or personal
+experience) · storytelling (my thought process, not a lecture) · personality (expressive delivery, sarcasm, humour, rhetorical questions,
+real reactions) · progressive revelation · substance (the strategy, tools, mechanics, commercial reasoning) · visual storytelling (mascot,
+animation, graphics, SFX tell the story) · a payoff that delivers the opening's promise · commercial intent where relevant (free resource +
+paid implementation). The principles stay; the scripts never become formulaic.
+Illustrative openings by format (claims and "I did" wording verified before use):
+- AI and automation: "Here's how I turned a barbershop's WhatsApp into an AI receptionist that even collects payments."
+- Brand breakdown: "Ryanair gets mocked for its customer service. So why would they make it part of their marketing?"
+- Hypothetical campaign: "If Uganda Airlines gave me their marketing budget tomorrow, here's what I'd do with it."
+- Business growth: "Give me a restaurant in Kampala that's struggling to get repeat customers. Here's where I'd start."
+- Marketing education: "Google says you've made £10,000 in sales. Your bank account says £5,000. Someone's got some explaining to do."
+- Business model: "M-KOPA figured out something interesting about selling smartphones in Africa. Let me explain."
+
 **Rule:** Write every video for the inbox I want: a Ugandan owner who wants their operations automated, a marketing director who wants a
 strategy review, an established African brand, a European company entering an African market, an entrepreneur shaping a business model, an
 event organiser, a future employer. People with a genuine problem, the authority to decide and the willingness to invest.
@@ -176,6 +190,21 @@ Only for genuine work; a hypothetical strategy is labelled "here's what I'd do".
 and someone who implements it.
 **Sounds like:** "So I decided to test something. What happens if you ask ChatGPT for the best salon in Kampala?"
 
+**Rule:** Never formulaic: don't open every video with the same phrase, and don't force humour into every scene.
+**Why:** The inspiration is an expressive personality, not a fixed vocabulary. A pattern the audience can predict stops working, and a
+forced joke breaks the "humour must reinforce the point" rule.
+**Sounds like:** —
+
+**Rule:** Explain the setup once, then let the whole system be the protagonist and show what it does, in order.
+**Why:** My correction on the barbershop script: repeating the software setup during each feature muddled the story. Connect the
+components first, then demonstrate replies → scheduling → managing appointments → no clashes → payments → confirmation.
+**Sounds like:** "I connected WhatsApp Business to OpenAI using n8n, added Google Calendar and a payment gateway. Now, the AI deals with
+pretty much everything."
+
+**Rule:** Let the story set the length: never pad to a minute, never rush the useful explanation (and stay under 3:00).
+**Why:** The video doesn't have to be a minute long. The aim is meaningful retention and action, not a fixed runtime.
+**Sounds like:** —
+
 **Rule:** Cut every word that isn't doing a job.
 **Why:** Respect the viewer's attention. Every spare word is a reason to scroll, and a reel under 3:00 has none to waste.
 **Sounds like:** —
@@ -203,6 +232,12 @@ I recommend, and that comes with responsibility. The audience should be able to 
 exactly where it came from and why I reached that conclusion.
 **Sounds like:** "The company's annual report shows that revenue increased by 30%. Now, what I find particularly interesting about their
 strategy is how they've approached distribution."
+
+**Rule:** Verify what a demo actually does before saying it: each capability is tested, and the wording matches the real setup.
+**Why:** For the barbershop: it needs the official WhatsApp Business Platform (API), real slot-reservation logic (Google Calendar alone
+doesn't stop double bookings) and a verified payment status from the gateway. Payment methods depend on the provider, the country and the
+configuration (Pesapal Uganda advertises Mobile Money, card and bank transfer). Say what's true of the build, not of the brochure.
+**Sounds like:** "The workflow reserves the slot, checks the payment has cleared, and then confirms the appointment." [after testing]
 
 **Rule:** No number without its context: where it came from, what period it covers, how it was calculated, and what it actually tells us.
 **Why:** A statistic can be technically correct and still give a completely misleading impression. A 200% revenue increase sounds
@@ -381,6 +416,14 @@ for it. (This is still to be tested; there's no conversion data yet.)
 own; the resource helps people implement it.
 **Sounds like:** "It's the actual workflow, step by step, not a PDF telling you what I just said."
 
+**Rule:** Make the free/paid line explicit: the setup file is free; installing, customising and supporting it for your business is a paid
+service; third-party running costs (WhatsApp API, OpenAI, the payment gateway) are yours. Don't force a CTA into a video with no relevant
+resource.
+**Why:** Viewers who'd hire me must understand implementation isn't free, and nobody should feel misled about what "free" covers. A
+keyword comment from someone with a real problem is worth more than a generic follow (a hypothesis to test, not a proven result).
+**Sounds like:** "Comment SETUP for the free workflow. You'll still need your own accounts. If you'd rather I set it up for your business,
+that's a service I offer."
+
 **Rule:** Say upfront when tools cost money, even when my workflow is free.
 **Why:** Third-party software, API usage and payment processing may carry costs. Being honest about that is part of being trusted.
 **Sounds like:** "The setup's free. WhatsApp's API and the Mobile Money fees aren't. Here's roughly what they cost."
@@ -419,6 +462,11 @@ the delivery should be confident and charming, not a machine reading a list.
 **Why:** My feedback on the Ryanair episode: it still looked like Uganda Airlines. The look has to feel like the brand we're
 talking about.
 **Sounds like:** (Ryanair = navy field and Ryanair yellow; Uganda Airlines = black, yellow and red)
+
+**Rule:** The barbershop is a UK example; the audience is Uganda. Show the UK setup, then how it adapts for a business in Uganda
+(Mobile Money, Pesapal). Not a pitch about scaling a UK shop.
+**Why:** My correction on the barbershop script: I target Ugandan viewers. The demo is the proof; the adaptation is what makes it theirs.
+**Sounds like:** "The UK shop might take cards. In Uganda, I'd make Mobile Money an option too."
 
 **Rule:** Keep Reels under 3:00, and trim the words before speeding anything up.
 **Why:** Instagram's limit, and I'd rather lose a repeated line than rush the delivery.
@@ -470,3 +518,16 @@ messages. What exactly are we paying Facebook for?"
 **Why:** My content should reflect my own thinking and experience. The personality, pacing, humour and expressive delivery that drew me to
 MR Motion Reels, combined with my commercial expertise and my understanding of African markets.
 **Sounds like:** —
+
+---
+
+## Before anything goes out: the checklist
+- Does the first line give a specific reason to watch?
+- Does it sound natural spoken aloud, with expressive rhythm and relevant humour?
+- Does each beat reveal something new or show a necessary step?
+- Are the real tools, decision logic or commercial mechanics clear?
+- Are facts verified, sources logged, and hypotheticals clearly separated from completed work?
+- Do the mascot, graphics and cuts help tell the story?
+- Does the ending deliver the hook's promise and, where relevant, separate the free resource from the paid service?
+- Is every promised resource built, tested and ready to send?
+- Can any line be removed without losing information, personality or momentum? Then remove it.
