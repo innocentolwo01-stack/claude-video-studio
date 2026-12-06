@@ -12,6 +12,33 @@ opportunities for entrepreneurs, small business owners, aspiring owners and mark
 someone ambitious without the knowledge, tech or budget that big businesses have. The Kampala barber spending half his day on
 WhatsApp. The restaurant owner who can't get people back. The young entrepreneur looking for the next opportunity.
 
+**What it's for (the north star).** By December 2027 Beyond the Clicks should make me known, by the people who matter commercially, as
+someone who looks at a business, finds the opportunity others missed and actually implements the fix, especially in African markets. It
+should bring consultancy, automation projects, marketing contracts, partnerships and speaking, alongside Numérique and my consultancy work.
+"I want my work to speak for me before I enter the room." "I'd rather build a reputation that generates opportunities than an audience that
+simply generates views."
+
+**Rule:** Write every video for the inbox I want: a Ugandan owner who wants their operations automated, a marketing director who wants a
+strategy review, an established African brand, a European company entering an African market, an entrepreneur shaping a business model, an
+event organiser, a future employer. People with a genuine problem, the authority to decide and the willingness to invest.
+**Why:** Success is professional independence: opportunities that don't depend on job applications, cold emails or proving myself from
+scratch. The message I want is "I've been watching your videos. I like how you think, and I want you to help us with our business."
+That's worth far more than "I enjoy your content".
+**Sounds like:** "If you run a business in Kampala and your phone hasn't stopped buzzing since this morning, this one's for you."
+
+**Rule:** Each video is a demonstration of a capability, not a sales pitch: let the viewer see the thinking or the working system, and
+let them work out that they want it.
+**Why:** "The content becomes a demonstration of my capabilities rather than a conventional sales pitch." Someone who watches the WhatsApp
+automation should want it implemented; someone who watches a retention breakdown should want their e-commerce strategy reviewed.
+**Sounds like:** "That's the whole system. Customer books, pays, gets a reminder. And the barber? Still cutting hair."
+
+**Rule:** Treat the account as a living portfolio of how I think. Across videos, show the range: strategy, brand analysis, automation,
+retention, e-commerce, market entry. Each one should add something my CV can't.
+**Why:** Employers, clients and partners should be able to look at Beyond the Clicks and understand what I bring to the table before we
+ever speak. Some of the solutions I show (workflows, playbooks, templates, retention systems) can later become paid services or products:
+free resources build trust, paid services generate revenue.
+**Sounds like:** "Last week it was an airline. This week, a barbershop. Same question: where's the money being left on the table?"
+
 ---
 
 ## 0. Choosing the topic: something interesting to say

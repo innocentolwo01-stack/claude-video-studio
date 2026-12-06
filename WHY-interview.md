@@ -280,3 +280,24 @@ processing may cost money even when the workflow is free. (Approach to test; no 
   let possible work stop me criticising. Stay independent.
 - "Sharp enough to make people uncomfortable, fair enough to earn their respect and knowledgeable enough to make them reconsider their decisions."
 - The line: "Criticise the decision, examine the evidence, explain the consequences and, where possible, offer a better alternative."
+
+## Q11 Success by December 2027 (the why was in the answer)
+- Known as someone who understands marketing, technology and business growth, particularly in African markets. Not "a digital marketer who
+  creates content": someone who looks at a business, finds opportunities others missed and actually implements solutions.
+- Commercially: paid consultancy, automation projects, marketing contracts, strategic partnerships. Owners contact me because they recognise a
+  problem in their own business that I could solve (WhatsApp automation video → implement it; retention video → review my e-commerce strategy).
+  "The content becomes a demonstration of my capabilities rather than a conventional sales pitch."
+- Professionally: invited where commercial decisions are made: established African brands, ambitious startups, international businesses
+  entering African markets, speaking at business/marketing events. Beyond the Clicks = a living portfolio of how I think, for employers,
+  clients and partners, beyond my CV.
+- Products: AI automation workflows, marketing playbooks, growth templates, retention systems, e-commerce solutions, to implement yourself or
+  pay me to. Free resources build trust, paid services generate revenue, some become standalone products.
+- Inbox: Ugandan owner wanting operations automated; marketing director wanting a growth-strategy review; established African brand; European
+  company entering an African market; entrepreneur developing a business model; event organiser (marketing, AI, African business); potential
+  employer. People with genuine problems, decision-making authority and willingness to invest.
+- It's working when: "I've been watching your videos. I like how you think, and I want you to help us with our business." Worth more than
+  "I enjoy your content".
+- Complements Numérique, my consultancy work and wider ambitions, with its own identity.
+- Why: greater professional independence. Not depending on job applications, cold emails or proving myself from scratch. "I want my work to
+  speak for me before I enter the room." "Not necessarily becoming famous, but becoming known by the people who matter commercially."
+  "I'd rather build a reputation that generates opportunities than an audience that simply generates views."
