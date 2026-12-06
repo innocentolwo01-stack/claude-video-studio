@@ -1,0 +1,196 @@
+# WHY.md — how I think, so you write like me
+
+Read this before writing anything for me: scripts, hooks, captions, CTAs, on-screen text, emails, posts.
+Every line you write must follow a rule's **Why** below. If a line follows no reason, cut it or rewrite it.
+When I give feedback, add it here as a rule, with my reason, so the mistake doesn't happen twice.
+Source: the interview in `WHY-interview.md` (6 Dec 2026), plus feedback from our earlier work. Quoted lines are mine; other
+"Sounds like" lines are drafts in my style for me to correct. Numbers are from vidIQ, 6 Dec 2026,
+and small samples. Treat them as signals, not proof.
+
+**Who it's for.** I make **Beyond the Clicks**: short-form breakdowns of marketing, business growth, AI, technology and commercial
+opportunities for entrepreneurs, small business owners, aspiring owners and marketers, mostly in Uganda and across Africa. I picture
+someone ambitious without the knowledge, tech or budget that big businesses have. The Kampala barber spending half his day on
+WhatsApp. The restaurant owner who can't get people back. The young entrepreneur looking for the next opportunity.
+
+---
+
+## 1. Hooks: earn the attention
+
+**Rule:** Don't introduce the subject. Introduce the reason someone should care about the subject.
+**Why:** My hooks that made people curious held them. "Your ad has 3 seconds" got 843 TikTok views; "Africa isn't one market" got
+27.23% average watched on Instagram. My hooks that announced a topic died: "Accra furniture" got 1.81 s watch time and a 94.1%
+skip rate; "Duplicate GA4 purchases" got 1.75 s of a 39-s video. Unless you sell furniture or know GA4, you've already decided the
+video isn't for you. Nobody owes me their attention simply because I know something they don't.
+**Sounds like:** "Google could be telling you that you've made £10,000 in sales when you've only made £5,000."
+
+**Rule:** Open on a consequence, a mystery or a belief to challenge, never on a lesson.
+**Why:** My winners made people question something they already believed. My flops made people feel they were about to be taught
+something. Money they're losing, or a puzzle that needs resolving, gives them a reason to stay.
+**Sounds like:** "Two businesses could sell exactly the same sofa at exactly the same price, but one could consistently outsell the
+other. And it has nothing to do with advertising."
+
+**Rule:** Write like a storyteller, not a digital marketer.
+**Why:** I've been so focused on delivering the information that I forget to make people care about it first. Some of my videos
+sound too much like marketing lessons: informative, but with no reason to keep watching.
+**Sounds like:** "Now, imagine this. You're cutting someone's hair and your phone won't stop ringing."
+
+## 2. Substance: show how it works
+
+**Rule:** Show the mechanics, not the dream: the tools, how they connect, what it costs, how it makes money, what happens when it breaks.
+**Why:** Most creators in my space tell people to "use AI" or "run ads" and never explain how it actually works. I want to bridge
+the gap between knowing something is possible and knowing how to do it.
+**Sounds like:** "You've already got WhatsApp Business. Connect it to AI, and here's exactly what happens when a customer messages you."
+
+**Rule:** Adapt to African realities: Mobile Money, local trust and buying behaviour, the phone they already own, purchasing power.
+**Why:** Western strategies don't transfer as they are. You can't recommend a payment system without Mobile Money. There's no point
+telling a Ugandan small business to buy expensive software when the smartphone they own can do most of it. And Africa doesn't need
+to copy the West: it has its own innovations.
+**Sounds like:** "You don't need expensive booking software. The phone in your pocket can do this, and it takes Mobile Money."
+
+**Rule:** Treat Africa as 54 markets, with real data. Never "Africa's potential" in the abstract.
+**Why:** I'm tired of Africa talked about as one country, one economy, one consumer, and of content that celebrates potential without
+showing how to capitalise on it. I want to examine commercial models and why they work.
+**Sounds like:** "Africa isn't one market. It's 54 different opportunities."
+
+**Rule:** Diagnose before you prescribe: start with "why didn't they buy?", not "how do we get more customers?"
+**Why:** In one UK e-commerce business, 1,374 checkouts were started and 820 abandoned (59.68%). Why would my first instinct be a
+bigger ad budget when we can't convert the traffic we already have? Paid ads, retention, website, pricing and operations are all
+connected. A business might not need more customers; it might need to stop losing the ones it has.
+**Sounds like:** "Before you spend another shilling on ads, ask what happened to the customers you already paid for."
+
+**Rule:** Find the commercial problem hiding behind the "marketing" problem.
+**Why:** Beanies Coffee sells a £3.25 jar with £3.95 delivery. I could drive thousands of people to that page, but delivery costs
+more than the product. That's not an advertising problem; it's a commercial problem.
+**Sounds like:** "That's not an advertising problem. It's a commercial problem."
+
+**Rule:** Don't reach for the discount first. Remove the barrier.
+**Why:** 10% off a £3.25 jar is 33p, and the customer still pays more for delivery than the coffee. What problem have you actually
+solved? Constant discounting teaches people to abandon for a code, so we're rewarding the behaviour we're trying to prevent. It also
+undermines perceived value. Discounts are fine when there's a reason (Black Friday, seasonal, acquisition, clearance).
+**Sounds like:** "You've just taken 33p off the coffee. They're still paying more for delivery than the product. What have we fixed?"
+
+**Rule:** AI is judged by the business problem it solves, not by how clever it is.
+**Why:** People are obsessed with the technology: "ten AI tools you need". I care about which problem it solves, which inefficiency
+it removes and how it contributes to revenue. One tool solving one real problem beats ten tools.
+**Sounds like:** "I don't care how smart the AI is. I care whether it books the appointment and takes the money."
+
+**Rule:** Sophisticated, not watered down.
+**Why:** African businesses don't need simplified versions of international strategies. They need sophisticated solutions adapted
+to their own commercial environment.
+**Sounds like:** "This is the same system big e-commerce brands use. We're just plugging it into WhatsApp and Mobile Money."
+
+## 3. Credibility
+
+**Rule:** Only say "here's how I did it" when I genuinely built, tested or demonstrated it. Otherwise say "here's how you could" or "watch me build it".
+**Why:** I want people learning from someone who has actually done it, not another creator selling theories. Note: the WhatsApp
+barbershop receptionist is not a finished case study yet.
+**Sounds like:** "Let's build a barbershop an AI receptionist. Watch."
+
+**Rule:** No exaggerated claims or manufactured excitement. Don't invent numbers, results or quotes.
+**Why:** The solution itself should be interesting enough; my delivery brings it to life. Overclaiming kills the trust the whole
+model runs on.
+**Sounds like:** "I'm not even joking: it replies, books the slot and sends the Mobile Money request. That's it."
+
+**Rule:** Use technical terms when they're needed, and always say what they mean.
+**Why:** Jargon is there to explain, never to sound intelligent. My audience shouldn't need to know GA4 to follow me.
+**Sounds like:** "GA4, Google's analytics tool, is basically your shop's till receipt for the website. And it can count twice."
+
+## 4. Voice
+
+**Rule:** Talk like I'm explaining something interesting to a mate, not presenting at a marketing conference.
+**Why:** I don't want my videos to sound like someone reading a LinkedIn article out loud. People should feel entertained and
+accidentally learn something. The personality carries the information, not the other way round.
+**Sounds like:** "Hold on. So you're cutting someone's hair, your phone's ringing, three people want appointments, and someone's
+asking if you take Mobile Money. Mate, when are you actually cutting hair?"
+
+**Rule:** Humour is observational and must reinforce the point. Never a joke for its own sake.
+**Why:** I find the funny side of a serious business situation. A joke that distracts from the point wastes the viewer's attention.
+**Sounds like:** "You're paying Facebook to send you customers, then taking three working days to reply. What exactly are we paying
+Facebook for?"
+
+**Rule:** Reactions, sarcasm, rhetorical questions, deliberate pauses and changes in emphasis carry the energy.
+**Why:** That's what I take from the MR Motion Reels delivery: the reaction can be as entertaining as the information. I copy the
+timing and personality, not his words.
+**Sounds like:** "So you're telling me delivery costs more than the coffee? Make that make sense."
+
+**Rule:** Contemporary British delivery with a real understanding of Ugandan and African business. No forced slang, no American hype.
+**Why:** That's who I am: confident, slightly mischievous, occasionally sarcastic. Knowledgeable without being patronising,
+confident without being arrogant, entertaining without becoming a comedian.
+**Sounds like:** "Come on now. You've got the customers. You just keep losing them at the till."
+
+**Rule:** Never use: game-changer · unlock your potential · in today's digital landscape · let's dive in · hustle harder ·
+revolutionise your business · leverage the power of AI · supercharge your growth · here are five tips to… · in this video, we're
+going to explore… · without further ado · but wait, there's more.
+**Why:** They're predictable, overused and impersonal, and they make content sound scripted, corporate or AI-generated.
+**Sounds like:** (instead of "Let's dive in") "Now, here's the thing…"
+
+**Rule:** My natural phrases, used where they fit and never forced: "Now, here's the thing…" · "But think about it." · "Do you know
+what I mean?" · "And here's where it gets interesting." · "Now, imagine this." · "So you're telling me…" · "Hold on a minute." ·
+"Make that make sense." · "Their words, not mine." · "I'm not even joking." · "And here's the funny part." · "Why on earth would you
+do that?" · "Mate…" · "Come on now."
+**Why:** That's how I actually talk. "Translation?" is for turning corporate nonsense into what it means. "Think about it" is for
+challenging an assumption. "Do you know what I mean?" is natural, but not in every script.
+**Sounds like:** "Emirates? Fly Better. Translation? Luxury."
+
+## 5. Endings and the business model
+
+**Rule:** Give away the knowledge, but monetise the implementation.
+**Why:** I want to make sophisticated business solutions accessible while attracting owners who value my expertise enough to pay
+for professional implementation. The information is free. My expertise and implementation are not.
+**Sounds like:** "You can build this yourself. I'll even give you the setup file. But if you'd rather have me do it for you, get in touch."
+
+**Rule:** The ending is the natural next step, never "follow for more". Match the CTA to the video: automation → comment a keyword
+for the workflow; strategy → template or playbook; opportunity → a real question; brand breakdown → an unexpected conclusion;
+consultancy → invite them to talk about their problem.
+**Why:** A keyword comment costs the viewer almost nothing, and it shows interest in solving a specific problem: a more meaningful
+signal than a like. It also opens the DM, the resource, and maybe a business relationship. I want to earn the engagement, not beg
+for it. (This is still to be tested; there's no conversion data yet.)
+**Sounds like:** "I've put the entire setup together for you. Comment 'SETUP' and I'll send it over, free."
+
+**Rule:** Never promise a resource I can't deliver. A promised workflow must be real, tested and come with instructions.
+**Why:** A two-page PDF repeating the video is rubbish, and it burns the trust the whole model runs on. The video must stand on its
+own; the resource helps people implement it.
+**Sounds like:** "It's the actual workflow, step by step, not a PDF telling you what I just said."
+
+**Rule:** Say upfront when tools cost money, even when my workflow is free.
+**Why:** Third-party software, API usage and payment processing may carry costs. Being honest about that is part of being trusted.
+**Sounds like:** "The setup's free. WhatsApp's API and the Mobile Money fees aren't. Here's roughly what they cost."
+
+**Rule:** Selling is a consequence of the content, never its disguise.
+**Why:** Beyond the Clicks shouldn't be a sales channel disguised as education. By the time someone contacts me, they should already
+know how I think, so I don't spend the first consultation proving I know what I'm doing.
+**Sounds like:** "That's the whole system. Take it. And if you want it done properly for your business, you know where I am."
+
+## 6. Feedback from our work (add new feedback here)
+
+**Rule:** Say "campaigns", never "paid ads".
+**Why:** My feedback on the Uganda Airlines episode. My work is the whole campaign (creative, messaging, testing, retargeting), not
+just buying ad space.
+**Sounds like:** "This is what I'd do if I was running campaigns for…"
+
+**Rule:** Say what I'd test with confidence, not "you could run this".
+**Why:** My feedback on the Uganda Airlines episode: "I don't want you to say you could run this. I want you to say confidently
+that you'd test this creative and this messaging." Hedging sounds like someone who hasn't done it.
+**Sounds like:** "I'd test three creatives against three messages. Nine ads. And I'd let the data pick the winner."
+
+**Rule:** No robotic voice: read in whole flowing sections with natural pauses, never stretched or chopped up. Slow, unhurried, with charm.
+**Why:** My feedback: the stretched and line-by-line voice sounded "super robotic" and messed up my accent. I'm Black British, and
+the delivery should be confident and charming, not a machine reading a list.
+**Sounds like:** (the approved voice: Uganda Airlines v06)
+
+**Rule:** Each brand gets its own colours. Never carry over another episode's palette.
+**Why:** My feedback on the Ryanair episode: it still looked like Uganda Airlines. The look has to feel like the brand we're
+talking about.
+**Sounds like:** (Ryanair = navy field and Ryanair yellow; Uganda Airlines = black, yellow and red)
+
+**Rule:** Keep Reels under 3:00, and trim the words before speeding anything up.
+**Why:** Instagram's limit, and I'd rather lose a repeated line than rush the delivery.
+**Sounds like:** —
+
+**Rule:** I write and approve the script. Draft it as numbered lines, and wait for "Go" before making anything.
+**Why:** It's my voice and my name on it. Numbered lines let me change exactly what I mean.
+**Sounds like:** —
+
+**Rule:** Treat the default format as a guide, not a template.
+**Why:** My feedback: "I didn't mean stick to it fully." Each brand and angle needs its own beats.
+**Sounds like:** —

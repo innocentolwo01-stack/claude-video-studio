@@ -2,6 +2,7 @@
 
 Remotion 4 project that turns a voice-over into a 1080×1920, 30 fps Instagram Reel in the MR Motion style.
 The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skills/mr-motion-reels/`); follow it for every video.
+**Before writing anything for the creator** (scripts, hooks, captions, CTAs, on-screen text, posts), read `WHY.md`. Every line must follow a rule's *Why*; cut or rewrite any line that follows none. Add the creator's feedback to `WHY.md` as a new rule, with their reason.
 **Voice-overs:** use the `my-voice` skill (`.claude/skills/my-voice/`, `scripts/my_voice.py`) for any script that needs the creator's voice.
 **This repo root is the studio.** For a topic-only prompt ("make a reel about X"), follow `AUTOPILOT.md`: it writes the script, makes the voice-over and runs the whole skill hands-off.
 
