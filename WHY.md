@@ -468,6 +468,14 @@ talking about.
 **Why:** My correction on the barbershop script: I target Ugandan viewers. The demo is the proof; the adaptation is what makes it theirs.
 **Sounds like:** "The UK shop might take cards. In Uganda, I'd make Mobile Money an option too."
 
+**Rule:** Use all my voices, and pick the one that suits the topic, for the narration and for the mascot: my reel voice (lively)
+for quick demos, AI and automation; Black British 5.7 (lively) for humour, sarcasm and character beats; Black British 5.3 (punchy)
+for bright, high-energy pieces, or 5.3 (calm) for deeper, reflective breakdowns; my original approved voice for the "What I'd Do If
+I Ran Their Ads" series. Say which voice you picked and why when you send the script.
+**Why:** My answer on 8 Dec 2026, asked which voice should narrate and which the mascot should use: "All of them" and "Whichever one
+suits the topic". The pairing above is Claude's proposal from the test takes; I correct it by ear.
+**Sounds like:** —
+
 **Rule:** Keep Reels under 3:00, and trim the words before speeding anything up.
 **Why:** Instagram's limit, and I'd rather lose a repeated line than rush the delivery.
 **Sounds like:** —

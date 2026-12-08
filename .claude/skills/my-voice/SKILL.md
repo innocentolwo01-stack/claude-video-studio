@@ -12,6 +12,12 @@ The approved voice (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v
 - Read in **whole sections** (2–4 sentences, ≤ ~45 words) per take — single-sentence takes sound robotic.
 - No time-stretch, no pause trimming; 0.35–0.5 s between sections. ~2.3–2.5 words/s, so 60 s ≈ 145 words, 3:00 ≈ 405 words.
 
+## Which voice (creator, 8 Dec 2026: "All of them", "Whichever one suits the topic")
+`--voice` picks it (all are the creator's own or creator-made voices; see `scripts/my_voice.py`):
+`reel` (own reel voice, lively: demos, AI, automation) · `bb57` (Black British 5.7, lively: humour, sarcasm, character) ·
+`bb53` (Black British 5.3, punchy: high energy) · `bb53-calm` (5.3, deeper, reflective) · `me` (approved series voice, the default).
+Choose per topic for the narration and the mascot, and tell the creator which one and why.
+
 ## Steps
 1. If `.venv-tts` or `voices/me.wav` is missing, run `bash scripts/setup.sh`; `voices/me.wav` is
    `ffmpeg -i RAW/real-voice/stop-wasting-your-marketing.mp3 -ac 1 -ar 24000 voices/me.wav`.
