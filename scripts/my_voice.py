@@ -1,12 +1,13 @@
 """Voice any script in the creator's approved voice (Uganda v06 / Ryanair v05) with one command.
 
-usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice me|reel|bb57|bb53|bb53-calm] [--max-words 45] [--gap 0.5]
+usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice bb|bb53|bb53-calm|reel|me]  (default bb = the Black British voice) [--max-words 45] [--gap 0.5]
   script.txt : plain text. Blank lines force a section break; otherwise sentences are grouped into
                flowing sections of up to --max-words words (whole sections read as one take = natural, not robotic).
   name       : output name → RAW/<name>-voice.wav (+ Exports/<name>-voice.mp3), plan in projects/<name>/plan.json.
 Optional files next to the plan (projects/<name>/): say.json (spoken forms, e.g. {"Jinja": "Jin-ja"}), numbers.json.
 
-Voice = voices/me.wav (the creator's own recording), energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51 → 7 → 19.
+Default voice = the Black British voice (creator, 8 Dec 2026): voices/black-british.wav (from RAW/mascot-voice/voice-5.7.mp3, the creator's
+ElevenLabs Voice Design sample), energy 0.65, pace (cfg) 0.45, seeds 51 → 7 → 19. Older voices stay available with --voice.
 Every take is whisper-checked against the text; a bad take is re-rolled automatically (scripts/ads_series/plan_vo.py).
 No time-stretch, no pause trimming. Only ever clone a voice the creator owns (docs/VOICE-AND-PERSONA.md)."""
 import json, os, re, subprocess, sys
@@ -18,12 +19,13 @@ MAXW, GAP = opt('--max-words', 45), opt('--gap', 0.5)
 VOICES = {  # name: (reference, energy, pace). The creator's answer (8 Dec 2026): use all of them, picking the voice that suits the topic.
     'me': ('voices/me.wav', 0.55, 0.2),                    # approved series voice (Uganda v06 / Ryanair v05): slower, with charm
     'reel': ('voices/reel-voice.wav', 0.65, 0.45),         # the creator's own reel voice, lively: quick demos, AI and automation
-    'bb57': ('voices/mascot-voice-5.7.wav', 0.65, 0.45),   # Black British 5.7, lively (cleanest take): humour, sarcasm, character beats
+    'bb': ('voices/black-british.wav', 0.65, 0.45),        # THE DEFAULT (creator, 8 Dec 2026: "We are using the black British voice. That's the default voice.")
+    'bb57': ('voices/mascot-voice-5.7.wav', 0.65, 0.45),   # same voice: Black British 5.7, lively
     'bb53': ('voices/mascot-voice-5.3.wav', 0.8, 0.5),     # Black British 5.3, punchy: bright, high-energy
     'bb53-calm': ('voices/mascot-voice-5.3.wav', 0.5, 0.5),  # Black British 5.3, natural: deeper, reflective breakdowns
 }
 VOICES['mascot-5.7'], VOICES['mascot-5.3'] = VOICES['bb57'], VOICES['bb53']  # old names
-VOICE = opt('--voice', 'me'); REF, EN, PACE = VOICES[VOICE]
+VOICE = opt('--voice', 'bb'); REF, EN, PACE = VOICES[VOICE]
 script_p, name = args[0], args[1]
 for k in ('--max-words', '--gap', '--voice'):
     if k in sys.argv: args.remove(sys.argv[sys.argv.index(k) + 1])

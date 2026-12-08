@@ -7,9 +7,9 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 from chatterbox.tts import ChatterboxTTS
 lines_p, work, seeds = sys.argv[1:4]; os.makedirs(work, exist_ok=True)  # [--energy 0.55 --pace 0.2]
 lines = json.load(open(lines_p))
-EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
-CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
-REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/me.wav'
+EX = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.65
+CFG = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.45
+REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/black-british.wav'
 _sp = os.path.join(os.path.dirname(os.path.abspath(lines_p)), 'say.json'); SAY = json.load(open(_sp)) if os.path.exists(_sp) else {}
 def heard(p):
     p16 = p[:-4] + '.16k.wav'

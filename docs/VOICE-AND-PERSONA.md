@@ -36,6 +36,10 @@ Sharp, warm, a little cheeky. The friend who tells business owners the truth, ma
 The cloned voice's reference is `voices/me.wav` (the user's own recording, 14 s). Only ever clone a voice the user owns or has written
 consent for — never a celebrity, Siri, or another creator's voice.
 
+**Default voice (8 Dec 2026): the Black British voice.** `voices/black-british.wav` (from `RAW/mascot-voice/voice-5.7.mp3`), energy 0.65,
+pace 0.45, the defaults in every voice script. The creator: "We are using the black British voice. That's the default voice." The rows
+above describe the older approved voice (`voices/me.wav`), still available with `--ref voices/me.wav --energy 0.55 --pace 0.2`.
+
 **Reel voice** (6 Dec 2026): `voices/reel-voice.wav`, cut from `RAW/voice-reference/voice-reference-30s.mp3`. The creator confirmed it is
 their own voice ("thats mine... Clone it.") and asked for it to be cloned; it is the bright, quick delivery reference in `WHY.md`.
 The source has a background bed under the voice, so a clean dry recording would make a better reference. Use: `scripts/my_voice.py … --voice reel`.

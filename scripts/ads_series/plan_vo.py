@@ -7,9 +7,9 @@ os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
 from chatterbox.tts import ChatterboxTTS
 
 plan_p, out_wav, work = sys.argv[1:4]
-E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.55
-C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.2
-REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/me.wav'   # voice reference clip
+E = float(sys.argv[sys.argv.index('--energy') + 1]) if '--energy' in sys.argv else 0.65
+C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0.45
+REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/black-british.wav'   # voice reference clip
 os.makedirs(work, exist_ok=True)
 plan = json.load(open(plan_p))
 NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}

@@ -32,6 +32,8 @@ Send the script as numbered lines with `[placeholders]` and wait for "Go". Total
 Campaigns are **digital only** (feed, stories, reels, banners, retargeting). No OOH or print.
 
 ## 2. Voice (natural, never robotic)
+- **Default since 8 Dec 2026: the Black British voice** (`voices/black-british.wav`, energy 0.65, pace 0.45, the script defaults).
+  The notes below on `voices/me.wav` describe the older approved voice used for Uganda v06 / Ryanair v05.
 - **The approved voice** (creator, 21 Nov 2026: "use the voice in uganda-airlines-13-v06 for other videos"): Chatterbox in `.venv-tts`,
   reference `voices/me.wav` (cut from `RAW/real-voice/stop-wasting-your-marketing.mp3`), `--energy 0.55 --pace 0.2` (now the defaults),
   temperature 0.8, seeds 51 → 7 → 19. Read **whole sections (2–4 lines, up to ~45 words) per take**, not single lines: single-line takes

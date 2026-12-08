@@ -10,10 +10,12 @@ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skil
 If `whisper/whisper-cli` or `whisper/models/ggml-small.bin` or `voices/` is missing, run `bash scripts/setup.sh` (idempotent, ~1 min). On macOS, `brew install node ffmpeg python cmake` first if missing. Use `python3` for the scripts.
 
 ## Default voice (every project)
-Every video uses the creator's approved voice (Uganda v06 / Ryanair v05): Chatterbox clone of `voices/me.wav`
-(from `RAW/real-voice/stop-wasting-your-marketing.mp3`), energy 0.55, pace (cfg) 0.2, temperature 0.8, seeds 51 → 7 → 19,
-whole sections per take, no time-stretch, no pause trimming. These are the defaults in `scripts/voice_clone.py` and
-`scripts/ads_series/`; another voice only when the creator asks. Details: `docs/VOICE-AND-PERSONA.md`.
+Every video uses **the Black British voice** (creator, 8 Dec 2026: "We are using the black British voice. That's the default voice."):
+Chatterbox clone of `voices/black-british.wav` (from `RAW/mascot-voice/voice-5.7.mp3`, the creator's own ElevenLabs Voice Design voice),
+energy **0.65**, pace (cfg) **0.45**, temperature 0.8, seeds 51 → 7 → 19, whole sections per take, no time-stretch, no pause trimming.
+These are the defaults in `scripts/voice_clone.py`, `scripts/my_voice.py` and `scripts/ads_series/`. If `voices/black-british.wav` is
+missing: `ffmpeg -i RAW/mascot-voice/voice-5.7.mp3 -ac 1 -ar 24000 voices/black-british.wav`. Other voices (`--voice reel|bb53|me`) only
+when the creator asks. Details: `docs/VOICE-AND-PERSONA.md`.
 
 ## Series default: "What I'd Do If I Ran Their Ads"
 Every episode of the series starts from `docs/ADS-SERIES-FORMAT.md`, the creator-approved default: script structure, natural whole-line

@@ -1,10 +1,10 @@
 """Voice-over in a cloned voice, free and local (Chatterbox TTS, open source, CPU).
 
 Usage (run with the TTS venv, created by scripts/setup.sh):
-  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/me.wav] [--energy 0.55] [--pace 0.2]
+  .venv-tts/bin/python -I scripts/voice_clone.py <script.txt> RAW/<name>.wav [--ref voices/black-british.wav] [--energy 0.65] [--pace 0.45]
 
 --ref     a 10–20 s clean recording of the target voice (you must own it or have consent).
---energy  Chatterbox "exaggeration": 0.55 = the creator's approved voice (default, Uganda v06 / Ryanair v05), 0.7 = livelier, 0.9+ = over the top.
+--energy  Chatterbox "exaggeration": 0.65 = the default Black British voice (creator, 8 Dec 2026); 0.55 = the older approved voice (voices/me.wav, --pace 0.2), 0.7 = livelier, 0.9+ = over the top.
 --pace    Chatterbox "cfg_weight": lower = slower, more deliberate delivery and better comic timing (0.2 default = the approved, slower delivery).
 
 The script is split into sentences and voiced one by one (more stable than one long take),
@@ -18,9 +18,9 @@ import sys
 ap = argparse.ArgumentParser()
 ap.add_argument('script')
 ap.add_argument('out')
-ap.add_argument('--ref', default='voices/me.wav')
-ap.add_argument('--energy', type=float, default=0.55)
-ap.add_argument('--pace', type=float, default=0.2)
+ap.add_argument('--ref', default='voices/black-british.wav')
+ap.add_argument('--energy', type=float, default=0.65)
+ap.add_argument('--pace', type=float, default=0.45)
 ap.add_argument('--seed', type=int, default=7)
 ap.add_argument('--gap', type=float, default=0.18, help='seconds of silence between sentences (longer = slower, calmer pace)')
 a = ap.parse_args()
