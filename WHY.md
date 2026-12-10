@@ -472,7 +472,8 @@ talking about.
 voice, 5.3, the older approved voice) only when I ask for it.
 **Why:** My correction on 8 Dec 2026, after the barbershop voice-over came back in the reel voice: "Noooo. We are using the black
 British voice. That's the default voice. Remember. Save that." It replaces my earlier "all of them / whichever suits the topic"
-answer. Don't switch voices by topic on your own.
+answer. Don't switch voices by topic on your own. On 10 Dec 2026, after the barbershop voice-over: "Keep that voice. I love that
+voice… save it as the main voice." That take (`Exports/barbershop-ai-receptionist-voice.mp3`) is the reference sound.
 **Sounds like:** —
 
 **Rule:** Keep Reels under 3:00, and trim the words before speeding anything up.

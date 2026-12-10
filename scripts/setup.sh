@@ -52,4 +52,7 @@ echo "== free voice (Piper, last-resort fallback)"
 mkdir -p voices
 [ -s voices/en_US-ryan-high.onnx ] || "$PY" -m piper.download_voices --download-dir voices en_US-ryan-high
 
+echo "== the main voice (Black British, the creator's Voice Design voice)"
+[ -s voices/black-british.wav ] || ffmpeg -loglevel error -y -i RAW/mascot-voice/voice-5.7.mp3 -ac 1 -ar 24000 voices/black-british.wav
+
 echo "Setup done."
