@@ -12,6 +12,13 @@ C = float(sys.argv[sys.argv.index('--pace') + 1]) if '--pace' in sys.argv else 0
 REF = sys.argv[sys.argv.index('--ref') + 1] if '--ref' in sys.argv else 'voices/black-british.wav'   # voice reference clip
 os.makedirs(work, exist_ok=True)
 plan = json.load(open(plan_p))
+# Same voice, same personality; the delivery follows what is being said (creator, 10 Dec 2026). A plan line may carry a mood as its
+# third item, e.g. ["And here's my favourite part.", 0.4, "excited"]: it nudges the energy around the main voice's 0.65.
+MOODS = {'calm': -0.12, 'deadpan': -0.15, 'tense': -0.05, 'curious': 0.0, 'warm': 0.05, 'proud': 0.08, 'cheeky': 0.1,
+         'excited': 0.15, 'punchy': 0.15}
+def mood_of(item):
+    m = item[2] if len(item) > 2 and isinstance(item[2], str) and not item[2].startswith('reuse:') else None
+    return m if m in MOODS else None
 NUM = {'2001': 'two thousand and one', '18': 'eighteen', '2019': 'twenty nineteen', '18': 'eighteen', '1': 'one', '2': 'two'}
 # spoken forms of numbers whisper prints as digits: put {"1985": "nineteen eighty five"} in numbers.json next to plan.json
 _np = os.path.join(os.path.dirname(os.path.abspath(plan_p)), 'numbers.json')
@@ -50,7 +57,8 @@ for i, item in enumerate(plan):
     SEEDS = [int(x) for x in sys.argv[sys.argv.index("--seeds") + 1].split(",")] if "--seeds" in sys.argv else (51, 7, 19)
     for seed in SEEDS:
         torch.manual_seed(seed)
-        wav = model.generate(say, audio_prompt_path=REF, exaggeration=E, cfg_weight=C)
+        m_ = mood_of(item); E_i = min(1.0, max(0.25, E + MOODS.get(m_, 0.0)))
+        wav = model.generate(say, audio_prompt_path=REF, exaggeration=E_i, cfg_weight=C)
         p = f'{work}/p{i:02d}_{seed}.wav'; ta.save(p, wav, sr)
         y = wav.squeeze().numpy(); yt, _ = librosa.effects.trim(y, top_db=40); dur = len(yt) / sr
         h = heard(p)

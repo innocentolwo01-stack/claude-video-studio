@@ -14,6 +14,10 @@ description: Voice any script in the creator's MAIN voice, the Black British voi
 - **The reference sound:** `Exports/barbershop-ai-receptionist-voice.mp3` (86.6 s), the take the creator loved. New voice-overs should sound like it.
 - Read in **whole sections** (2–4 sentences, ≤ ~45 words) per take; single-sentence takes sound robotic. No time-stretch, no pause trimming;
   0.35–0.5 s between sections. About 2.7 words/s, so 60 s ≈ 160 words, 3:00 ≈ 470 words.
+- **Same energy and personality, delivery follows the words** (creator, 10 Dec 2026: "I need that same energy and personality, but
+  obviously it changes depending on what is being said"). Start each paragraph of `script.txt` with its mood: `[curious]`, `[proud]`,
+  `[excited]`, `[cheeky]`, `[deadpan]`, `[warm]`, `[tense]`, `[calm]`. The mood nudges the energy around 0.65 for that paragraph
+  (excited +0.15 … deadpan −0.15); no tag = the main voice as it is. Split a paragraph where the mood turns (a setup, then the punchline).
 - Never switch to another voice on your own. Others exist only for when the creator asks: `--voice reel` (their reel clip), `bb53`,
   `bb53-calm`, `me` (the older approved voice from Uganda v06 / Ryanair v05).
 - Known misreads in this voice: put spoken forms in `projects/<name>/say.json`, e.g. `{"OpenAI": "Open A.I.", "n8n": "n eight n",

@@ -18,12 +18,14 @@ def heard(p):
     return ' '.join(r.stdout.split())
 torch.set_num_threads(os.cpu_count() or 4)
 model = ChatterboxTTS.from_pretrained(device='cpu')
-for i, (text, _) in enumerate(lines):
+MOODS = {'calm': -0.12, 'deadpan': -0.15, 'tense': -0.05, 'curious': 0.0, 'warm': 0.05, 'proud': 0.08, 'cheeky': 0.1, 'excited': 0.15, 'punchy': 0.15}
+for i, item in enumerate(lines):
+    text = item[0]; EX_i = min(1.0, max(0.25, EX + MOODS.get(item[2] if len(item) > 2 else '', 0.0)))
     for seed in [int(s) for s in seeds.split(',')]:
         torch.manual_seed(seed)
         say = text
         for k_, v_ in SAY.items(): say = say.replace(k_, v_)
-        wav = model.generate(say, audio_prompt_path=REF, exaggeration=EX, cfg_weight=CFG)
+        wav = model.generate(say, audio_prompt_path=REF, exaggeration=EX_i, cfg_weight=CFG)
         p = f'{work}/b{i}_{seed}.wav'; ta.save(p, wav, model.sr)
         yt, _ = librosa.effects.trim(wav.squeeze().numpy(), top_db=40)
         print(json.dumps({'i': i, 'seed': seed, 'dur': round(len(yt) / model.sr, 2), 'heard': heard(p)}), flush=True)

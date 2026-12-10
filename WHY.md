@@ -476,6 +476,14 @@ answer. Don't switch voices by topic on your own. On 10 Dec 2026, after the barb
 voice… save it as the main voice." That take (`Exports/barbershop-ai-receptionist-voice.mp3`) is the reference sound.
 **Sounds like:** —
 
+**Rule:** Every voice-over keeps the barbershop take's energy and personality (`Exports/barbershop-ai-receptionist-voice.mp3`):
+the same voice and the same character every time, but the delivery follows what's being said. Curious on a question, proud on "here's
+what I did", grinning on the best bit, deadpan on the punchline, warm on the call to action. Mark each paragraph's mood in the script
+(`[curious]`, `[proud]`, `[excited]`, `[deadpan]`, `[warm]`, `[tense]`, `[cheeky]`, `[calm]`) so the read changes with the words.
+**Why:** My words on 10 Dec 2026: "the voice that I loved, I need that same energy and personality, but obviously it changes depending
+on what is being said." One flat energy for a whole script sounds like reading, not talking to a mate.
+**Sounds like:** "[cheeky] And the barber? [deadpan] Still cutting hair."
+
 **Rule:** Keep Reels under 3:00, and trim the words before speeding anything up.
 **Why:** Instagram's limit, and I'd rather lose a repeated line than rush the delivery.
 **Sounds like:** —

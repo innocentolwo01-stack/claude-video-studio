@@ -1,7 +1,8 @@
 """Voice any script in the creator's approved voice (Uganda v06 / Ryanair v05) with one command.
 
 usage: .venv-tts/bin/python -I scripts/my_voice.py <script.txt> <name> [--voice bb|bb53|bb53-calm|reel|me]  (default bb = the Black British voice) [--max-words 45] [--gap 0.5]
-  script.txt : plain text. Blank lines force a section break; otherwise sentences are grouped into
+  script.txt : plain text. Start a paragraph with [mood] to colour its delivery (calm, deadpan, tense, curious, warm, proud,
+               cheeky, excited, punchy): same voice, the energy follows what's being said. Blank lines force a section break; otherwise sentences are grouped into
                flowing sections of up to --max-words words (whole sections read as one take = natural, not robotic).
   name       : output name → RAW/<name>-voice.wav (+ Exports/<name>-voice.mp3), plan in projects/<name>/plan.json.
 Optional files next to the plan (projects/<name>/): say.json (spoken forms, e.g. {"Jinja": "Jin-ja"}), numbers.json.
@@ -32,7 +33,11 @@ for k in ('--max-words', '--gap', '--voice'):
 
 text = open(script_p, encoding='utf-8').read().strip()
 sections = []
+moods = []
 for block in re.split(r'\n\s*\n', text):
+    mm = re.match(r'\s*\[(\w+)\]\s*', block); mood = mm.group(1).lower() if mm else None
+    if mm: block = block[mm.end():]
+    n0 = len(sections)
     sents = re.findall(r'[^.!?…]+[.!?…]+["”’)]*|\S[^.!?…]*$', ' '.join(block.split()))
     cur = []
     for s in (x.strip() for x in sents if x.strip()):
@@ -40,7 +45,8 @@ for block in re.split(r'\n\s*\n', text):
             sections.append(' '.join(cur)); cur = []
         cur.append(s)
     if cur: sections.append(' '.join(cur))
-plan = [[s, GAP] for s in sections]; plan[-1][1] = 0.0
+    moods += [mood] * (len(sections) - n0)
+plan = [[s, GAP] + ([m] if m else []) for s, m in zip(sections, moods)]; plan[-1][1] = 0.0
 os.makedirs(f'projects/{name}', exist_ok=True)
 json.dump(plan, open(f'projects/{name}/plan.json', 'w'), indent=1, ensure_ascii=False)
 print(f'{len(plan)} sections, {sum(len(s.split()) for s in sections)} words')
