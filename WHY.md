@@ -516,6 +516,11 @@ the best flying experience." Then judge the brand's own line by the same test ("
 value proposition."). A takedown part is cheeky and sarcastic; the follow-up part tells the brand exactly what to change.
 **Why:** My feedback on the two-part Uganda Airlines reel (11 Dec 2026): the slogan alone doesn't show the commercial point, the
 promise behind it does. Part 1 should entertain with attitude; Part 2 earns it by being prescriptive.
+
+**Rule:** Tell the "what I'd change" part as a story, never as a numbered list ("One… Two… Three… Four…"). Follow one real kind of
+customer through the problem and the fix, and let each change happen to them.
+**Why:** My feedback on v02 of the Uganda Airlines rebuild (11 Dec 2026): "I don't like the numbering… Tell it as a story." A
+checklist reads like a marketing lesson; a person on a journey makes people care.
 **Sounds like:** "Qatar? Going Places Together. They're selling you the whole world."
 
 **Rule:** Lead the hook with what I've demonstrated, not a "what if" that sounds like an AI product ad. Only once the work is genuinely
