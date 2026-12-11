@@ -473,7 +473,9 @@ voice, 5.3, the older approved voice) only when I ask for it.
 **Why:** My correction on 8 Dec 2026, after the barbershop voice-over came back in the reel voice: "Noooo. We are using the black
 British voice. That's the default voice. Remember. Save that." It replaces my earlier "all of them / whichever suits the topic"
 answer. Don't switch voices by topic on your own. On 10 Dec 2026, after the barbershop voice-over: "Keep that voice. I love that
-voice… save it as the main voice." That take (`Exports/barbershop-ai-receptionist-voice.mp3`) is the reference sound.
+voice… save it as the main voice." That take (`Exports/barbershop-ai-receptionist-voice.mp3`) is the reference sound. On 11 Dec 2026,
+after watching the finished barbershop reel: "I want this voice to be used as the default voice. for every reel from now on." That
+applies on every machine (this studio and the Mac studio, Chatterbox and Voicebox).
 **Sounds like:** —
 
 **Rule:** Only the exact voice counts. Never stand in a lookalike: no newly designed ElevenLabs voice, no "close match", no other
