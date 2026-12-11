@@ -295,7 +295,7 @@ const S_BUILD = () => {
         })}
       </svg>
       {t >= 15.0 && t < 16.8 && (
-        <div style={{position: 'absolute', left: 540, top: 1000, transform: 'translateX(-50%)', font: `400 104px ${SERIF}`, fontStyle: 'italic', color: C.ink, whiteSpace: 'nowrap', ...enter(t, 15.02, 0.3)}}>here's what I did</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1000, textAlign: 'center', font: `400 104px ${SERIF}`, fontStyle: 'italic', color: C.ink, whiteSpace: 'nowrap', ...enter(t, 15.02, 0.3)}}>here's what I did</div>
       )}
       {hubS > 0 && (
         <div style={{position: 'absolute', left: HUB[0] - 120, top: HUB[1] - 120, width: 240, height: 240, borderRadius: '50%', background: 'white', border: `3px solid ${C.blue}`, transform: `scale(${hubS})`,
