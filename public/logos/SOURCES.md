@@ -21,3 +21,5 @@
 | n8n | n8n.svg | https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/n8n.svg (Simple Icons, CC0; filled brand pink #EA4B71) | 2026-12-11 |
 | Google Calendar | google-calendar.svg | https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_(2020).svg (Wikimedia Commons, official full-colour 2020 icon) | 2026-12-11 |
 | Ethiopian Airlines | ethiopian-airlines.svg | https://commons.wikimedia.org/wiki/File:Ethiopian_Airlines_Logo.svg (Wikimedia Commons, official full-colour logo; used to identify the brand in commentary) | 2026-12-11 |
+| Britain's Got Talent | britains-got-talent.png | https://en.wikipedia.org/wiki/File:Britain%27s_Got_Talent_logo.png (English Wikipedia, non-free logo, 297×115; used to identify the show in commentary) | 2026-12-11 |
+| FC Barcelona | fc-barcelona.svg | https://en.wikipedia.org/wiki/File:FC_Barcelona_(crest).svg (English Wikipedia, official crest; used to identify the club in commentary) | 2026-12-11 |
