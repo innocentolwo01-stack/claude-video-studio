@@ -1,16 +1,15 @@
-# btc-uganda-airlines-rebuild — Part 2 of 2 (pillar: What I'd do differently) · v02
+# btc-uganda-airlines-rebuild — Part 2 of 2 (pillar: What I'd do differently) · v03, told as a story
 
-Voice: ElevenLabs "Innocent British" (eleven_v4), take A of flow qZZEhPt4xmpKhqJkUs5c, two sentences cut, pauses over 0.25 s trimmed to 0.18 s → 44.1 s (+1.1 s hold).
-Tone: prescriptive, four numbered changes, with one cheeky beat (the Emirates fight). The GDP joke was replaced by the verified $6.6 bn profit.
+Creator on v02: "I don't like the numbering… Tell it as a story." So every change happens to one traveller, Daniel (a persona, labelled).
+Voice: ElevenLabs "Innocent British" (eleven_v4), take B of flow k0ZPWbQcMoLXj0ml79xj, pauses over 0.3 s trimmed to 0.22 s → 43.9 s (+1.1 s hold).
 
 | s | said | on screen |
 |---|---|---|
-| 0–2.4 | here's what I'd change | UA plan card, typed line, four numbered empty slots |
-| 2.4–14.2 | never out-luxury / out-market Emirates… $6.6 bn profit. PROFIT! The Crane is not winning that fight. And you don't need to. | giant Emirates card vs small Crane card, struck tags, $6.6 BN counter, PROFIT! stamp, Crane slides off, comes back: "You don't need to." |
-| 14.2–18.1 | 1 · stop selling national pride. Every airline has a flag | CHANGE 1/4, "National pride" typed and struck, four real flags with each airline's logo, "Not a reason to book" |
-| 18.1–23.6 | 2 · sell what nobody else on the route can. Nonstop. Less travelling. More living. | dark: CHANGE 2/4, typed line, red Nonstop pill, Less travelling. / More living. |
-| 23.6–31.1 | 3 · stop talking to everyone… home / time / Uganda | CHANGE 3/4, "Everyone" struck, three audience photo cards with WANTS chips |
-| 31.1–34.5 | 4 · give London its own campaign. Straight Home. | CHANGE 4/4, red Straight Home campaign card (CONCEPT) |
-| 34.5–39.5 | picture the ad: mum in Kampala… son stuck at a connecting airport | AI dinner illustration with clock, "Mum's waiting", "His seat. Still empty.", departures board ENTEBBE DELAYED, text to Mum |
-| 39.5–41.9 | Skip the stopover. Not the moments that matter. | concept ad builds |
-| 41.9–end | share this with someone at Uganda Airlines | share sheet, Send → Sent |
+| 0–11.2 | never out-luxury / out-market Emirates… $6.6 bn profit… the Crane is not winning that fight | giant Emirates card, struck tags, $6.6 BN counter, PROFIT! stamp, Crane slides off |
+| 11.2–12.6 | And it doesn't need to. | Crane comes back: "It doesn't need to." |
+| 12.6–18.5 | your best story isn't a flag. It's Daniel. London… Kampala | "The story they tell": flag, "A flag." struck → card flips: "The story to tell: Daniel" (persona), LIVES IN London, MUM'S IN Kampala |
+| 18.5–28.5 | every Christmas, the long way, change in Dubai, sandwich… what he doesn't know: nonstop, yours | map: DEC 25 calendar, grey route via Dubai with plane, £££ sandwich, "What he doesn't know…", red nonstop draws, NONSTOP pill, UA tail at Kampala |
+| 28.5–33.1 | show him his mum, setting the table… stuck at a connecting airport | AI dinner illustration with clock, "Mum's waiting", "His seat. Still empty.", ENTEBBE DELAYED board, text to Mum |
+| 33.1–38.1 | the other way: Straight Home. Skip the stopover. Not the moments that matter. | THE OTHER WAY: concept ad, "Straight Home." then typed lines |
+| 38.1–41.4 | the business traveller's story, and the tourist's | ONE STORY PER TRAVELLER: Daniel (Home), business traveller (Time), tourist (Uganda) |
+| 41.4–end | share this with someone at Uganda Airlines | share sheet, Send → Sent |
