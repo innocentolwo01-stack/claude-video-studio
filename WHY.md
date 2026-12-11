@@ -476,6 +476,12 @@ answer. Don't switch voices by topic on your own. On 10 Dec 2026, after the barb
 voice… save it as the main voice." That take (`Exports/barbershop-ai-receptionist-voice.mp3`) is the reference sound.
 **Sounds like:** —
 
+**Rule:** Only the exact voice counts. Never stand in a lookalike: no newly designed ElevenLabs voice, no "close match", no other
+clone that sounds similar. The voice is `voice-5.7.mp3` itself (cloned with Chatterbox, or an Instant Voice Clone of that file).
+**Why:** On 11 Dec 2026 I asked for the voice in ElevenLabs; three newly designed "close match" previews came back and my answer was
+"nooo.... they are not the one". Nearly the same voice is a different voice.
+**Sounds like:** —
+
 **Rule:** Every voice-over keeps the barbershop take's energy and personality (`Exports/barbershop-ai-receptionist-voice.mp3`):
 the same voice and the same character every time, but the delivery follows what's being said. Curious on a question, proud on "here's
 what I did", grinning on the best bit, deadpan on the punchline, warm on the call to action. Mark each paragraph's mood in the script
