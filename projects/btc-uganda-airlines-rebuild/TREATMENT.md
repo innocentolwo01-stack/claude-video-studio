@@ -1,16 +1,16 @@
-# btc-uganda-airlines-rebuild — Part 2 of 2 (pillar: What I'd do differently)
+# btc-uganda-airlines-rebuild — Part 2 of 2 (pillar: What I'd do differently) · v02
 
-Voice: ElevenLabs "Innocent British" (eleven_v4), take A of flow DcC5Du58u1DbNeP2oDMz, pauses over 0.35 s trimmed → 37.2 s (+1.8 s hold).
-Script changes: "position the airline around" → "sell"; audiences as "Ugandans abroad, business travellers and tourists";
-the advert line rewritten with the creator's phrase "Now, imagine this."
+Voice: ElevenLabs "Innocent British" (eleven_v4), take A of flow qZZEhPt4xmpKhqJkUs5c, two sentences cut, pauses over 0.25 s trimmed to 0.18 s → 44.1 s (+1.1 s hold).
+Tone: prescriptive, four numbered changes, with one cheeky beat (the Emirates fight). The GDP joke was replaced by the verified $6.6 bn profit.
 
 | s | said | on screen |
 |---|---|---|
-| 0–8.7 | stop making national pride the main selling point… patriotism isn't a competitive advantage | "Marketing, if I ran it" plan card: flag + "National pride" typed then struck; NOT AN ADVANTAGE stamp |
-| 8.7–12.4 | convenience, connection, getting home | three pillar cards with icons pop on each word |
-| 12.4–15.6 | Less travelling. More living. | dark chapter: big type, gold "More living." |
-| 15.6–22.1 | three audiences, different reasons | three photo cards slide in, REASON TO BOOK chips (Home / Time / Adventure) |
-| 22.1–24.3 | My London campaign? Straight Home. | red campaign card, "Straight Home.", one-stroke LGW→EBB line, 0 STOPS, CONCEPT tag |
-| 24.3–30.4 | imagine this… mum in Kampala… son stuck at a connecting airport | Kampala dinner table (empty chair, clock running) over a departures board, ENTEBBE DELAYED blinking, his text to Mum |
-| 30.4–35.2 | Skip the stopover. Not the moments that matter. That's what I'd sell. | the concept ad builds (headline typed, UA logo, Straight Home); stamp |
-| 35.2–end | Share this with someone at Uganda Airlines | share sheet: "Someone at Uganda Airlines" picked, Send → Sent |
+| 0–2.4 | here's what I'd change | UA plan card, typed line, four numbered empty slots |
+| 2.4–14.2 | never out-luxury / out-market Emirates… $6.6 bn profit. PROFIT! The Crane is not winning that fight. And you don't need to. | giant Emirates card vs small Crane card, struck tags, $6.6 BN counter, PROFIT! stamp, Crane slides off, comes back: "You don't need to." |
+| 14.2–18.1 | 1 · stop selling national pride. Every airline has a flag | CHANGE 1/4, "National pride" typed and struck, four real flags with each airline's logo, "Not a reason to book" |
+| 18.1–23.6 | 2 · sell what nobody else on the route can. Nonstop. Less travelling. More living. | dark: CHANGE 2/4, typed line, red Nonstop pill, Less travelling. / More living. |
+| 23.6–31.1 | 3 · stop talking to everyone… home / time / Uganda | CHANGE 3/4, "Everyone" struck, three audience photo cards with WANTS chips |
+| 31.1–34.5 | 4 · give London its own campaign. Straight Home. | CHANGE 4/4, red Straight Home campaign card (CONCEPT) |
+| 34.5–39.5 | picture the ad: mum in Kampala… son stuck at a connecting airport | AI dinner illustration with clock, "Mum's waiting", "His seat. Still empty.", departures board ENTEBBE DELAYED, text to Mum |
+| 39.5–41.9 | Skip the stopover. Not the moments that matter. | concept ad builds |
+| 41.9–end | share this with someone at Uganda Airlines | share sheet, Send → Sent |

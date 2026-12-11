@@ -7,10 +7,15 @@
 - Taglines: Emirates "Fly Better", Qatar Airways "Going Places Together" (as in uganda-airlines-13), Ethiopian "The New Spirit of Africa"
   (Ethiopian corporate site, Wikipedia). Uganda Airlines "Fly the Crane to the Pearl of Africa" is printed under their logo.
 - The 1-stop routes on the map (via Dubai, Doha, Addis Ababa) illustrate connecting options through the rivals' hubs; no fares or times are claimed.
-- "Translation" chips and "national pride" are my reading of the lines, not the airlines' words.
+- "Selling you…" chips and "national pride" are my reading of the lines, not the airlines' words.
+- Emirates profit US$6.6 bn (AED 24.4 bn, record), Emirates Group annual results 2025-26 (Emirates media centre; WAM). Checked 11 Dec 2026.
+- The "£££" airport sandwich is a joke about airport prices; no price or airport is claimed.
 
 ## Images
-- Flag of Uganda: Wikimedia Commons, File:Flag_of_Uganda.svg (public domain) → `public/projects/btc-uganda-airlines-takedown/img/flag-uganda.svg`.
+- Flags of Uganda, the United Arab Emirates, Qatar and Ethiopia: Wikimedia Commons, File:Flag_of_Uganda.svg, File:Flag_of_the_United_Arab_Emirates.svg,
+  File:Flag_of_Qatar.svg, File:Flag_of_Ethiopia.svg (public domain) → `public/projects/btc-uganda-airlines-takedown/img/flag-*.svg`.
+- Emirates A380 shower: Travelarz, CC BY-SA 3.0, Commons File:Emirates A380 Shower SPA ITB2014.jpg (`public/projects/uganda-airlines-11/cabins/CREDITS.md`). Credited on screen.
+- Postcard photo, Murchison Falls: NANTUMBWEJ, CC BY-SA 4.0, Commons File:Murchison Falls, Uganda 01.jpg (`public/projects/uganda-airlines-10/hero/CREDITS.md`). Credited on screen.
 - Rolex, Gatwick aircraft: `projects/uganda-airlines-01/SOURCES.md`. Gorilla: `public/projects/uganda-airlines-10/hero/CREDITS.md`.
 - Dinner table (`ai-home-dinner.png`): AI-generated (Higgsfield, GPT Image 2.6), labelled on screen. Not real people or a real place.
 - "Straight Home" and its ad are my concept, labelled CONCEPT · NOT A REAL AD. The departures board and text message are illustrations.
