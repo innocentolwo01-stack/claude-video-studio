@@ -20,3 +20,4 @@
 | WhatsApp | whatsapp.svg | https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/whatsapp.svg (Simple Icons, CC0; filled brand green #25D366; shown for "WhatsApp Business") | 2026-12-11 |
 | n8n | n8n.svg | https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/n8n.svg (Simple Icons, CC0; filled brand pink #EA4B71) | 2026-12-11 |
 | Google Calendar | google-calendar.svg | https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_(2020).svg (Wikimedia Commons, official full-colour 2020 icon) | 2026-12-11 |
+| Ethiopian Airlines | ethiopian-airlines.svg | https://commons.wikimedia.org/wiki/File:Ethiopian_Airlines_Logo.svg (Wikimedia Commons, official full-colour logo; used to identify the brand in commentary) | 2026-12-11 |
