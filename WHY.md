@@ -468,7 +468,7 @@ talking about.
 **Why:** My correction on the barbershop script: I target Ugandan viewers. The demo is the proof; the adaptation is what makes it theirs.
 **Sounds like:** "The UK shop might take cards. In Uganda, I'd make Mobile Money an option too."
 
-**Rule:** The Black British voice is the default voice for every video, narration and mascot alike. Use another voice (my reel
+**Rule (superseded 11 Dec 2026 by ElevenLabs "Innocent British", see below; this Chatterbox clone is now the fallback):** The Black British voice is the default voice for every video, narration and mascot alike. Use another voice (my reel
 voice, 5.3, the older approved voice) only when I ask for it.
 **Why:** My correction on 8 Dec 2026, after the barbershop voice-over came back in the reel voice: "Noooo. We are using the black
 British voice. That's the default voice. Remember. Save that." It replaces my earlier "all of them / whichever suits the topic"
@@ -477,6 +477,12 @@ voice… save it as the main voice." That take (`Exports/barbershop-ai-reception
 after watching the finished barbershop reel: "I want this voice to be used as the default voice. for every reel from now on." That
 applies on every machine (this studio and the Mac studio, Chatterbox and Voicebox).
 **Sounds like:** —
+
+**Rule:** The default voice for every reel is my ElevenLabs voice "Innocent British" (`RUeXZaWWPAA3AAk1GiiL`, eleven_v4), directed
+with mood tags where the delivery turns. Chatterbox is only the fallback.
+**Why:** On 11 Dec 2026 I compared the same barbershop lines: "B2 has more personality.. Chatterbox one is almost a bit of a
+flatline". The personality I fell in love with has to be in every take; a flat read loses the viewer.
+**Sounds like:** take B2 of the barbershop opening (ElevenLabs flow `9Ew7mCPsN7BtN9SFmATV`).
 
 **Rule:** Only the exact voice counts. Never stand in a lookalike: no newly designed ElevenLabs voice, no "close match", no other
 clone that sounds similar. The voice is `voice-5.7.mp3` itself (cloned with Chatterbox, or an Instant Voice Clone of that file).

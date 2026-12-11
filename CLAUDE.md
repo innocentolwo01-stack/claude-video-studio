@@ -10,12 +10,15 @@ The workflow lives in the `mr-motion-reels` skill (in this repo at `.claude/skil
 If `whisper/whisper-cli` or `whisper/models/ggml-small.bin` or `voices/` is missing, run `bash scripts/setup.sh` (idempotent, ~1 min). On macOS, `brew install node ffmpeg python cmake` first if missing. Use `python3` for the scripts.
 
 ## Default voice (every project)
-Every video uses **the Black British voice** (creator, 8 Dec 2026: "We are using the black British voice. That's the default voice."):
-Chatterbox clone of `voices/black-british.wav` (from `RAW/mascot-voice/voice-5.7.mp3`, the creator's own ElevenLabs Voice Design voice),
-energy **0.65**, pace (cfg) **0.45**, temperature 0.8, seeds 51 → 7 → 19, whole sections per take, no time-stretch, no pause trimming.
-These are the defaults in `scripts/voice_clone.py`, `scripts/my_voice.py` and `scripts/ads_series/`. If `voices/black-british.wav` is
-missing: `ffmpeg -i RAW/mascot-voice/voice-5.7.mp3 -ac 1 -ar 24000 voices/black-british.wav`. Other voices (`--voice reel|bb53|me`) only
-when the creator asks. Details: `docs/VOICE-AND-PERSONA.md`.
+Every video uses **ElevenLabs "Innocent British"**, voice_id `RUeXZaWWPAA3AAk1GiiL`, model **`eleven_v4`** (creator, 11 Dec 2026, after
+an A/B with the Chatterbox take: "B2 has more personality.. Chatterbox one is almost a bit of a flatline"). Generate with the ElevenLabs
+connector (`creative_generate_speech`), one paragraph or the whole script per call, with inline mood tags (`[proud]`, `[curious]`,
+`[cheeky]`, `[excited]`, `[deadpan]`, `[warm]`, `[calm]`) where the delivery turns; 2 takes, pick the livelier one that whisper checks
+clean. Download the take from `elevenlabsusercontent.com` (allowed in the "claude-video-studio-elevenlabs" environment) to
+`RAW/<name>.mp3`, then `prep.py` as usual. Reference take: B2 of flow `9Ew7mCPsN7BtN9SFmATV` (barbershop opening).
+Fallback only when ElevenLabs is unavailable (no credits / offline): the Chatterbox Black British clone (`voices/black-british.wav`,
+energy 0.65, pace 0.45, the defaults in `scripts/voice_clone.py`, `scripts/my_voice.py` and `scripts/ads_series/`), and say so.
+Other voices only when the creator asks. Details: `docs/VOICE-AND-PERSONA.md`.
 
 ## Series default: "What I'd Do If I Ran Their Ads"
 Every episode of the series starts from `docs/ADS-SERIES-FORMAT.md`, the creator-approved default: script structure, natural whole-line

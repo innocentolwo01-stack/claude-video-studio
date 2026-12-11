@@ -3,7 +3,17 @@ name: my-voice
 description: Voice any script in the creator's MAIN voice, the Black British voice (their own Voice Design voice, cloned locally) — free, local, nothing uploaded. Use whenever a video, reel, ad or project needs a voice-over, when the user says "use my voice", "voice this script", "make the voice-over", or when another project is stuck waiting on a voice (Voicebox, ElevenLabs, Higgsfield, recording). Not for other people's voices.
 ---
 
-# My voice: the MAIN voice is the Black British voice
+# My voice: the MAIN voice is ElevenLabs "Innocent British"
+
+**Since 11 Dec 2026 the default for every reel is ElevenLabs "Innocent British"** (voice_id `RUeXZaWWPAA3AAk1GiiL`, model `eleven_v4`).
+The creator compared it with the Chatterbox take below: "B2 has more personality.. Chatterbox one is almost a bit of a flatline".
+- Generate with the ElevenLabs connector (`creative_generate_speech`, 2 takes), mood tags inline where the delivery turns
+  (`[proud]`, `[curious]`, `[cheeky]`, `[excited]`, `[deadpan]`, `[warm]`, `[calm]`). Pick the livelier take that whisper checks clean.
+- Download from `elevenlabsusercontent.com` (allowed in the "claude-video-studio-elevenlabs" environment) to `RAW/<name>.mp3`.
+- Reference: take B2 of flow `9Ew7mCPsN7BtN9SFmATV` (barbershop opening).
+- Use the Chatterbox clone below only as the fallback (no credits, offline), and tell the creator when you do.
+
+## Fallback: the Chatterbox Black British clone
 
 **The main voice for every video, from now on** (creator, 8 Dec 2026: "We are using the black British voice. That's the default voice.";
 10 Dec 2026, after hearing the barbershop voice-over: "Keep that voice. I love that voice… save it as the main voice"):

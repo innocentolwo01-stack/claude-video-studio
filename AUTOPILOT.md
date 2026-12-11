@@ -11,7 +11,7 @@ adds the steps before it (script + voice) and the defaults that let it run hands
 | Brand | the active one (`python -I scripts/use_brand.py` lists them). If the prompt names a brand that doesn't exist, create it with `--new --accent '#hex'` (ask for the hex only if not given and not inferable). |
 | Length | 35–45 s of speech (≈ 95–120 words) |
 | Language | English (`--lang en`) |
-| Voice | **the Black British voice** (the default since 8 Dec 2026): `scripts/voice_clone.py` defaults = ref `voices/black-british.wav`, energy 0.65, pace 0.45; read in whole sections, no stretch, no pause trimming — see `docs/VOICE-AND-PERSONA.md` |
+| Voice | **ElevenLabs "Innocent British"** (`RUeXZaWWPAA3AAk1GiiL`, eleven_v4, mood tags; default since 11 Dec 2026, see CLAUDE.md). Fallback only: **the Black British Chatterbox clone**: `scripts/voice_clone.py` defaults = ref `voices/black-british.wav`, energy 0.65, pace 0.45; read in whole sections, no stretch, no pause trimming — see `docs/VOICE-AND-PERSONA.md` |
 | Persona | comedy, sarcasm, charm — follow `docs/VOICE-AND-PERSONA.md` when writing every script |
 | Other voices | British stock voices (Kokoro), Piper, or Higgsfield (paid, only on request) |
 | Comment keyword | the one in the prompt; otherwise none (follow CTA only) |
