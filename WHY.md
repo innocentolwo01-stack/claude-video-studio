@@ -511,6 +511,13 @@ on what is being said." One flat energy for a whole script sounds like reading, 
 **Sounds like:** —
 
 
+**Rule:** In a brand comparison, say what each competitor is *selling*, not just its slogan: "Emirates? Fly Better. They're selling you
+the best flying experience." Then judge the brand's own line by the same test ("Beautiful. Almost poetic. But that's a postcard. Not a
+value proposition."). A takedown part is cheeky and sarcastic; the follow-up part tells the brand exactly what to change.
+**Why:** My feedback on the two-part Uganda Airlines reel (11 Dec 2026): the slogan alone doesn't show the commercial point, the
+promise behind it does. Part 1 should entertain with attitude; Part 2 earns it by being prescriptive.
+**Sounds like:** "Qatar? Going Places Together. They're selling you the whole world."
+
 **Rule:** Lead the hook with what I've demonstrated, not a "what if" that sounds like an AI product ad. Only once the work is genuinely
 completed or tested; until then, "watch me build it".
 **Why:** "The first sounds like someone promoting an AI product. The second sounds like someone demonstrating something they've built."
