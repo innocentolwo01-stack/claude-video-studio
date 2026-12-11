@@ -1,17 +1,9 @@
-# Post copy: Uganda Airlines, Part 1 (the takedown)
+# Post copy: Uganda Airlines, Part 1 (short)
 
-Uganda Airlines has something Emirates doesn't. And they're barely selling it.
+Uganda Airlines marketing vs Emirates, Qatar Airways and Ethiopian Airlines.
 
-Emirates? Fly Better. They're selling you the best flying experience. A shower. On a plane.
-Qatar Airways? Going Places Together. They're selling you the whole world.
-Ethiopian? The New Spirit of Africa. They're selling you Africa, connected.
+They've got the only nonstop flight from London to Entebbe, and they're selling a flag. I'm buying a flight, not a flag.
 
-Uganda Airlines? Fly the Crane to the Pearl of Africa. Beautiful. Almost poetic. But that's a postcard, not a value proposition.
+Did you know there's a nonstop London–Uganda flight? Be honest.
 
-They've got the only nonstop flight between London and Entebbe. No changing planes in Dubai. No silly expensive airport sandwich. And they're selling me a flag?
-
-I'm buying a flight, not a flag. Part 2 is what I'd change.
-
-Real question: if you fly London to Entebbe, did you know there's a nonstop? Be honest.
-
-#BeyondTheClicks #UgandaAirlines #Uganda #Entebbe #AirlineMarketing #BrandStrategy #MarketingStrategy #Kampala #UgandansInUK
+#UgandaAirlines #AirlineMarketing #BrandStrategy #Uganda #BeyondTheClicks
